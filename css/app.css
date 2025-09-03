@@ -1,0 +1,92 @@
+/* Core layout */
+:root {
+  --stm-bg: #f8f9fa;
+  --stm-primary: #0d6efd;
+  --stm-success: #198754;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  padding-top: 56px;
+  background-color: var(--stm-bg);
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  width: 240px;
+  height: calc(100% - 56px);
+  overflow-y: auto;
+}
+
+.content-wrap {
+  margin-left: 0;
+}
+
+@media (min-width: 992px) {
+  .content-wrap {
+    margin-left: 240px;
+  }
+}
+
+/* Footer */
+.footer {
+  position: sticky;
+  bottom: 0;
+}
+
+/* Utilities */
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+/* Sidebar/Offcanvas nav states */
+.sidebar .nav-link:not(.active):hover,
+.offcanvas .nav-link:not(.active):hover {
+  background-color: rgba(13, 110, 253, .08);
+  color: var(--stm-primary) !important;
+}
+
+.sidebar .nav.nav-pills .nav-link.active,
+.offcanvas .nav.nav-pills .nav-link.active {
+  background-color: var(--stm-primary);
+  color: #fff !important;
+}
+
+/* Top navbar hover/active (defensivo por si se agregan links) */
+.navbar .nav-link,
+.navbar .navbar-brand {
+  transition: color .2s ease, opacity .2s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .navbar-brand:hover {
+  opacity: .85;
+}
+
+.navbar .nav-link.active {
+  color: #fff;
+  position: relative;
+}
+
+.navbar .nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: .35rem;
+  height: 2px;
+  background-color: rgba(255, 255, 255, .85);
+}
+
+/* Cards spacing on dashboard */
+.card .display-6 {
+  line-height: 1;
+}
