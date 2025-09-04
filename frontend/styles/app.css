@@ -339,6 +339,22 @@ body {
   background-color: var(--ui-dark-700) !important;
 }
 
+/* Workflow extra badges */
+.badge.bg-purple { background-color:#6f42c1!important; }
+.badge.bg-teal { background-color:#20c997!important; }
+
+/* Kanban layout */
+.kanban-board {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: .5rem;
+}
+.kanban-col { min-width: 280px; }
+.kanban-col-header { position: sticky; top: 0; background: transparent; z-index: 1; }
+.kanban-list .card + .card { margin-top: .5rem; }
+.kanban-card .badge.bg-info { background-color: #0dcaf0 !important; color: #000 !important; }
+
 .elev-1 {
   box-shadow: var(--ui-shadow-sm);
 }

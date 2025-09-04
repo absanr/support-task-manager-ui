@@ -39,18 +39,52 @@
                 <label class="form-label">Descripción del problema</label>
                 <textarea class="form-control" id="descripcion" rows="4" placeholder="Describe el problema..." required></textarea>
               </div>
+              <!-- Estado inicial fijo a Backlog (transiciones vía Kanban) -->
               <div class="col-sm-6 col-lg-3">
-                <label class="form-label">Estado</label>
-                <select class="form-select" id="estado">
-                  <option>Pendiente</option>
-                  <option>En Progreso</option>
-                  <option>Resuelto</option>
-                  <option>Entregado</option>
-                </select>
+                <label class="form-label">Estado inicial</label>
+                <input type="text" class="form-control" id="estadoInicial" value="Backlog" readonly>
               </div>
               <div class="col-sm-6 col-lg-3">
                 <label class="form-label">Técnico asignado</label>
-                <input type="text" class="form-control" placeholder="Ej. Luis, María">
+                <input type="text" class="form-control" id="tecnico" placeholder="Ej. Luis, María">
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <label class="form-label">Prioridad</label>
+                <select class="form-select" id="prioridad">
+                  <option>Baja</option>
+                  <option selected>Media</option>
+                  <option>Alta</option>
+                  <option>Crítica</option>
+                </select>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <label class="form-label">Categoría</label>
+                <select class="form-select" id="categoria">
+                  <option>Hardware</option>
+                  <option>Software</option>
+                  <option>Redes</option>
+                  <option>Periféricos</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <label class="form-label">Etiquetas (CSV)</label>
+                <input type="text" class="form-control" id="etiquetas" placeholder="ej: red, hardware, urgente">
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <label class="form-label">SLA (horas)</label>
+                <input type="number" min="1" step="1" class="form-control" id="slaHoras" placeholder="72">
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <label class="form-label">Bloqueado</label>
+                <select class="form-select" id="bloqueado">
+                  <option value="false" selected>No</option>
+                  <option value="true">Sí</option>
+                </select>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <label class="form-label">Motivo de bloqueo</label>
+                <input type="text" class="form-control" id="motivoBloqueo" placeholder="Motivo si está bloqueado">
               </div>
               <div class="col-sm-6 col-lg-3">
                 <label class="form-label">Fecha de inicio</label>
@@ -60,6 +94,9 @@
                 <label class="form-label">Fecha límite</label>
                 <input type="date" class="form-control" id="fechaLimite">
               </div>
+
+              <!-- Comentario de transición se solicita en Kanban -->
+
               <div class="col-12 d-flex gap-2 mt-2">
                 <button type="submit" class="btn btn-success"><i class="fa-solid fa-floppy-disk me-1"></i>Guardar</button>
                 <a data-route="tickets/index.html" class="btn btn-outline-secondary">Cancelar</a>

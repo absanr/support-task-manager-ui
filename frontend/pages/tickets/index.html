@@ -30,10 +30,15 @@
                 <label class="form-label small">Estado</label>
                 <select class="form-select form-select-sm" id="filterEstado">
                   <option value="">Todos</option>
-                  <option>Pendiente</option>
-                  <option>En Progreso</option>
-                  <option>Resuelto</option>
+                  <option>Backlog</option>
+                  <option>Asignado</option>
+                  <option>En diagnóstico</option>
+                  <option>En reparación</option>
+                  <option>En espera</option>
+                  <option>En prueba</option>
+                  <option>Listo para entrega</option>
                   <option>Entregado</option>
+                  <option>Cerrado</option>
                 </select>
               </div>
               <div class="col-sm-6 col-md-3">
@@ -64,7 +69,20 @@
         <div class="card shadow-sm">
           <div class="table-responsive">
             <table class="table table-hover align-middle mb-0" id="ticketsTable">
-              <thead class="table-light"><tr><th>ID Ticket</th><th>Cliente</th><th>Equipo</th><th>Descripción</th><th>Estado</th><th>Técnico</th><th>Fecha límite</th><th>Acciones</th></tr></thead>
+              <thead class="table-light">
+                <tr>
+                  <th>ID Ticket</th>
+                  <th>Cliente</th>
+                  <th>Equipo</th>
+                  <th>Descripción</th>
+                  <th>Estado</th>
+                  <th>Prioridad</th>
+                  <th>SLA(h)</th>
+                  <th>Técnico</th>
+                  <th>Fecha límite</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
               <tbody id="ticketsTbody"></tbody>
             </table>
           </div>
@@ -80,3 +98,4 @@
     <script src="../../scripts/app.js"></script>
   </body>
   </html>
+

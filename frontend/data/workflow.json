@@ -1,0 +1,25 @@
+{
+  "estados": [
+    "Backlog",
+    "Asignado",
+    "En diagnóstico",
+    "En reparación",
+    "En espera",
+    "En prueba",
+    "Listo para entrega",
+    "Entregado",
+    "Cerrado"
+  ],
+  "transiciones": {
+    "Backlog": ["Asignado", "Cerrado"],
+    "Asignado": ["En diagnóstico", "En espera", "Cerrado"],
+    "En diagnóstico": ["En reparación", "En espera", "Cerrado"],
+    "En reparación": ["En prueba", "En espera", "Cerrado"],
+    "En espera": ["Asignado", "En diagnóstico", "En reparación", "Cerrado"],
+    "En prueba": ["Listo para entrega", "En reparación", "Cerrado"],
+    "Listo para entrega": ["Entregado", "En reparación", "Cerrado"],
+    "Entregado": ["Cerrado"],
+    "Cerrado": []
+  }
+}
+

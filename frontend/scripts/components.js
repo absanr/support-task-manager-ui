@@ -54,6 +54,36 @@
     for (const n of nodes) { await load(n); }
     // After includes are inserted, normalize routes
     fixRoutes(document);
+
+    // Sidebar: inject Tickets submenu (Listado, Nuevo, Reporte)
+    try {
+      const navs = document.querySelectorAll('.sidebar .nav, .offcanvas .nav');
+      navs.forEach(nav => {
+        const link = Array.from(nav.querySelectorAll('a.nav-link')).find(a => /tickets\/index\.html$/.test(a.getAttribute('href') || '') || /tickets\/index\.html$/.test(a.getAttribute('data-route') || ''));
+        if (!link) return;
+        const li = link.closest('li');
+        if (!li) return;
+        // Avoid double init
+        if (li && li.dataset.enhanced === 'tickets-submenu') return;
+        const iconHtml = link.querySelector('i')?.outerHTML || '<i class="fa-solid fa-ticket me-2"></i>';
+        const baseHref = link.getAttribute('href') || '';
+        const parent = li.parentElement;
+        const wrapper = document.createElement('li');
+        wrapper.className = 'nav-item';
+        wrapper.dataset.enhanced = 'tickets-submenu';
+        wrapper.innerHTML = `
+          <a class="nav-link" href="#">${iconHtml}Tickets</a>
+          <ul class="nav flex-column ms-3 my-1">
+            <li class="nav-item"><a class="nav-link" data-route="tickets/index.html">Listado</a></li>
+            <li class="nav-item"><a class="nav-link" data-route="tickets/kanban.html">Kanban</a></li>
+            <li class="nav-item"><a class="nav-link" data-route="tickets/edit.html">Nuevo</a></li>
+            <li class="nav-item"><a class="nav-link" data-route="reports/index.html">Reporte</a></li>
+          </ul>`;
+        parent.replaceChild(wrapper, li);
+        // normalize new routes
+        fixRoutes(wrapper);
+      });
+    } catch {}
     // Init theme toggle if present
     const btn = document.getElementById('themeToggle');
     function isDark(){ return document.documentElement.classList.contains('theme-dark'); }
