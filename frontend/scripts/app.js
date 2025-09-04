@@ -1,4 +1,4 @@
-﻿// Reusa la lÃ³gica simulada del proyecto anterior: store, tickets, inventario, reportes, modal borrar, year.
+﻿// Reusa la lógica simulada del proyecto anterior: store, tickets, inventario, reportes, modal borrar, year.
 (function () {
   function pagesBase(){
     const p = location.pathname.replace(/\\/g,'/');
@@ -97,32 +97,32 @@
   (function(){ const form=document.getElementById('ticketForm'); if(!form) return; const q=new URLSearchParams(location.search); const id=q.get('id'); const get=id=>document.getElementById(id); const elC=get('cliente'), elE=get('equipo'), elD=get('descripcion'), elEs=get('estado'), elT=form.querySelector('input[placeholder^="Ej. Luis"], input[placeholder*="Luis"]'), elFi=get('fechaInicio'), elFl=get('fechaLimite'); if(id){ const t=store.get('stm.tickets').find(x=>x.id===id); if(t){ elC&&(elC.value=t.cliente||''); elE&&(elE.value=t.equipo||''); elD&&(elD.value=t.descripcion||''); elEs&&(elEs.value=t.estado||'Pendiente'); elT&&(elT.value=t.tecnico||''); elFi&&(elFi.value=t.fechaInicio||''); elFl&&(elFl.value=t.fechaLimite||''); }} form.addEventListener('submit',e=>{ e.preventDefault(); const ticket={ id: id||genId(), cliente: elC?.value||'', equipo: elE?.value||'', descripcion: elD?.value||'', estado: elEs?.value||'Pendiente', tecnico: elT?.value||'', fechaInicio: elFi?.value||'', fechaLimite: elFl?.value||'' }; store.upsert('stm.tickets', ticket, x=>x.id===ticket.id); location.href=BASE+'tickets/index.html'; }); function genId(){ return `T-${Date.now().toString().slice(-6)}`; } })();
 
   // Ticket: ver (solo lectura)
-  (function(){ const cont=document.getElementById('ticketView'); if(!cont) return; const q=new URLSearchParams(location.search); const id=q.get('id'); if(!id){ cont.innerHTML='<div class="alert alert-warning">Falta id de ticket.</div>'; return; } const t=store.get('stm.tickets').find(x=>x.id===id); if(!t){ cont.innerHTML='<div class="alert alert-info">No se encontrÃ³ el ticket. QuizÃ¡ es de muestra de la tabla.</div>'; return; } const html=`<div class="row g-3">
+  (function(){ const cont=document.getElementById('ticketView'); if(!cont) return; const q=new URLSearchParams(location.search); const id=q.get('id'); if(!id){ cont.innerHTML='<div class="alert alert-warning">Falta id de ticket.</div>'; return; } const t=store.get('stm.tickets').find(x=>x.id===id); if(!t){ cont.innerHTML='<div class="alert alert-info">No se encontró el ticket. Quizá es de muestra de la tabla.</div>'; return; } const html=`<div class="row g-3">
     <div class="col-12 col-md-6"><div class="form-floating"><input class="form-control" readonly value="${t.cliente}"><label>Cliente</label></div></div>
     <div class="col-12 col-md-6"><div class="form-floating"><input class="form-control" readonly value="${t.equipo}"><label>Equipo</label></div></div>
-    <div class="col-12"><div class="form-floating"><textarea class="form-control" style="height:120px" readonly>${t.descripcion}</textarea><label>DescripciÃ³n</label></div></div>
+    <div class="col-12"><div class="form-floating"><textarea class="form-control" style="height:120px" readonly>${t.descripcion}</textarea><label>Descripción</label></div></div>
     <div class="col-sm-6 col-lg-3"><div class="form-floating"><input class="form-control" readonly value="${t.estado}"><label>Estado</label></div></div>
-    <div class="col-sm-6 col-lg-3"><div class="form-floating"><input class="form-control" readonly value="${t.tecnico||''}"><label>TÃ©cnico</label></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="form-floating"><input class="form-control" readonly value="${t.tecnico||''}"><label>Técnico</label></div></div>
     <div class="col-sm-6 col-lg-3"><div class="form-floating"><input class="form-control" readonly value="${t.fechaInicio||''}"><label>Fecha inicio</label></div></div>
-    <div class="col-sm-6 col-lg-3"><div class="form-floating"><input class="form-control" readonly value="${t.fechaLimite||''}"><label>Fecha lÃ­mite</label></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="form-floating"><input class="form-control" readonly value="${t.fechaLimite||''}"><label>Fecha límite</label></div></div>
   </div>`; cont.innerHTML=html; })();
 
   // Inventario: form (crear/editar) y ver
   ;(function(){ const form=document.getElementById('inventoryForm'); const view=document.getElementById('inventoryView'); if(!form && !view) return; const q=new URLSearchParams(location.search); const codigo=q.get('codigo'); const get=id=>document.getElementById(id);
     if (form){ const elCod=get('codigo'), elNom=get('nombre'), elSto=get('stock'), elUbi=get('ubicacion'); if(codigo){ const it=store.get('stm.inventory').find(x=>x.codigo===codigo); if(it){ elCod&&(elCod.value=it.codigo); elCod&&(elCod.readOnly=true); elNom&&(elNom.value=it.nombre||''); elSto&&(elSto.value=it.stock||0); elUbi&&(elUbi.value=it.ubicacion||''); } } form.addEventListener('submit', e=>{ e.preventDefault(); const item={ codigo: elCod?.value||'', nombre: elNom?.value||'', stock: parseInt(elSto?.value||'0',10)||0, ubicacion: elUbi?.value||'' }; store.upsert('stm.inventory', item, x=>x.codigo===item.codigo); location.href=BASE+'inventory/index.html'; }); }
-    if (view){ if(!codigo){ view.innerHTML='<div class="alert alert-warning">Falta cÃ³digo de repuesto.</div>'; return; } const it=store.get('stm.inventory').find(x=>x.codigo===codigo); if(!it){ view.innerHTML='<div class="alert alert-info">No se encontrÃ³ el repuesto. QuizÃ¡ es de muestra de la tabla.</div>'; return; } const html=`<div class="row g-3">
-      <div class="col-sm-6"><div class="form-floating"><input class="form-control" readonly value="${it.codigo}"><label>CÃ³digo</label></div></div>
+    if (view){ if(!codigo){ view.innerHTML='<div class="alert alert-warning">Falta código de repuesto.</div>'; return; } const it=store.get('stm.inventory').find(x=>x.codigo===codigo); if(!it){ view.innerHTML='<div class="alert alert-info">No se encontró el repuesto. Quizá es de muestra de la tabla.</div>'; return; } const html=`<div class="row g-3">
+      <div class="col-sm-6"><div class="form-floating"><input class="form-control" readonly value="${it.codigo}"><label>código</label></div></div>
       <div class="col-sm-6"><div class="form-floating"><input class="form-control" readonly value="${it.nombre}"><label>Nombre</label></div></div>
       <div class="col-sm-6"><div class="form-floating"><input class="form-control" readonly value="${it.stock}"><label>Stock</label></div></div>
-      <div class="col-sm-6"><div class="form-floating"><input class="form-control" readonly value="${it.ubicacion}"><label>UbicaciÃ³n</label></div></div>
+      <div class="col-sm-6"><div class="form-floating"><input class="form-control" readonly value="${it.ubicacion}"><label>Ubicación</label></div></div>
     </div>`; view.innerHTML=html; }
   })();
 
-  // Reportes: CSV/PDF simulado + fÃ³rmulas visibles
-  (function(){ const btnCSV=document.getElementById('btnExportCSV'); const btnPDF=document.getElementById('btnExportPDF'); const table=document.getElementById('reportTable'); if(btnCSV && table){ btnCSV.addEventListener('click',()=>{ const csv=[...table.querySelectorAll('tr')].map(r=>[...r.querySelectorAll('th,td')].map(c=>`"${(c.innerText||'').replace(/\"/g,'"')}"`).join(',')).join('\n'); const blob=new Blob([csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='reporte_tickets.csv'; document.body.appendChild(a); a.click(); URL.revokeObjectURL(a.href); a.remove(); }); } if(btnPDF){ btnPDF.addEventListener('click',()=>alert('ExportaciÃ³n a PDF simulada. (IntegraciÃ³n pendiente)')); }
+  // Reportes: CSV/PDF simulado + fórmulas visibles
+  (function(){ const btnCSV=document.getElementById('btnExportCSV'); const btnPDF=document.getElementById('btnExportPDF'); const table=document.getElementById('reportTable'); if(btnCSV && table){ btnCSV.addEventListener('click',()=>{ const csv=[...table.querySelectorAll('tr')].map(r=>[...r.querySelectorAll('th,td')].map(c=>`"${(c.innerText||'').replace(/\"/g,'"')}"`).join(',')).join('\n'); const blob=new Blob([csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='reporte_tickets.csv'; document.body.appendChild(a); a.click(); URL.revokeObjectURL(a.href); a.remove(); }); } if(btnPDF){ btnPDF.addEventListener('click',()=>alert('Exportación a PDF simulada. (Integración pendiente)')); }
   })();
 
-  // Dashboard KPIs + Ãºltimos tickets desde store/JSON
+  // Dashboard KPIs + últimos tickets desde store/JSON
   ;(function(){
     const kPend=document.getElementById('kpiPendientes'); if(!kPend) return;
     function render(){
@@ -232,4 +232,5 @@
       }
     });
   });
+
 
