@@ -1,4 +1,4 @@
-# Support Task Manager UI
+# Soporti UI
 
 Aplicaci贸n front-end est谩tica (Entregable 1) para la gesti贸n de tickets de una empresa de soporte t茅cnico. Construida con HTML5, CSS3 y Bootstrap 5 (CDN) sin frameworks adicionales. Incluye vistas de inicio, tickets, formulario, inventario y reportes con datos de ejemplo.
 
@@ -71,3 +71,4 @@ Aplicaci贸n front-end est谩tica (Entregable 1) para la gesti贸n de tickets de un
 - backend/: estructura vac韆 para futuros controllers/models/routes
 
 Para usar las nuevas pantallas, sirva el sitio con un servidor est醫ico y abra rontend/pages/index.html.
+
