@@ -1,0 +1,14 @@
+[
+  {"id":"T-2001","cliente":"Juan Pérez","equipo":"Laptop Dell","descripcion":"No enciende","estado":"En Progreso","tecnico":"Luis","fechaInicio":"2025-09-01","fechaLimite":"2025-09-10","fechaFin":"","duracionHoras":0},
+  {"id":"T-2002","cliente":"Ana Torres","equipo":"Impresora HP","descripcion":"Atasco de papel","estado":"Pendiente","tecnico":"","fechaInicio":"2025-09-02","fechaLimite":"2025-09-12","fechaFin":"","duracionHoras":0},
+  {"id":"T-2003","cliente":"Ricardo Lima","equipo":"PC Lenovo","descripcion":"Lento al iniciar","estado":"Resuelto","tecnico":"María","fechaInicio":"2025-08-30","fechaLimite":"2025-09-05","fechaFin":"2025-09-04","duracionHoras":2.3},
+  {"id":"T-2004","cliente":"Empresa ACME","equipo":"Servidor","descripcion":"Actualización pendiente","estado":"En Progreso","tecnico":"Diego","fechaInicio":"2025-09-03","fechaLimite":"2025-09-15","fechaFin":"","duracionHoras":0},
+  {"id":"T-2005","cliente":"Laura Gómez","equipo":"MacBook Pro","descripcion":"Batería no carga","estado":"Entregado","tecnico":"Claudia","fechaInicio":"2025-08-28","fechaLimite":"2025-09-03","fechaFin":"2025-09-02","duracionHoras":3.0},
+  {"id":"T-2006","cliente":"Gonzalo Ruiz","equipo":"PC ASUS","descripcion":"Ruido en ventilador","estado":"Pendiente","tecnico":"","fechaInicio":"2025-09-04","fechaLimite":"2025-09-18","fechaFin":"","duracionHoras":0},
+  {"id":"T-2007","cliente":"María Cieza","equipo":"All-in-One HP","descripcion":"Pantalla parpadea","estado":"En Progreso","tecnico":"Luis","fechaInicio":"2025-09-01","fechaLimite":"2025-09-09","fechaFin":"","duracionHoras":0},
+  {"id":"T-2008","cliente":"Servicios XYZ","equipo":"Router Cisco","descripcion":"Intermitencia de red","estado":"Resuelto","tecnico":"Diego","fechaInicio":"2025-08-29","fechaLimite":"2025-09-01","fechaFin":"2025-09-01","duracionHoras":1.8},
+  {"id":"T-2009","cliente":"Carmen Vidal","equipo":"Laptop Acer","descripcion":"Teclado no responde","estado":"Pendiente","tecnico":"","fechaInicio":"2025-09-05","fechaLimite":"2025-09-20","fechaFin":"","duracionHoras":0},
+  {"id":"T-2010","cliente":"Pedro Ramos","equipo":"Impresora Epson","descripcion":"Tinta baja","estado":"Entregado","tecnico":"María","fechaInicio":"2025-08-30","fechaLimite":"2025-09-02","fechaFin":"2025-09-02","duracionHoras":2.4},
+  {"id":"T-2011","cliente":"SoftPlus","equipo":"Servidor Linux","descripcion":"Disco casi lleno","estado":"En Progreso","tecnico":"Claudia","fechaInicio":"2025-09-02","fechaLimite":"2025-09-22","fechaFin":"","duracionHoras":0},
+  {"id":"T-2012","cliente":"Tienda ABC","equipo":"POS Verifone","descripcion":"No procesa pagos","estado":"Resuelto","tecnico":"Luis","fechaInicio":"2025-08-31","fechaLimite":"2025-09-06","fechaFin":"2025-09-05","duracionHoras":2.1}
+]

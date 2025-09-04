@@ -60,3 +60,14 @@ Aplicación front-end estática (Entregable 1) para la gestión de tickets de un
 - Crea un issue para discutir cambios o mejoras.
 - Envía un Pull Request pequeño y enfocado.
 - Mantén el estilo existente y la simplicidad (sin frameworks adicionales).
+
+
+## Nueva estructura (Next.js-like) y MVC
+- frontend/
+  - pages/: nuevas pantallas componetizadas (tickets editar/ver, inventario editar/ver, reportes con f�rmulas)
+  - components/: navbar, sidebar, footer, modals
+  - scripts/: components.js (carga partials), app.js (controladores + l�gica simulada con localStorage)
+  - styles/: app.css
+- backend/: estructura vac�a para futuros controllers/models/routes
+
+Para usar las nuevas pantallas, sirva el sitio con un servidor est�tico y abra rontend/pages/index.html.

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reportes | Soporti</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../../styles/app.css">
+  </head>
+  <body class="bg-light">
+    <div data-include="navbar"></div>
+    <div data-include="sidebar"></div>
+
+    <main class="content-wrap">
+      <div class="container-fluid py-4">
+        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-end mb-3">
+          <div>
+            <h4 class="mb-0">Reportes</h4>
+            <small class="text-muted">Datos y métricas</small>
+          </div>
+          <div class="d-flex gap-2">
+            <button id="btnReloadData" class="btn btn-outline-secondary"><i class="fa-solid fa-arrows-rotate me-1"></i>Recargar datos</button>
+            <button id="btnExportCSV" class="btn btn-outline-primary"><i class="fa-solid fa-file-csv me-1"></i>Exportar CSV</button>
+            <button id="btnExportPDF" class="btn btn-outline-danger"><i class="fa-solid fa-file-pdf me-1"></i>Exportar PDF</button>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="card shadow-sm h-100">
+              <div class="card-body">
+                <div class="text-muted small">Tiempo promedio de atención</div>
+                <div id="kpiTiempoProm" class="display-6 fw-semibold">0 h</div>
+                <div class="text-success"><i class="fa-solid fa-arrow-trend-down me-1"></i> -0.3 h vs. semana previa</div>
+                <div class="small text-muted mt-2">Fórmula: sumatoria( tiempos_atención ) / #tickets_cerrados</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="card shadow-sm h-100">
+              <div class="card-body">
+                <div class="text-muted small">Tasa de resolución</div>
+                <div id="kpiTasaResol" class="display-6 fw-semibold">0%</div>
+                <div class="small text-muted mt-2">Fórmula: (#tickets_resueltos / #tickets_totales) × 100</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="card shadow-sm h-100">
+              <div class="card-body">
+                <div class="text-muted small">SLA cumplido</div>
+                <div id="kpiSLA" class="display-6 fw-semibold">0%</div>
+                <div class="small text-muted mt-2">Fórmula: (#tickets_dentro_SLA / #tickets_cerrados) × 100</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="card shadow-sm h-100">
+              <div class="card-body">
+                <div class="text-muted small">Backlog</div>
+                <div id="kpiBacklog" class="display-6 fw-semibold">0</div>
+                <div class="small text-muted mt-2">Fórmula: #tickets_pendientes + #tickets_en_progreso</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mt-1">
+          <div class="col-12 col-xl-6">
+            <div class="card shadow-sm">
+              <div class="card-header">Productividad por técnico <span class="text-muted small">(tickets cerrados y promedio de horas)</span></div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light"><tr><th>Técnico</th><th>Tickets cerrados</th><th>Tiempo prom. (h)</th></tr></thead>
+                  <tbody id="prodTbody"></tbody>
+                </table>
+              </div>
+              <div class="small text-muted p-3 pt-0">Tiempo prom. (técnico) = sumatoria( tiempos_atención técnico ) / #tickets_cerrados técnico</div>
+            </div>
+          </div>
+          <div class="col-12 col-xl-6">
+            <div class="card shadow-sm">
+              <div class="card-header">Tickets por estado</div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light"><tr><th>Estado</th><th>Cantidad</th><th>Porcentaje</th></tr></thead>
+                  <tbody id="byStateTbody"></tbody>
+                </table>
+              </div>
+              <div class="small text-muted p-3 pt-0">Porcentaje (estado) = (#tickets_estado / #tickets_totales) × 100</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card shadow-sm mt-3">
+          <div class="card-header">Detalle de tickets (muestra)</div>
+          <div class="table-responsive">
+            <table id="reportTable" class="table table-hover align-middle mb-0">
+              <thead class="table-light"><tr><th>ID</th><th>Cliente</th><th>Estado</th><th>Técnico</th><th>Fin</th></tr></thead>
+              <tbody id="reportTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div data-include="footer"></div>
+    <div data-include="modals"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../scripts/components.js"></script>
+    <script src="../../scripts/app.js"></script>
+  </body>
+  </html>

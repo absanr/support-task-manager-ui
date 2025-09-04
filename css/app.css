@@ -13,6 +13,9 @@ body {
 body {
   padding-top: 56px;
   background-color: var(--stm-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Sidebar */
@@ -27,6 +30,7 @@ body {
 
 .content-wrap {
   margin-left: 0;
+  flex: 1 0 auto; /* ensures footer sticks to bottom */
 }
 
 @media (min-width: 992px) {
@@ -36,9 +40,8 @@ body {
 }
 
 /* Footer */
-.footer {
-  position: sticky;
-  bottom: 0;
+.footer { 
+  margin-top: auto; /* push footer to bottom */
 }
 
 /* Utilities */

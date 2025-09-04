@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tickets | Support Task Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../../styles/app.css">
+  </head>
+  <body class="bg-light">
+    <div data-include="navbar"></div>
+    <div data-include="sidebar"></div>
+
+    <main class="content-wrap">
+      <div class="container-fluid py-4">
+        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-end mb-3">
+          <div>
+            <h4 class="mb-0">Gestión de Tickets</h4>
+            <small class="text-muted">Lista y filtros</small>
+          </div>
+          <div>
+            <a data-route="tickets/edit.html" class="btn btn-primary"><i class="fa-solid fa-square-plus me-1"></i>Nuevo Ticket</a>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3">
+          <div class="card-body">
+            <form class="row g-3" id="ticketsFilters">
+              <div class="col-sm-6 col-md-3">
+                <label class="form-label small">Estado</label>
+                <select class="form-select form-select-sm" id="filterEstado">
+                  <option value="">Todos</option>
+                  <option>Pendiente</option>
+                  <option>En Progreso</option>
+                  <option>Resuelto</option>
+                  <option>Entregado</option>
+                </select>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <label class="form-label small">Técnico</label>
+                <select class="form-select form-select-sm" id="filterTecnico">
+                  <option value="">Todos</option>
+                  <option>Luis</option>
+                  <option>María</option>
+                  <option>Diego</option>
+                  <option>Claudia</option>
+                </select>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <label class="form-label small">Cliente</label>
+                <input type="text" class="form-control form-control-sm" id="filterCliente" placeholder="Nombre del cliente">
+              </div>
+              <div class="col-sm-6 col-md-1">
+                <label class="form-label small">Desde</label>
+                <input type="date" class="form-control form-control-sm" id="filterDesde">
+              </div>
+              <div class="col-sm-6 col-md-1">
+                <label class="form-label small">Hasta</label>
+                <input type="date" class="form-control form-control-sm" id="filterHasta">
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="card shadow-sm">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="ticketsTable">
+              <thead class="table-light"><tr><th>ID Ticket</th><th>Cliente</th><th>Equipo</th><th>Descripción</th><th>Estado</th><th>Técnico</th><th>Fecha límite</th><th>Acciones</th></tr></thead>
+              <tbody id="ticketsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div data-include="footer"></div>
+    <div data-include="modals"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../scripts/components.js"></script>
+    <script src="../../scripts/app.js"></script>
+  </body>
+  </html>

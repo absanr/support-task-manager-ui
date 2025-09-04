@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inicio | Soporti</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles/app.css">
+  </head>
+  <body class="bg-light">
+    <div data-include="navbar"></div>
+    <div data-include="sidebar"></div>
+
+    <main class="content-wrap">
+      <div class="container-fluid py-4">
+        <h4 class="mb-3">Dashboard</h4>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-xl-3"><div class="card shadow-sm"><div class="card-body d-flex justify-content-between align-items-center"><div><div class="text-muted small">Tickets pendientes</div><div id="kpiPendientes" class="display-6 fw-semibold">0</div></div><div class="text-warning"><i class="fa-solid fa-hourglass-half fa-2xl"></i></div></div></div></div>
+          <div class="col-12 col-md-6 col-xl-3"><div class="card shadow-sm"><div class="card-body d-flex justify-content-between align-items-center"><div><div class="text-muted small">En progreso</div><div id="kpiProgreso" class="display-6 fw-semibold">0</div></div><div class="text-primary"><i class="fa-solid fa-rotate fa-2xl"></i></div></div></div></div>
+          <div class="col-12 col-md-6 col-xl-3"><div class="card shadow-sm"><div class="card-body d-flex justify-content-between align-items-center"><div><div class="text-muted small">Resueltos / Entregados</div><div id="kpiCerrados" class="display-6 fw-semibold">0</div></div><div class="text-success"><i class="fa-solid fa-check-double fa-2xl"></i></div></div></div></div>
+          <div class="col-12 col-md-6 col-xl-3"><div class="card shadow-sm"><div class="card-body d-flex justify-content-between align-items-center"><div><div class="text-muted small">Inventario bajo</div><div id="kpiInvBajo" class="display-6 fw-semibold">0</div></div><div class="text-danger"><i class="fa-solid fa-triangle-exclamation fa-2xl"></i></div></div></div></div>
+        </div>
+        <div class="card shadow-sm mt-4">
+          <div class="card-header">Últimos tickets</div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light"><tr><th>ID</th><th>Cliente</th><th>Equipo</th><th>Descripción</th><th>Estado</th><th>Técnico</th><th>Fecha límite</th></tr></thead>
+              <tbody id="dashTicketsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div data-include="footer"></div>
+    <div data-include="modals"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../scripts/components.js"></script>
+    <script src="../scripts/app.js"></script>
+  </body>
+  </html>
