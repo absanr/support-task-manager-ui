@@ -1,0 +1,1068 @@
+/**
+ * Estilos base para el layout general de la aplicación
+ * Sistema de diseño limpio y funcional
+ */
+
+/* ============================================
+   RESET Y BASE
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: var(--fuente-principal);
+  background: var(--fondo-pagina);
+  color: var(--texto-primario);
+  line-height: var(--interlineado-normal);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  padding-top: 4rem;
+  transition: padding 0.25s ease;
+}
+
+/* ============================================
+   LAYOUT PRINCIPAL
+   ============================================ */
+.content-wrap {
+  margin-left: 0;
+  flex: 1 0 auto;
+  min-height: calc(100vh - 7.5rem);
+  padding: var(--espacio-6);
+}
+
+/* ============================================
+   NAVBAR MODERNO
+   ============================================ */
+.navbar-modern {
+  height: 4rem;
+  background: var(--fondo-superficie);
+  border-bottom: 1px solid var(--borde-suave);
+  backdrop-filter: blur(10px);
+  z-index: 1030;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.navbar-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  max-width: 100%;
+}
+
+.navbar-left,
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.navbar-left {
+  flex: 0 0 auto;
+}
+
+.navbar-right {
+  flex: 0 0 auto;
+}
+
+/* Toggle buttons */
+.sidebar-toggle-btn,
+.mobile-menu-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: var(--radio-lg);
+  background: transparent;
+  color: var(--texto-secundario);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sidebar-toggle-btn:hover,
+.mobile-menu-btn:hover {
+  background: var(--fondo-hover);
+  color: var(--texto-primario);
+}
+
+/* Brand */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  text-decoration: none;
+  color: var(--texto-primario);
+  font-weight: 600;
+  font-size: 1.25rem;
+  transition: opacity 0.2s ease;
+}
+
+.navbar-brand:hover {
+  opacity: 0.8;
+  color: var(--texto-primario);
+}
+
+.navbar-brand i {
+  color: var(--color-primario);
+  font-size: 1.5rem;
+}
+
+/* Search */
+.navbar-search {
+  flex: 1;
+  max-width: 600px;
+  margin: 0 2rem;
+}
+
+.search-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.search-input {
+  width: 100%;
+  height: 2.5rem;
+  padding: 0.5rem 2.5rem 0.5rem 2.5rem;
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio-lg);
+  background: var(--fondo-hover);
+  color: var(--texto-primario);
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  background: var(--fondo-superficie);
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}
+
+.search-input::placeholder {
+  color: var(--texto-terciario);
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--texto-terciario);
+  pointer-events: none;
+}
+
+.search-kbd {
+  position: absolute;
+  right: 0.625rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.125rem 0.375rem;
+  background: var(--fondo-pagina);
+  border: 1px solid var(--borde-suave);
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--texto-terciario);
+  font-family: monospace;
+}
+
+/* Botón Nuevo Ticket */
+.btn-new-ticket {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--color-primario);
+  color: white;
+  border: none;
+  border-radius: var(--radio-lg);
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(13, 110, 253, 0.2);
+}
+
+.btn-new-ticket:hover {
+  background: var(--color-primario-hover);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+}
+
+/* Icon buttons */
+.navbar-icon-btn {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: var(--radio-lg);
+  background: transparent;
+  color: var(--texto-secundario);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navbar-icon-btn:hover {
+  background: var(--fondo-hover);
+  color: var(--texto-primario);
+}
+
+.navbar-icon-btn i {
+  font-size: 1.125rem;
+}
+
+/* Badge de notificaciones */
+.badge-notification {
+  position: absolute;
+  top: 0.375rem;
+  right: 0.375rem;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-peligro);
+  color: white;
+  font-size: 0.625rem;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0 0.25rem;
+  animation: pulse-badge 2s infinite;
+}
+
+@keyframes pulse-badge {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* User button */
+.navbar-user-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border: none;
+  border-radius: var(--radio-lg);
+  background: transparent;
+  color: var(--texto-primario);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navbar-user-btn:hover {
+  background: var(--fondo-hover);
+}
+
+.user-avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid var(--borde-suave);
+}
+
+.user-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Dropdown personalizado */
+.navbar-dropdown {
+  min-width: 280px;
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio-lg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 0.5rem 0;
+  margin-top: 0.5rem;
+  background: var(--fondo-superficie);
+  animation: fadeInScale 0.2s ease;
+}
+
+.navbar-dropdown .dropdown-header {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  color: var(--texto-primario);
+}
+
+.navbar-dropdown .dropdown-item {
+  padding: 0.625rem 1rem;
+  color: var(--texto-secundario);
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.navbar-dropdown .dropdown-item:hover {
+  background: var(--fondo-hover);
+  color: var(--texto-primario);
+}
+
+.navbar-dropdown .dropdown-item i {
+  width: 1.25rem;
+  opacity: 0.7;
+}
+
+/* Notification items */
+.notification-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem !important;
+  border-left: 3px solid transparent;
+}
+
+.notification-item:hover {
+  border-left-color: var(--color-primario);
+}
+
+.notification-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radio-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: white;
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-title {
+  font-weight: 600;
+  font-size: 0.813rem;
+  color: var(--texto-primario);
+  margin-bottom: 0.125rem;
+}
+
+.notification-text {
+  font-size: 0.75rem;
+  color: var(--texto-secundario);
+  margin-bottom: 0.25rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notification-time {
+  font-size: 0.688rem;
+  color: var(--texto-terciario);
+}
+
+/* ============================================
+   RESPONSIVE LAYOUT
+   ============================================ */
+@media (min-width: 992px) {
+  body {
+    padding-left: 280px;
+    transition: padding-left 0.25s ease;
+  }
+  
+  body.sidebar-collapsed {
+    padding-left: 0;
+  }
+  
+  .content-wrap {
+    margin-left: 0;
+  }
+}
+
+/* ============================================
+   CONTENEDORES
+   ============================================ */
+.container-fluid {
+  padding-left: var(--espacio-6);
+  padding-right: var(--espacio-6);
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   OFFCANVAS - Sidebar móvil
+   ============================================ */
+.offcanvas {
+  border: none;
+  box-shadow: var(--sombra-lg);
+  background: var(--fondo-superficie) !important;
+}
+
+.offcanvas .nav-link {
+  border-radius: var(--radio-base);
+  color: var(--texto-secundario);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  padding: var(--espacio-3) var(--espacio-4);
+  margin-bottom: var(--espacio-1);
+  transition: all var(--transicion-base);
+  min-height: var(--altura-minima-touch);
+  display: flex;
+  align-items: center;
+}
+
+.offcanvas .nav-link:hover:not(.active) {
+  background-color: var(--fondo-hover);
+  color: var(--color-primario);
+}
+
+.offcanvas .nav-link.active {
+  background: var(--fondo-seleccionado);
+  color: var(--color-primario);
+  font-weight: var(--peso-semibold);
+}
+
+/* ============================================
+   MODALES
+   ============================================ */
+.modal-content {
+  border-radius: var(--radio-md);
+  border: 1px solid var(--borde-claro);
+  box-shadow: var(--sombra-xl);
+  background: var(--fondo-superficie);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--borde-claro);
+  padding: var(--espacio-6);
+}
+
+.modal-title {
+  font-weight: var(--peso-semibold);
+  font-size: var(--texto-xl);
+  color: var(--texto-primario);
+}
+
+.modal-body {
+  padding: var(--espacio-6);
+  color: var(--texto-primario);
+}
+
+.modal-footer {
+  border-top: 1px solid var(--borde-claro);
+  padding: var(--espacio-6);
+  gap: var(--espacio-3);
+}
+
+/* ============================================
+   ENLACES
+   ============================================ */
+a {
+  color: var(--color-primario);
+  text-decoration: none;
+  transition: color var(--transicion-base);
+}
+
+a:hover {
+  color: var(--color-primario-600);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 2px;
+  border-radius: var(--radio-sm);
+}
+
+/* ============================================
+   TIPOGRAFÍA - Jerarquía clara
+   ============================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--peso-semibold);
+  color: var(--texto-primario);
+  line-height: var(--interlineado-denso);
+  margin-bottom: var(--espacio-4);
+}
+
+h1 { 
+  font-size: var(--texto-3xl);
+  font-weight: var(--peso-bold);
+}
+h2 { 
+  font-size: var(--texto-2xl);
+}
+h3 { 
+  font-size: var(--texto-xl);
+}
+h4 { 
+  font-size: var(--texto-lg);
+}
+h5 { 
+  font-size: var(--texto-base);
+  font-weight: var(--peso-semibold);
+}
+h6 { 
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+p {
+  margin-bottom: var(--espacio-4);
+  line-height: var(--interlineado-normal);
+}
+
+small {
+  font-size: var(--texto-sm);
+}
+
+/* ============================================
+   SCROLLBAR PERSONALIZADO
+   ============================================ */
+::-webkit-scrollbar {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--fondo-pagina);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--borde-fuerte);
+  border-radius: var(--radio-base);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gris-500);
+}
+
+/* ============================================
+   UTILIDADES
+   ============================================ */
+.shadow-xs {
+  box-shadow: var(--sombra-xs) !important;
+}
+
+.shadow-sm {
+  box-shadow: var(--sombra-sm) !important;
+}
+
+.shadow {
+  box-shadow: var(--sombra-base) !important;
+}
+
+.shadow-md {
+  box-shadow: var(--sombra-md) !important;
+}
+
+.shadow-lg {
+  box-shadow: var(--sombra-lg) !important;
+}
+
+.rounded {
+  border-radius: var(--radio-md) !important;
+}
+
+.rounded-sm {
+  border-radius: var(--radio-sm) !important;
+}
+
+.rounded-lg {
+  border-radius: var(--radio-lg) !important;
+}
+
+/* ============================================
+   RESPONSIVE - Mobile First
+   ============================================ */
+@media (max-width: 991px) {
+  .content-wrap {
+    padding: var(--espacio-4);
+  }
+  
+  .container-fluid {
+    padding-left: var(--espacio-4);
+    padding-right: var(--espacio-4);
+  }
+}
+
+@media (max-width: 575px) {
+  html {
+    font-size: 15px;
+  }
+  
+  .content-wrap {
+    padding: var(--espacio-3);
+  }
+  
+  h1 { font-size: var(--texto-2xl); }
+  h2 { font-size: var(--texto-xl); }
+  h3 { font-size: var(--texto-lg); }
+  h4 { font-size: var(--texto-base); }
+  
+  .container-fluid {
+    padding-left: var(--espacio-3);
+    padding-right: var(--espacio-3);
+  }
+}
+
+/* ============================================
+   MODO OSCURO - Sobrescribir clases de Bootstrap
+   ============================================ */
+
+/* Forzar backgrounds en modo oscuro */
+.theme-dark body,
+html.theme-dark body {
+  background-color: var(--fondo-pagina) !important;
+  color: var(--texto-primario) !important;
+}
+
+.theme-dark .content-wrap,
+html.theme-dark .content-wrap {
+  background-color: var(--fondo-pagina) !important;
+}
+
+/* Sobrescribir clases bg-* de Bootstrap en modo oscuro */
+.theme-dark .bg-white,
+html.theme-dark .bg-white {
+  background-color: var(--fondo-superficie) !important;
+}
+
+.theme-dark .bg-light,
+html.theme-dark .bg-light {
+  background-color: var(--gris-100) !important;
+}
+
+/* Sobrescribir bordes de Bootstrap en modo oscuro */
+.theme-dark .border,
+html.theme-dark .border,
+.theme-dark .border-top,
+html.theme-dark .border-top,
+.theme-dark .border-end,
+html.theme-dark .border-end,
+.theme-dark .border-bottom,
+html.theme-dark .border-bottom,
+.theme-dark .border-start,
+html.theme-dark .border-start {
+  border-color: var(--borde-claro) !important;
+}
+
+/* Textos en modo oscuro */
+.theme-dark .text-muted,
+html.theme-dark .text-muted {
+  color: var(--texto-terciario) !important;
+}
+
+.theme-dark .text-dark,
+html.theme-dark .text-dark {
+  color: var(--texto-primario) !important;
+}
+
+/* Offcanvas en modo oscuro */
+.theme-dark .offcanvas,
+html.theme-dark .offcanvas {
+  background-color: var(--fondo-superficie) !important;
+  color: var(--texto-primario) !important;
+}
+
+.theme-dark .offcanvas-header,
+html.theme-dark .offcanvas-header {
+  border-bottom-color: var(--borde-claro) !important;
+}
+
+/* Modales en modo oscuro */
+.theme-dark .modal-content,
+html.theme-dark .modal-content {
+  background-color: var(--fondo-superficie) !important;
+  border-color: var(--borde-claro) !important;
+  color: var(--texto-primario) !important;
+}
+
+.theme-dark .modal-header,
+html.theme-dark .modal-header {
+  border-bottom-color: var(--borde-claro) !important;
+}
+
+.theme-dark .modal-footer,
+html.theme-dark .modal-footer {
+  border-top-color: var(--borde-claro) !important;
+}
+
+/* Dropdowns en modo oscuro */
+.theme-dark .dropdown-menu,
+html.theme-dark .dropdown-menu {
+  background-color: var(--fondo-elevado) !important;
+  border-color: var(--borde-claro) !important;
+}
+
+.theme-dark .dropdown-item,
+html.theme-dark .dropdown-item {
+  color: var(--texto-primario) !important;
+}
+
+.theme-dark .dropdown-item:hover,
+html.theme-dark .dropdown-item:hover {
+  background-color: var(--fondo-hover) !important;
+}
+
+.theme-dark .dropdown-divider,
+html.theme-dark .dropdown-divider {
+  border-top-color: var(--borde-claro) !important;
+}
+
+/* Navbar en modo oscuro */
+.theme-dark .navbar-modern,
+html.theme-dark .navbar-modern {
+  background: var(--fondo-superficie) !important;
+  border-bottom-color: var(--borde-claro) !important;
+}
+
+.theme-dark .navbar-dropdown,
+html.theme-dark .navbar-dropdown {
+  background: var(--fondo-elevado) !important;
+  border-color: var(--borde-claro) !important;
+}
+
+.theme-dark .search-input,
+html.theme-dark .search-input {
+  background: var(--fondo-hover) !important;
+  border-color: var(--borde-claro) !important;
+  color: var(--texto-primario) !important;
+}
+
+.theme-dark .search-input:focus,
+html.theme-dark .search-input:focus {
+  background: var(--fondo-pagina) !important;
+}
+
+.theme-dark .search-kbd,
+html.theme-dark .search-kbd {
+  background: var(--fondo-pagina) !important;
+  border-color: var(--borde-claro) !important;
+}
+
+/* ============================================
+   NOTA: Modo oscuro definido en variables.css
+   Todos los componentes usan variables CSS que
+   se adaptan automáticamente al tema
+   ============================================ */
+
+/* ============================================
+   SIDEBAR MODERNO - Colapsable con menús y submenús
+   ============================================ */
+
+.sidebar-modern {
+  position: fixed;
+  top: 4rem;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  background: var(--fondo-superficie);
+  border-right: 1px solid var(--borde-claro);
+  flex-direction: column;
+  z-index: 1000;
+  transition: width 0.25s ease, opacity 0.25s ease, transform 0.3s ease;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+  opacity: 1;
+}
+
+.sidebar-modern.collapsed {
+  width: 0;
+  opacity: 0;
+  border-right: none;
+  overflow: hidden;
+}
+
+.sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Botón de toggle */
+.sidebar-toggle {
+  position: absolute;
+  top: 12px;
+  right: -12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-primario);
+  color: white;
+  border: 2px solid var(--fondo-pagina);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: opacity 0.25s ease;
+  font-size: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar-toggle:hover {
+  background: var(--color-primario-600);
+}
+
+.sidebar-modern.collapsed .sidebar-toggle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar-modern.collapsed .sidebar-toggle i {
+  transform: rotate(180deg);
+}
+
+.sidebar-toggle i {
+  transition: transform 0.25s ease;
+}
+
+/* Navegación */
+.sidebar-nav {
+  flex: 1;
+  padding: 1rem 0.75rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: var(--borde-medio);
+  border-radius: 4px;
+}
+
+/* Items del sidebar */
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.25rem;
+  border-radius: var(--radio-md);
+  color: var(--texto-secundario);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  position: relative;
+}
+
+.sidebar-item:hover {
+  background: var(--fondo-hover);
+  color: var(--color-primario);
+}
+
+.sidebar-item.active {
+  background: linear-gradient(135deg, var(--color-primario-100), var(--color-primario-50));
+  color: var(--color-primario);
+  font-weight: 600;
+}
+
+.sidebar-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  background: var(--color-primario);
+  border-radius: 0 4px 4px 0;
+}
+
+/* Iconos */
+.sidebar-icon {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-right: 0.75rem;
+}
+
+/* Texto (oculto cuando está colapsado) */
+.sidebar-text {
+  white-space: nowrap;
+  opacity: 1;
+}
+
+.sidebar-modern.collapsed .sidebar-text {
+  display: none;
+}
+
+/* Flecha de dropdown */
+.sidebar-arrow {
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+.sidebar-dropdown-toggle:not(.collapsed) .sidebar-arrow {
+  transform: rotate(180deg);
+}
+
+.sidebar-modern.collapsed .sidebar-arrow {
+  display: none;
+}
+
+/* Submenús */
+.sidebar-submenu {
+  margin-left: 0;
+  padding-left: 0;
+  overflow: hidden;
+  background: var(--fondo-pagina);
+  border-radius: var(--radio-md);
+  margin-top: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.sidebar-subitem {
+  display: flex;
+  align-items: center;
+  padding: 0.625rem 1rem 0.625rem 3rem;
+  color: var(--texto-terciario);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: background 0.15s ease, color 0.15s ease;
+  position: relative;
+}
+
+.sidebar-subitem:hover {
+  background: var(--fondo-hover);
+  color: var(--color-primario);
+}
+
+.sidebar-subitem.active {
+  color: var(--color-primario);
+  font-weight: 600;
+  background: var(--fondo-seleccionado);
+}
+
+.sidebar-subitem.active::before {
+  content: '';
+  position: absolute;
+  left: 2.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  background: var(--color-primario);
+  border-radius: 50%;
+}
+
+.sidebar-subicon {
+  width: 16px;
+  min-width: 16px;
+  font-size: 14px;
+  margin-right: 0.625rem;
+}
+
+/* Ocultar submenús cuando está colapsado */
+.sidebar-modern.collapsed .sidebar-submenu {
+  display: none;
+}
+
+.sidebar-modern.collapsed .sidebar-menu {
+  position: relative;
+}
+
+/* Tooltip en modo colapsado - No necesario cuando el sidebar está completamente oculto */
+.sidebar-modern.collapsed .sidebar-item {
+  display: none;
+}
+
+/* Divisor */
+.sidebar-divider {
+  border-top: 1px solid var(--borde-claro);
+  margin: 1rem 0;
+  opacity: 1;
+}
+
+.sidebar-modern.collapsed .sidebar-divider {
+  margin: 1rem 0.5rem;
+}
+
+/* ============================================
+   SIDEBAR MÓVIL - Actualizado
+   ============================================ */
+
+.sidebar-mobile .offcanvas-body {
+  padding: 0;
+}
+
+.sidebar-nav-mobile {
+  padding: 1rem 0.75rem;
+}
+
+.sidebar-mobile .sidebar-item {
+  margin-bottom: 0.25rem;
+}
+
+.sidebar-mobile .sidebar-submenu {
+  background: var(--fondo-pagina);
+  margin: 0.25rem 0 0.5rem 0;
+}
+
+.sidebar-mobile .sidebar-subitem {
+  padding-left: 3rem;
+}
+
+/* ============================================
+   ANIMACIONES
+   ============================================ */
+
+/* Animaciones innecesarias eliminadas para mejor rendimiento */
+
+/* ============================================
+   MODO OSCURO - Sidebar
+   ============================================ */
+
+.theme-dark .sidebar-modern,
+html.theme-dark .sidebar-modern {
+  background: var(--fondo-superficie) !important;
+  border-right-color: var(--borde-claro) !important;
+}
+
+.theme-dark .sidebar-toggle,
+html.theme-dark .sidebar-toggle {
+  background: var(--color-primario) !important;
+  border-color: var(--fondo-pagina) !important;
+}
+
+.theme-dark .sidebar-submenu,
+html.theme-dark .sidebar-submenu {
+  background: var(--fondo-pagina) !important;
+}
+
+.theme-dark .sidebar-item.active,
+html.theme-dark .sidebar-item.active {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(102, 126, 234, 0.1)) !important;
+}
+
+.theme-dark .sidebar-modern.collapsed .sidebar-item::after,
+html.theme-dark .sidebar-modern.collapsed .sidebar-item::after {
+  background: var(--gris-800) !important;
+  color: white !important;
+}

@@ -1,0 +1,145 @@
+/**
+ * Estilos para la gestión de inventario
+ * Sistema de diseño limpio y funcional
+ */
+
+/* ============================================
+   ENCABEZADO Y FILTROS
+   ============================================ */
+.inventario-header {
+  margin-bottom: var(--espacio-6);
+}
+
+.inventario-filters {
+  background: var(--fondo-superficie);
+  border-radius: var(--radio-md);
+  padding: var(--espacio-6);
+  box-shadow: var(--sombra-sm);
+  border: 1px solid var(--borde-claro);
+  margin-bottom: var(--espacio-6);
+}
+
+/* ============================================
+   TABLA DE INVENTARIO
+   ============================================ */
+.stock-badge {
+  font-weight: var(--peso-semibold);
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-sm);
+}
+
+.stock-bajo {
+  color: var(--color-error);
+  font-weight: var(--peso-bold);
+}
+
+.stock-normal {
+  color: var(--color-exito);
+}
+
+.stock-alert {
+  background: var(--color-error-100);
+  color: var(--color-error-700);
+  padding: var(--espacio-1) var(--espacio-2);
+  border-radius: var(--radio-sm);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-semibold);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ============================================
+   DETALLE DE REPUESTO
+   ============================================ */
+.repuesto-info {
+  background: var(--fondo-superficie);
+  border-radius: var(--radio-md);
+  padding: var(--espacio-8);
+  box-shadow: var(--sombra-sm);
+  border: 1px solid var(--borde-claro);
+}
+
+.repuesto-codigo {
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-2xl);
+  font-weight: var(--peso-bold);
+  color: var(--color-primario);
+  margin-bottom: var(--espacio-3);
+  line-height: var(--interlineado-denso);
+}
+
+.repuesto-nombre {
+  font-size: var(--texto-lg);
+  color: var(--texto-secundario);
+  margin-bottom: var(--espacio-6);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  gap: var(--espacio-6);
+}
+
+.info-item {
+  padding: var(--espacio-4);
+  border-left: 3px solid var(--borde-claro);
+  transition: border-color var(--transicion-base);
+}
+
+.info-item:hover {
+  border-left-color: var(--color-primario);
+}
+
+.info-label {
+  font-size: var(--texto-xs);
+  color: var(--texto-secundario);
+  font-weight: var(--peso-medio);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--espacio-2);
+}
+
+.info-value {
+  font-size: var(--texto-xl);
+  font-weight: var(--peso-semibold);
+  color: var(--texto-primario);
+  line-height: var(--interlineado-denso);
+}
+
+/* ============================================
+   ALERTA DE STOCK BAJO
+   ============================================ */
+.alerta-stock-bajo {
+  background: var(--color-error-100);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radio-md);
+  padding: var(--espacio-6);
+  margin-top: var(--espacio-6);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-4);
+}
+
+.alerta-icon {
+  font-size: var(--texto-2xl);
+  color: var(--color-error);
+  flex-shrink: 0;
+}
+
+.alerta-contenido {
+  flex: 1;
+  min-width: 0;
+}
+
+.alerta-titulo {
+  font-weight: var(--peso-semibold);
+  font-size: var(--texto-base);
+  color: var(--color-error-700);
+  margin-bottom: var(--espacio-2);
+}
+
+.alerta-descripcion {
+  font-size: var(--texto-sm);
+  color: var(--color-error-700);
+  line-height: var(--interlineado-normal);
+}

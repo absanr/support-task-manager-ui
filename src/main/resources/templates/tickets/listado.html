@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}">
+    <title>Tickets | Soporti</title>
+</head>
+<body class="bg-light">
+    
+    <!-- Barra de navegación -->
+    <nav th:replace="~{layout :: navbar}"></nav>
+    
+    <!-- Sidebar -->
+    <aside th:replace="~{layout :: sidebar}"></aside>
+    <div th:replace="~{layout :: sidebar-movil}"></div>
+    
+    <!-- Contenido principal -->
+    <main class="content-wrap">
+        <div class="container-fluid">
+            
+            <!-- Encabezado moderno con gradiente -->
+            <div class="page-header-modern mb-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-3 mb-lg-0">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="header-icon-wrapper">
+                                <i class="fa-solid fa-ticket fa-2x"></i>
+                            </div>
+                            <div>
+                                <h1 class="mb-1">Gestión de Tickets</h1>
+                                <p class="text-muted mb-0 fs-5">
+                                    <span class="badge bg-primary bg-opacity-10 text-primary me-2">
+                                        <i class="fa-solid fa-list-check me-1"></i>
+                                        <span th:text="${#lists.size(tickets)}">0</span> tickets
+                                    </span>
+                                    Lista completa de tickets de soporte
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="d-flex gap-3 justify-content-lg-end">
+                            <a th:href="@{/tickets/kanban}" class="btn btn-outline-primary btn-lg px-4">
+                                <i class="fa-solid fa-table-columns me-2"></i>
+                                Vista Kanban
+                            </a>
+                            <a th:href="@{/tickets/crear}" class="btn btn-primary btn-lg px-4">
+                                <i class="fa-solid fa-plus me-2"></i>
+                                Nuevo Ticket
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filtros modernos con glassmorphism -->
+            <div class="filters-card-modern mb-5">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-sliders text-primary"></i>
+                        Filtros de Búsqueda
+                    </h5>
+                    <button type="button" class="btn btn-sm btn-outline-secondary">
+                        <i class="fa-solid fa-rotate-right me-1"></i>
+                        Limpiar
+                    </button>
+                </div>
+                <form>
+                    <div class="row g-4">
+                        <div class="col-lg-3 col-md-6">
+                            <div class="form-floating">
+                                <select class="form-select" id="filtroEstado">
+                                    <option value="" selected>Todos</option>
+                                    <option>Backlog</option>
+                                    <option>Asignado</option>
+                                    <option>En diagnóstico</option>
+                                    <option>En reparación</option>
+                                    <option>Listo para entrega</option>
+                                    <option>Entregado</option>
+                                </select>
+                                <label for="filtroEstado">
+                                    <i class="fa-solid fa-circle-dot me-2"></i>Estado
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="form-floating">
+                                <select class="form-select" id="filtroTecnico">
+                                    <option value="" selected>Todos</option>
+                                    <option>Luis</option>
+                                    <option>María</option>
+                                    <option>Diego</option>
+                                    <option>Claudia</option>
+                                </select>
+                                <label for="filtroTecnico">
+                                    <i class="fa-solid fa-user-gear me-2"></i>Técnico
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="filtroCliente" placeholder="Buscar...">
+                                <label for="filtroCliente">
+                                    <i class="fa-solid fa-magnifying-glass me-2"></i>Buscar por cliente o equipo
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-6">
+                            <button type="button" class="btn btn-primary w-100 h-100 d-flex align-items-center justify-content-center gap-2">
+                                <i class="fa-solid fa-filter"></i>
+                                Aplicar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Lista de tickets compacta - Diseño tipo App -->
+            <div class="tickets-list-compact">
+                <!-- Item de ticket -->
+                <div class="ticket-row-compact" th:each="ticket : ${tickets}">
+                    
+                    <!-- Sección Izquierda: ID + Descripción -->
+                    <div class="ticket-left-section">
+                        <div class="ticket-id-badge" th:text="${ticket.id}">T-2001</div>
+                        <div class="ticket-description-text" th:text="${ticket.descripcion}">No enciende</div>
+                    </div>
+                    
+                    <!-- Sección Central: Información organizada en filas -->
+                    <div class="ticket-center-section">
+                        <!-- Fila 1: Cliente y Equipo -->
+                        <div class="ticket-info-row">
+                            <div class="info-item-inline">
+                                <i class="fa-solid fa-user"></i>
+                                <span class="info-text" th:text="${ticket.cliente}">Juan Pérez</span>
+                            </div>
+                            <div class="info-item-inline">
+                                <i class="fa-solid fa-laptop"></i>
+                                <span class="info-text" th:text="${ticket.equipo}">Laptop Dell</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Fila 2: Técnico, Fecha y Badges -->
+                        <div class="ticket-info-row">
+                            <div class="info-item-inline">
+                                <i class="fa-solid fa-user-gear"></i>
+                                <span class="info-text" th:text="${ticket.tecnicoAsignado != null && !ticket.tecnicoAsignado.isEmpty()} ? ${ticket.tecnicoAsignado} : 'Sin asignar'">Luis</span>
+                            </div>
+                            <div class="info-item-inline">
+                                <i class="fa-solid fa-calendar"></i>
+                                <span class="info-text" th:text="${ticket.fechaLimite}">10/09/2025</span>
+                            </div>
+                            <div class="ticket-badges-inline">
+                                <span class="badge-mini" 
+                                      th:classappend="${ticket.estado == 'Backlog'} ? 'badge-estado-backlog' : 
+                                                      (${ticket.estado == 'Asignado'} ? 'badge-estado-asignado' : 
+                                                      (${ticket.estado == 'Entregado' || ticket.estado == 'Listo para entrega'} ? 'badge-estado-entregado' : 'badge-estado-proceso'))"
+                                      th:text="${ticket.estado}">
+                                    ASIGNADO
+                                </span>
+                                <span class="badge-mini" 
+                                      th:classappend="${ticket.prioridad == 'Crítica'} ? 'badge-prioridad-critica' : 
+                                                      (${ticket.prioridad == 'Alta'} ? 'badge-prioridad-alta' : 
+                                                      (${ticket.prioridad == 'Media'} ? 'badge-prioridad-media' : 'badge-prioridad-baja'))"
+                                      th:text="${ticket.prioridad}">
+                                    ALTA
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sección Derecha: Acciones -->
+                    <div class="ticket-actions-section">
+                        <a th:href="@{/tickets/{id}(id=${ticket.id})}" 
+                           class="btn-icon-compact btn-icon-view"
+                           data-tooltip="Ver">
+                            <i class="fa-solid fa-eye"></i>
+                        </a>
+                        <a th:href="@{/tickets/{id}/editar(id=${ticket.id})}" 
+                           class="btn-icon-compact btn-icon-edit"
+                           data-tooltip="Editar">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </a>
+                        <form th:action="@{/tickets/{id}/eliminar(id=${ticket.id})}" method="post" class="d-inline">
+                            <button type="submit" 
+                                    class="btn-icon-compact btn-icon-delete"
+                                    data-tooltip="Eliminar"
+                                    onclick="return confirm('¿Está seguro de eliminar este ticket?')">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Mensaje si no hay tickets -->
+                <div th:if="${#lists.isEmpty(tickets)}" class="empty-state-compact">
+                    <div class="empty-icon-compact">
+                        <i class="fa-solid fa-inbox"></i>
+                    </div>
+                    <h3>No hay tickets disponibles</h3>
+                    <p>Comienza creando un nuevo ticket de soporte</p>
+                    <a th:href="@{/tickets/crear}" class="btn btn-primary btn-lg mt-3">
+                        <i class="fa-solid fa-plus me-2"></i>
+                        Crear Primer Ticket
+                    </a>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+    
+    <!-- Scripts -->
+    <div th:replace="~{layout :: scripts}"></div>
+    
+</body>
+</html>

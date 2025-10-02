@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}">
+    <title>Detalle Repuesto | Soporti</title>
+</head>
+<body class="bg-light">
+    
+    <!-- Barra de navegación -->
+    <nav th:replace="~{layout :: navbar}"></nav>
+    
+    <!-- Sidebar -->
+    <aside th:replace="~{layout :: sidebar}"></aside>
+    <div th:replace="~{layout :: sidebar-movil}"></div>
+    
+    <!-- Contenido principal -->
+    <main class="content-wrap">
+        <div class="container-fluid py-4">
+            
+            <!-- Encabezado TOUCH OPTIMIZADO -->
+            <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-1">
+                        <i class="fa-solid fa-box me-2 text-info"></i>
+                        <span th:text="${repuesto.codigo}">REP-001</span>
+                    </h2>
+                    <p class="text-muted mb-0">Detalle del repuesto</p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a th:href="@{/inventario}" class="btn btn-outline-secondary btn-lg">
+                        <i class="fa-solid fa-arrow-left me-2"></i>
+                        Volver
+                    </a>
+                    <a th:href="@{/inventario/{codigo}/editar(codigo=${repuesto.codigo})}" class="btn btn-warning btn-lg">
+                        <i class="fa-solid fa-pen-to-square me-2"></i>
+                        Editar
+                    </a>
+                    <form th:action="@{/inventario/{codigo}/eliminar(codigo=${repuesto.codigo})}" method="post" class="d-inline">
+                        <button type="submit" 
+                                class="btn btn-danger btn-lg"
+                                onclick="return confirm('¿Está seguro de eliminar este repuesto?')">
+                            <i class="fa-solid fa-trash me-2"></i>
+                            Eliminar
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Información del repuesto -->
+            <div class="row g-4">
+                <!-- Columna principal -->
+                <div class="col-12 col-lg-8">
+                    <div class="card shadow border-0 mb-4">
+                        <div class="card-header bg-info text-white py-3">
+                            <h4 class="mb-0"><i class="fa-solid fa-circle-info me-2"></i>Información del Repuesto</h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <!-- Código y nombre -->
+                            <div class="mb-4 p-3 bg-light rounded">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fa-solid fa-barcode text-info fa-lg me-2"></i>
+                                    <small class="text-muted">Código</small>
+                                </div>
+                                <h3 class="mb-3 text-info fw-bold" th:text="${repuesto.codigo}">REP-001</h3>
+                                
+                                <div>
+                                    <small class="text-muted d-block mb-1">Nombre del Repuesto</small>
+                                    <h4 class="mb-0" th:text="${repuesto.nombre}">Disco SSD 500GB</h4>
+                                </div>
+                            </div>
+                            
+                            <!-- Información adicional -->
+                            <div class="row g-3">
+                                <div class="col-12 col-md-6">
+                                    <div class="p-3 border rounded">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <i class="fa-solid fa-tag text-primary me-2"></i>
+                                            <small class="text-muted">Categoría</small>
+                                        </div>
+                                        <strong th:text="${repuesto.categoria}">Hardware</strong>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="p-3 border rounded">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <i class="fa-solid fa-dollar-sign text-success me-2"></i>
+                                            <small class="text-muted">Precio Unitario</small>
+                                        </div>
+                                        <strong th:text="${repuesto.precioUnitario != null ? 'S/ ' + repuesto.precioUnitario : 'No especificado'}">S/ 250.00</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Columna lateral -->
+                <div class="col-12 col-lg-4">
+                    <!-- Card de stock -->
+                    <div class="card shadow border-0 mb-4">
+                        <div class="card-header text-white py-3"
+                             th:classappend="${repuesto.esStockBajo()} ? 'bg-danger' : 'bg-success'">
+                            <h4 class="mb-0"><i class="fa-solid fa-cube me-2"></i>Stock</h4>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <div class="mb-3">
+                                <i class="fa-solid fa-cube fa-3x" 
+                                   th:classappend="${repuesto.esStockBajo()} ? 'text-danger' : 'text-success'"></i>
+                            </div>
+                            <small class="text-muted d-block mb-2">DISPONIBLE</small>
+                            <h1 class="display-4 fw-bold mb-2" 
+                                th:text="${repuesto.stock}"
+                                th:classappend="${repuesto.esStockBajo()} ? 'text-danger' : 'text-success'">12</h1>
+                            <span th:if="${repuesto.esStockBajo()}" class="badge bg-danger px-3 py-2">¡STOCK BAJO!</span>
+                            <span th:unless="${repuesto.esStockBajo()}" class="badge bg-success px-3 py-2">Stock Normal</span>
+                            
+                            <hr class="my-3">
+                            
+                            <div class="text-start">
+                                <small class="text-muted d-block mb-1">Stock Mínimo</small>
+                                <strong th:text="${repuesto.stockMinimo}">3</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card de ubicación -->
+                    <div class="card shadow border-0 mb-4">
+                        <div class="card-header bg-warning text-dark py-3">
+                            <h4 class="mb-0"><i class="fa-solid fa-location-dot me-2"></i>Ubicación</h4>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <i class="fa-solid fa-location-dot text-warning fa-3x mb-3"></i>
+                            <h3 class="fw-bold" th:text="${repuesto.ubicacion}">Almacén A</h3>
+                        </div>
+                    </div>
+                    
+                    <!-- Alerta de stock bajo -->
+                    <div th:if="${repuesto.esStockBajo()}" class="alert alert-danger border-0 shadow-sm">
+                        <div class="d-flex align-items-start">
+                            <i class="fa-solid fa-triangle-exclamation fa-lg me-2 mt-1"></i>
+                            <div>
+                                <strong class="d-block mb-1">Stock Crítico</strong>
+                                <small>Se recomienda realizar un nuevo pedido de inmediato.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+    
+    <!-- Scripts -->
+    <div th:replace="~{layout :: scripts}"></div>
+    
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}">
+    <title>Nuevo Repuesto - Soporti</title>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav th:replace="~{layout :: navbar}"></nav>
+
+    <!-- Sidebar -->
+    <aside th:replace="~{layout :: sidebar}"></aside>
+
+    <!-- Contenido principal -->
+    <main class="content-wrap">
+        <div class="container-fluid">
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a th:href="@{/inicio}">Inicio</a></li>
+                    <li class="breadcrumb-item"><a th:href="@{/inventario}">Inventario</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Nuevo Repuesto</li>
+                </ol>
+            </nav>
+
+            <!-- Titulo -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 mb-0">
+                    <i class="fa-solid fa-box-open me-2"></i>
+                    Agregar Nuevo Repuesto
+                </h1>
+            </div>
+
+            <!-- Mensajes Flash -->
+            <div th:if="${mensaje}" th:class="'alert alert-' + ${tipoMensaje} + ' alert-dismissible fade show'" role="alert">
+                <span th:text="${mensaje}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <!-- Formulario -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="card-title mb-0">Informacion del Repuesto</h5>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/inventario/crear}" th:object="${repuesto}" method="post">
+                        <div class="row">
+                            <!-- Codigo -->
+                            <div class="col-md-6 mb-3">
+                                <label for="codigo" class="form-label">
+                                    Codigo del Repuesto <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="codigo" th:field="*{codigo}" 
+                                       placeholder="Ej: REP-001" required>
+                                <small class="form-text text-muted">El codigo debe ser unico</small>
+                            </div>
+
+                            <!-- Nombre -->
+                            <div class="col-md-6 mb-3">
+                                <label for="nombre" class="form-label">
+                                    Nombre del Repuesto <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="nombre" th:field="*{nombre}" 
+                                       placeholder="Ej: Disco Duro SSD 500GB" required>
+                            </div>
+
+                            <!-- Categoria -->
+                            <div class="col-md-6 mb-3">
+                                <label for="categoria" class="form-label">
+                                    Categoria <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="categoria" th:field="*{categoria}" required>
+                                    <option value="">Seleccionar categoria</option>
+                                    <option value="Hardware">Hardware</option>
+                                    <option value="Perifericos">Perifericos</option>
+                                    <option value="Cables">Cables</option>
+                                    <option value="Accesorios">Accesorios</option>
+                                    <option value="Consumibles">Consumibles</option>
+                                    <option value="Software">Software</option>
+                                    <option value="Herramientas">Herramientas</option>
+                                    <option value="General">General</option>
+                                </select>
+                            </div>
+
+                            <!-- Ubicacion -->
+                            <div class="col-md-6 mb-3">
+                                <label for="ubicacion" class="form-label">
+                                    Ubicacion <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="ubicacion" th:field="*{ubicacion}" 
+                                       placeholder="Ej: Estante A - Nivel 2" required>
+                            </div>
+
+                            <!-- Cantidad Disponible -->
+                            <div class="col-md-4 mb-3">
+                                <label for="cantidadDisponible" class="form-label">
+                                    Cantidad Disponible <span class="text-danger">*</span>
+                                </label>
+                                <input type="number" class="form-control" id="cantidadDisponible" 
+                                       th:field="*{cantidadDisponible}" min="0" value="0" required>
+                            </div>
+
+                            <!-- Stock Minimo -->
+                            <div class="col-md-4 mb-3">
+                                <label for="stockMinimo" class="form-label">
+                                    Stock Minimo <span class="text-danger">*</span>
+                                </label>
+                                <input type="number" class="form-control" id="stockMinimo" 
+                                       th:field="*{stockMinimo}" min="1" value="3" required>
+                                <small class="form-text text-muted">Alerta cuando este por debajo</small>
+                            </div>
+
+                            <!-- Precio Unitario -->
+                            <div class="col-md-4 mb-3">
+                                <label for="precioUnitario" class="form-label">
+                                    Precio Unitario (S/) <span class="text-danger">*</span>
+                                </label>
+                                <input type="number" class="form-control" id="precioUnitario" 
+                                       th:field="*{precioUnitario}" step="0.01" min="0" value="0.00" required>
+                            </div>
+                        </div>
+
+                        <!-- Informacion adicional -->
+                        <div class="alert alert-info mt-3">
+                            <strong><i class="fa-solid fa-info-circle me-2"></i>Nota:</strong>
+                            Los campos marcados con <span class="text-danger">*</span> son obligatorios.
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a th:href="@{/inventario}" class="btn btn-secondary">
+                                <i class="fa-solid fa-times me-1"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fa-solid fa-save me-1"></i> Guardar Repuesto
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Card de ayuda -->
+            <div class="card border-primary mt-4">
+                <div class="card-body">
+                    <h6 class="card-title text-primary">
+                        <i class="fa-solid fa-lightbulb me-2"></i>
+                        Consejos para la gestion de inventario
+                    </h6>
+                    <ul class="mb-0">
+                        <li>Usa codigos unicos y descriptivos para facilitar la busqueda</li>
+                        <li>Define un stock minimo adecuado para evitar desabastecimiento</li>
+                        <li>Organiza los repuestos por categoria y ubicacion fisica</li>
+                        <li>Actualiza el inventario regularmente para mantener datos precisos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+
+    <!-- Scripts -->
+    <div th:replace="~{layout :: scripts}"></div>
+</body>
+</html>

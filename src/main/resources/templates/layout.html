@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo != null ? titulo + ' | Soporti' : 'Soporti'}">Soporti</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <!-- CSS personalizados por componente -->
+    <link rel="stylesheet" th:href="@{/css/variables.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/componentes.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/tickets.css}">
+    <link rel="stylesheet" th:href="@{/css/kanban.css}">
+    <link rel="stylesheet" th:href="@{/css/inventario.css}">
+</head>
+<body>
+
+<!-- NAVBAR MODERNO -->
+<nav th:fragment="navbar" class="navbar-modern fixed-top">
+    <div class="navbar-container">
+        <!-- Botón sidebar toggle (desktop) y menú mobile -->
+        <div class="navbar-left">
+            <button class="sidebar-toggle-btn d-none d-lg-inline-flex" id="navbarSidebarToggle" title="Colapsar/Expandir sidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <button class="mobile-menu-btn d-lg-none" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#sidebarOffcanvas">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <a class="navbar-brand" th:href="@{/}">
+                <i class="fa-solid fa-headset"></i>
+                <span class="brand-text">Soporti</span>
+            </a>
+        </div>
+
+        <!-- Búsqueda central -->
+        <div class="navbar-search d-none d-md-flex">
+            <div class="search-wrapper">
+                <i class="fa-solid fa-search search-icon"></i>
+                <input type="search" class="search-input" placeholder="Buscar tickets, clientes, repuestos...">
+                <kbd class="search-kbd">Ctrl+K</kbd>
+            </div>
+        </div>
+
+        <!-- Acciones derecha -->
+        <div class="navbar-right">
+            <!-- Botón Nuevo Ticket -->
+            <a th:href="@{/tickets}" class="btn-new-ticket d-none d-lg-flex" title="Crear nuevo ticket">
+                <i class="fa-solid fa-plus"></i>
+                <span>Nuevo Ticket</span>
+            </a>
+
+            <!-- Notificaciones -->
+            <div class="navbar-item dropdown">
+                <button class="navbar-icon-btn" type="button" data-bs-toggle="dropdown" title="Notificaciones">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="badge-notification">3</span>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end navbar-dropdown">
+                    <div class="dropdown-header d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0">Notificaciones</h6>
+                        <span class="badge bg-primary rounded-pill">3</span>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item notification-item" href="#">
+                        <div class="notification-icon bg-info">
+                            <i class="fa-solid fa-ticket"></i>
+                        </div>
+                        <div class="notification-content">
+                            <p class="notification-title">Nuevo ticket asignado</p>
+                            <p class="notification-text">TK-2024 - Problema de conectividad</p>
+                            <span class="notification-time">Hace 5 min</span>
+                        </div>
+                    </a>
+                    <a class="dropdown-item notification-item" href="#">
+                        <div class="notification-icon bg-warning">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div class="notification-content">
+                            <p class="notification-title">SLA próximo a vencer</p>
+                            <p class="notification-text">TK-2018 vence en 30 minutos</p>
+                            <span class="notification-time">Hace 15 min</span>
+                        </div>
+                    </a>
+                    <a class="dropdown-item notification-item" href="#">
+                        <div class="notification-icon bg-success">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+                        <div class="notification-content">
+                            <p class="notification-title">Stock bajo</p>
+                            <p class="notification-text">Cable HDMI bajo stock mínimo</p>
+                            <span class="notification-time">Hace 1 hora</span>
+                        </div>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item text-center text-primary small" href="#">Ver todas las notificaciones</a>
+                </div>
+            </div>
+
+            <!-- Tema -->
+            <button id="themeToggle" class="navbar-icon-btn" title="Cambiar tema">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <!-- Usuario -->
+            <div class="navbar-item dropdown">
+                <button class="navbar-user-btn" type="button" data-bs-toggle="dropdown">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=0d6efd&color=fff" 
+                         alt="Admin" class="user-avatar">
+                    <span class="user-name d-none d-xl-inline">admin</span>
+                    <i class="fa-solid fa-chevron-down d-none d-xl-inline"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end navbar-dropdown">
+                    <li class="dropdown-header">
+                        <div class="d-flex align-items-center">
+                            <img src="https://ui-avatars.com/api/?name=Admin&background=0d6efd&color=fff" 
+                                 alt="Admin" class="rounded-circle me-2" width="40" height="40">
+                            <div>
+                                <div class="fw-semibold">admin</div>
+                                <small class="text-muted">admin@soporti.com</small>
+                            </div>
+                        </div>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-user me-2"></i>Mi Perfil</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-gear me-2"></i>Configuración</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-circle-question me-2"></i>Ayuda</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="#"><i class="fa-solid fa-right-from-bracket me-2"></i>Cerrar sesión</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- SIDEBAR MODERNO -->
+<aside th:fragment="sidebar" class="sidebar-modern d-none d-lg-flex" id="sidebarModern">
+    <div class="sidebar-inner">
+        <!-- Botón de colapsar/expandir -->
+        <button class="sidebar-toggle" id="sidebarToggle" title="Colapsar/Expandir">
+            <i class="fa-solid fa-angles-left"></i>
+        </button>
+        
+        <!-- Navegación -->
+        <nav class="sidebar-nav">
+            <!-- Dashboard -->
+            <a class="sidebar-item" th:href="@{/}" th:classappend="${#strings.equals(seccionActiva, 'inicio')} ? 'active' : ''">
+                <i class="sidebar-icon fa-solid fa-gauge"></i>
+                <span class="sidebar-text">Dashboard</span>
+            </a>
+            
+            <!-- Menú Tickets con submenús -->
+            <div class="sidebar-menu">
+                <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#ticketsMenu">
+                    <i class="sidebar-icon fa-solid fa-ticket"></i>
+                    <span class="sidebar-text">Tickets</span>
+                    <i class="sidebar-arrow fa-solid fa-chevron-down ms-auto"></i>
+                </button>
+                <div class="collapse sidebar-submenu" id="ticketsMenu">
+                    <a class="sidebar-subitem" th:href="@{/tickets}" th:classappend="${#strings.equals(seccionActiva, 'tickets')} ? 'active' : ''">
+                        <i class="sidebar-subicon fa-solid fa-list"></i>
+                        <span class="sidebar-text">Listado</span>
+                    </a>
+                    <a class="sidebar-subitem" th:href="@{/tickets/kanban}" th:classappend="${#strings.equals(seccionActiva, 'kanban')} ? 'active' : ''">
+                        <i class="sidebar-subicon fa-solid fa-table-columns"></i>
+                        <span class="sidebar-text">Kanban</span>
+                    </a>
+                    <a class="sidebar-subitem" th:href="@{/tickets/crear}">
+                        <i class="sidebar-subicon fa-solid fa-plus"></i>
+                        <span class="sidebar-text">Nuevo Ticket</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Inventario -->
+            <a class="sidebar-item" th:href="@{/inventario}" th:classappend="${#strings.equals(seccionActiva, 'inventario')} ? 'active' : ''">
+                <i class="sidebar-icon fa-solid fa-boxes-stacked"></i>
+                <span class="sidebar-text">Inventario</span>
+            </a>
+            
+            <!-- Menú Reportes con submenús -->
+            <div class="sidebar-menu">
+                <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#reportesMenu">
+                    <i class="sidebar-icon fa-solid fa-chart-line"></i>
+                    <span class="sidebar-text">Reportes</span>
+                    <i class="sidebar-arrow fa-solid fa-chevron-down ms-auto"></i>
+                </button>
+                <div class="collapse sidebar-submenu" id="reportesMenu">
+                    <a class="sidebar-subitem" href="#">
+                        <i class="sidebar-subicon fa-solid fa-chart-bar"></i>
+                        <span class="sidebar-text">Estadísticas</span>
+                    </a>
+                    <a class="sidebar-subitem" href="#">
+                        <i class="sidebar-subicon fa-solid fa-clock"></i>
+                        <span class="sidebar-text">SLA y Tiempos</span>
+                    </a>
+                    <a class="sidebar-subitem" href="#">
+                        <i class="sidebar-subicon fa-solid fa-users"></i>
+                        <span class="sidebar-text">Por Técnico</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Separador -->
+            <hr class="sidebar-divider">
+            
+            <!-- Configuración -->
+            <div class="sidebar-menu">
+                <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#configMenu">
+                    <i class="sidebar-icon fa-solid fa-gear"></i>
+                    <span class="sidebar-text">Configuración</span>
+                    <i class="sidebar-arrow fa-solid fa-chevron-down ms-auto"></i>
+                </button>
+                <div class="collapse sidebar-submenu" id="configMenu">
+                    <a class="sidebar-subitem" href="#">
+                        <i class="sidebar-subicon fa-solid fa-user"></i>
+                        <span class="sidebar-text">Mi Perfil</span>
+                    </a>
+                    <a class="sidebar-subitem" href="#">
+                        <i class="sidebar-subicon fa-solid fa-users-gear"></i>
+                        <span class="sidebar-text">Usuarios</span>
+                    </a>
+                    <a class="sidebar-subitem" href="#">
+                        <i class="sidebar-subicon fa-solid fa-sliders"></i>
+                        <span class="sidebar-text">Preferencias</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</aside>
+
+<!-- SIDEBAR MÓVIL -->
+<div th:fragment="sidebar-movil" class="offcanvas offcanvas-start sidebar-mobile" tabindex="-1" id="sidebarOffcanvas">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title"><i class="fa-solid fa-headset me-2"></i>Soporti</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body p-0">
+        <nav class="sidebar-nav-mobile">
+            <a class="sidebar-item" th:href="@{/}">
+                <i class="sidebar-icon fa-solid fa-gauge"></i>
+                <span class="sidebar-text">Dashboard</span>
+            </a>
+            
+            <div class="sidebar-menu">
+                <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#ticketsMenuMobile">
+                    <i class="sidebar-icon fa-solid fa-ticket"></i>
+                    <span class="sidebar-text">Tickets</span>
+                    <i class="sidebar-arrow fa-solid fa-chevron-down ms-auto"></i>
+                </button>
+                <div class="collapse sidebar-submenu" id="ticketsMenuMobile">
+                    <a class="sidebar-subitem" th:href="@{/tickets}">
+                        <i class="sidebar-subicon fa-solid fa-list"></i>
+                        <span class="sidebar-text">Listado</span>
+                    </a>
+                    <a class="sidebar-subitem" th:href="@{/tickets/kanban}">
+                        <i class="sidebar-subicon fa-solid fa-table-columns"></i>
+                        <span class="sidebar-text">Kanban</span>
+                    </a>
+                    <a class="sidebar-subitem" th:href="@{/tickets/crear}">
+                        <i class="sidebar-subicon fa-solid fa-plus"></i>
+                        <span class="sidebar-text">Nuevo Ticket</span>
+                    </a>
+                </div>
+            </div>
+            
+            <a class="sidebar-item" th:href="@{/inventario}">
+                <i class="sidebar-icon fa-solid fa-boxes-stacked"></i>
+                <span class="sidebar-text">Inventario</span>
+            </a>
+            
+            <div class="sidebar-menu">
+                <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#reportesMenuMobile">
+                    <i class="sidebar-icon fa-solid fa-chart-line"></i>
+                    <span class="sidebar-text">Reportes</span>
+                    <i class="sidebar-arrow fa-solid fa-chevron-down ms-auto"></i>
+                </button>
+                <div class="collapse sidebar-submenu" id="reportesMenuMobile">
+                    <a class="sidebar-subitem" href="#">
+                        <i class="sidebar-subicon fa-solid fa-chart-bar"></i>
+                        <span class="sidebar-text">Estadísticas</span>
+                    </a>
+                    <a class="sidebar-subitem" href="#">
+                        <i class="sidebar-subicon fa-solid fa-clock"></i>
+                        <span class="sidebar-text">SLA y Tiempos</span>
+                    </a>
+                    <a class="sidebar-subitem" href="#">
+                        <i class="sidebar-subicon fa-solid fa-users"></i>
+                        <span class="sidebar-text">Por Técnico</span>
+                    </a>
+                </div>
+            </div>
+            
+            <hr class="sidebar-divider">
+            
+            <div class="sidebar-menu">
+                <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#configMenuMobile">
+                    <i class="sidebar-icon fa-solid fa-gear"></i>
+                    <span class="sidebar-text">Configuración</span>
+                    <i class="sidebar-arrow fa-solid fa-chevron-down ms-auto"></i>
+                </button>
+                <div class="collapse sidebar-submenu" id="configMenuMobile">
+                    <a class="sidebar-subitem" href="#">
+                        <i class="sidebar-subicon fa-solid fa-user"></i>
+                        <span class="sidebar-text">Mi Perfil</span>
+                    </a>
+                    <a class="sidebar-subitem" href="#">
+                        <i class="sidebar-subicon fa-solid fa-users-gear"></i>
+                        <span class="sidebar-text">Usuarios</span>
+                    </a>
+                    <a class="sidebar-subitem" href="#">
+                        <i class="sidebar-subicon fa-solid fa-sliders"></i>
+                        <span class="sidebar-text">Preferencias</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer th:fragment="footer" class="footer bg-white border-top text-muted small py-3">
+    <div class="container-fluid d-flex justify-content-between">
+        <span>© 2025 Soporti - v1.0</span>
+        <span class="d-none d-sm-inline">Hecho con Spring Boot | Creado por Grupo 7</span>
+    </div>
+</footer>
+
+<!-- SCRIPTS -->
+<div th:fragment="scripts">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Theme Manager -->
+    <script th:src="@{/js/theme-manager.js}"></script>
+    <!-- Sidebar Manager -->
+    <script th:src="@{/js/sidebar-manager.js}"></script>
+</div>
+
+</body>
+</html>
