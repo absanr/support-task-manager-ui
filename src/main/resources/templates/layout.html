@@ -189,17 +189,21 @@
                     <i class="sidebar-arrow fa-solid fa-chevron-down ms-auto"></i>
                 </button>
                 <div class="collapse sidebar-submenu" id="reportesMenu">
-                    <a class="sidebar-subitem" href="#">
-                        <i class="sidebar-subicon fa-solid fa-chart-bar"></i>
-                        <span class="sidebar-text">Estadísticas</span>
+                    <a class="sidebar-subitem" th:href="@{/reportes}" th:classappend="${#strings.equals(seccionActiva, 'reportes')} ? 'active' : ''">
+                        <i class="sidebar-subicon fa-solid fa-chart-pie"></i>
+                        <span class="sidebar-text">General</span>
                     </a>
-                    <a class="sidebar-subitem" href="#">
+                    <a class="sidebar-subitem" th:href="@{/reportes?filtro=estadisticas}">
+                        <i class="sidebar-subicon fa-solid fa-chart-bar"></i>
+                        <span class="sidebar-text">Estadisticas</span>
+                    </a>
+                    <a class="sidebar-subitem" th:href="@{/reportes?filtro=sla}">
                         <i class="sidebar-subicon fa-solid fa-clock"></i>
                         <span class="sidebar-text">SLA y Tiempos</span>
                     </a>
-                    <a class="sidebar-subitem" href="#">
+                    <a class="sidebar-subitem" th:href="@{/reportes?filtro=tecnicos}">
                         <i class="sidebar-subicon fa-solid fa-users"></i>
-                        <span class="sidebar-text">Por Técnico</span>
+                        <span class="sidebar-text">Por Tecnico</span>
                     </a>
                 </div>
             </div>
@@ -280,17 +284,21 @@
                     <i class="sidebar-arrow fa-solid fa-chevron-down ms-auto"></i>
                 </button>
                 <div class="collapse sidebar-submenu" id="reportesMenuMobile">
-                    <a class="sidebar-subitem" href="#">
-                        <i class="sidebar-subicon fa-solid fa-chart-bar"></i>
-                        <span class="sidebar-text">Estadísticas</span>
+                    <a class="sidebar-subitem" th:href="@{/reportes}">
+                        <i class="sidebar-subicon fa-solid fa-chart-pie"></i>
+                        <span class="sidebar-text">General</span>
                     </a>
-                    <a class="sidebar-subitem" href="#">
+                    <a class="sidebar-subitem" th:href="@{/reportes?filtro=estadisticas}">
+                        <i class="sidebar-subicon fa-solid fa-chart-bar"></i>
+                        <span class="sidebar-text">Estadisticas</span>
+                    </a>
+                    <a class="sidebar-subitem" th:href="@{/reportes?filtro=sla}">
                         <i class="sidebar-subicon fa-solid fa-clock"></i>
                         <span class="sidebar-text">SLA y Tiempos</span>
                     </a>
-                    <a class="sidebar-subitem" href="#">
+                    <a class="sidebar-subitem" th:href="@{/reportes?filtro=tecnicos}">
                         <i class="sidebar-subicon fa-solid fa-users"></i>
-                        <span class="sidebar-text">Por Técnico</span>
+                        <span class="sidebar-text">Por Tecnico</span>
                     </a>
                 </div>
             </div>
@@ -325,7 +333,7 @@
 <!-- FOOTER -->
 <footer th:fragment="footer" class="footer bg-white border-top text-muted small py-3">
     <div class="container-fluid d-flex justify-content-between">
-        <span>© 2025 Soporti - v1.0</span>
+        <span>© 2025 Soporti - v2.0</span>
         <span class="d-none d-sm-inline">Hecho con Spring Boot | Creado por Grupo 7</span>
     </div>
 </footer>

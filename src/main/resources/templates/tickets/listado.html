@@ -213,5 +213,17 @@
     <!-- Scripts -->
     <div th:replace="~{layout :: scripts}"></div>
     
+    <!-- Script de filtros de tickets -->
+    <script th:src="@{/js/tickets-filtros.js}"></script>
+    <script th:inline="javascript">
+        // Pasar datos de Thymeleaf a JavaScript
+        const ticketsData = /*[[${tickets}]]*/ [];
+        
+        // Inicializar filtros cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            inicializarFiltrosTickets(ticketsData);
+        });
+    </script>
+    
 </body>
 </html>
