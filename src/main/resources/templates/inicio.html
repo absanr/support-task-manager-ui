@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}">
+    <title>Inicio | Soporti</title>
+</head>
+<body class="bg-light">
+    
+    <!-- Barra de navegación -->
+    <nav th:replace="~{layout :: navbar}"></nav>
+    
+    <!-- Sidebar -->
+    <aside th:replace="~{layout :: sidebar}"></aside>
+    <div th:replace="~{layout :: sidebar-movil}"></div>
+    
+    <!-- Contenido principal -->
+    <main class="content-wrap">
+        <div class="container-fluid py-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0"><i class="fa-solid fa-chart-line me-2"></i>Panel de Control</h2>
+                <a th:href="@{/tickets}" class="btn btn-primary btn-lg">
+                    <i class="fa-solid fa-ticket me-2"></i>
+                    Ver Todos los Tickets
+                </a>
+            </div>
+            
+            <!-- Indicadores principales - CARDS GRANDES TOUCH -->
+            <div class="row g-4 mb-4">
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <a th:href="@{/tickets}" class="text-decoration-none">
+                        <div class="kpi-card card shadow border-0 h-100 hover-lift">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="kpi-icon-large bg-warning bg-opacity-10 rounded-circle p-3 me-3">
+                                        <i class="fa-solid fa-clock fa-2x text-warning"></i>
+                                    </div>
+                                    <div>
+                                        <h1 class="display-4 mb-0 text-warning fw-bold" th:text="${ticketsPendientes}">0</h1>
+                                    </div>
+                                </div>
+                                <h5 class="card-title mb-1">Pendientes</h5>
+                                <p class="text-muted mb-0 small">Tickets sin asignar</p>
+                            </div>
+                            <div class="card-footer bg-warning bg-opacity-10 border-0 py-2 text-center">
+                                <small class="text-warning"><i class="fa-solid fa-arrow-right me-1"></i>Ver detalles</small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <a th:href="@{/tickets}" class="text-decoration-none">
+                        <div class="kpi-card card shadow border-0 h-100 hover-lift">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="kpi-icon-large bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                        <i class="fa-solid fa-gears fa-2x text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h1 class="display-4 mb-0 text-primary fw-bold" th:text="${ticketsEnProgreso}">0</h1>
+                                    </div>
+                                </div>
+                                <h5 class="card-title mb-1">En Progreso</h5>
+                                <p class="text-muted mb-0 small">En reparación activa</p>
+                            </div>
+                            <div class="card-footer bg-primary bg-opacity-10 border-0 py-2 text-center">
+                                <small class="text-primary"><i class="fa-solid fa-arrow-right me-1"></i>Ver detalles</small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <a th:href="@{/tickets}" class="text-decoration-none">
+                        <div class="kpi-card card shadow border-0 h-100 hover-lift">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="kpi-icon-large bg-success bg-opacity-10 rounded-circle p-3 me-3">
+                                        <i class="fa-solid fa-circle-check fa-2x text-success"></i>
+                                    </div>
+                                    <div>
+                                        <h1 class="display-4 mb-0 text-success fw-bold" th:text="${ticketsCerrados}">0</h1>
+                                    </div>
+                                </div>
+                                <h5 class="card-title mb-1">Completados</h5>
+                                <p class="text-muted mb-0 small">Entregados y cerrados</p>
+                            </div>
+                            <div class="card-footer bg-success bg-opacity-10 border-0 py-2 text-center">
+                                <small class="text-success"><i class="fa-solid fa-arrow-right me-1"></i>Ver detalles</small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <a th:href="@{/inventario}" class="text-decoration-none">
+                        <div class="kpi-card card shadow border-0 h-100 hover-lift">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="kpi-icon-large bg-danger bg-opacity-10 rounded-circle p-3 me-3">
+                                        <i class="fa-solid fa-boxes-stacked fa-2x text-danger"></i>
+                                    </div>
+                                    <div>
+                                        <h1 class="display-4 mb-0 text-danger fw-bold" th:text="${inventarioBajo}">0</h1>
+                                    </div>
+                                </div>
+                                <h5 class="card-title mb-1">Stock Bajo</h5>
+                                <p class="text-muted mb-0 small">Repuestos críticos</p>
+                            </div>
+                            <div class="card-footer bg-danger bg-opacity-10 border-0 py-2 text-center">
+                                <small class="text-danger"><i class="fa-solid fa-arrow-right me-1"></i>Ver inventario</small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Alertas de SLA - CARDS GRANDES -->
+            <div class="row g-4 mb-4">
+                <div class="col-12 col-md-4">
+                    <div class="card shadow border-0 h-100 bg-danger bg-opacity-10">
+                        <div class="card-body p-4 text-center">
+                            <div class="mb-3">
+                                <i class="fa-solid fa-triangle-exclamation text-danger" style="font-size: 4rem;"></i>
+                            </div>
+                            <h1 class="display-3 text-danger fw-bold mb-2" th:text="${ticketsVencidos}">0</h1>
+                            <h4 class="text-danger fw-semibold mb-2">SLA Vencido</h4>
+                            <p class="text-muted mb-0">Requieren atención inmediata</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-12 col-md-4">
+                    <div class="card shadow border-0 h-100 bg-warning bg-opacity-10">
+                        <div class="card-body p-4 text-center">
+                            <div class="mb-3">
+                                <i class="fa-solid fa-clock text-warning" style="font-size: 4rem;"></i>
+                            </div>
+                            <h1 class="display-3 text-warning fw-bold mb-2" th:text="${ticketsEnRiesgo}">0</h1>
+                            <h4 class="text-warning fw-semibold mb-2">En Riesgo</h4>
+                            <p class="text-muted mb-0">Menos de 25% del tiempo</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-12 col-md-4">
+                    <div class="card shadow border-0 h-100 bg-info bg-opacity-10">
+                        <div class="card-body p-4 text-center">
+                            <div class="mb-3">
+                                <i class="fa-solid fa-gauge-high text-info" style="font-size: 4rem;"></i>
+                            </div>
+                            <h1 class="display-3 text-info fw-bold mb-2">
+                                <span th:text="${#numbers.formatDecimal(tiempoPromedioResolucion, 1, 1)}">0.0</span>
+                            </h1>
+                            <h4 class="text-info fw-semibold mb-2">Tiempo Promedio</h4>
+                            <p class="text-muted mb-0">Resolución en horas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acceso rápido - BOTONES GRANDES TOUCH -->
+            <div class="row g-4 mb-4">
+                <div class="col-12 col-md-6">
+                    <a th:href="@{/tickets/kanban}" class="text-decoration-none">
+                        <div class="card shadow border-0 bg-gradient-primary text-white h-100 hover-lift">
+                            <div class="card-body p-4 d-flex align-items-center">
+                                <div class="me-4">
+                                    <i class="fa-solid fa-table-columns" style="font-size: 4rem;"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h3 class="card-title mb-2">Tablero Kanban</h3>
+                                    <p class="mb-0">Gestiona tickets visualmente con arrastrar y soltar</p>
+                                </div>
+                                <div>
+                                    <i class="fa-solid fa-chevron-right fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-12 col-md-6">
+                    <a th:href="@{/tickets}" class="text-decoration-none">
+                        <div class="card shadow border-0 bg-gradient-success text-white h-100 hover-lift">
+                            <div class="card-body p-4 d-flex align-items-center">
+                                <div class="me-4">
+                                    <i class="fa-solid fa-list-check" style="font-size: 4rem;"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h3 class="card-title mb-2">Lista de Tickets</h3>
+                                    <p class="mb-0">Ver y filtrar todos los tickets del sistema</p>
+                                </div>
+                                <div>
+                                    <i class="fa-solid fa-chevron-right fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Últimos tickets - CARDS EN LUGAR DE TABLA -->
+            <div class="card shadow border-0 mb-4">
+                <div class="card-header bg-white border-0 py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0"><i class="fa-solid fa-clock-rotate-left me-2"></i>Últimos Tickets</h4>
+                        <a th:href="@{/tickets}" class="btn btn-outline-primary">Ver todos</a>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <!-- Cards de tickets -->
+                    <div class="list-group list-group-flush">
+                        <a th:each="ticket : ${ultimosTickets}" 
+                           th:href="@{/tickets/{id}(id=${ticket.id})}"
+                           class="list-group-item list-group-item-action py-3 px-4">
+                            <div class="row align-items-center g-3">
+                                <div class="col-auto">
+                                    <div class="avatar-circle bg-primary bg-opacity-10">
+                                        <i class="fa-solid fa-ticket text-primary fa-lg"></i>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <div class="d-flex justify-content-between align-items-start mb-1">
+                                        <h5 class="mb-0 fw-bold" th:text="${ticket.id}">T-2001</h5>
+                                        <span class="badge fs-6 px-3 py-2" 
+                                              th:classappend="${ticket.estado == 'Backlog'} ? 'badge-estado-backlog' : 
+                                                              (${ticket.estado == 'Asignado'} ? 'badge-estado-asignado' : 
+                                                              (${ticket.estado == 'Entregado' || ticket.estado == 'Listo para entrega'} ? 'badge-estado-entregado' : 'bg-secondary'))"
+                                              th:text="${ticket.estado}">Estado</span>
+                                    </div>
+                                    <p class="mb-2 text-truncate" th:text="${ticket.descripcion}">Descripción del ticket</p>
+                                    <div class="d-flex flex-wrap gap-3 small text-muted">
+                                        <span><i class="fa-solid fa-user me-1"></i><span th:text="${ticket.cliente}">Cliente</span></span>
+                                        <span><i class="fa-solid fa-laptop me-1"></i><span th:text="${ticket.equipo}">Equipo</span></span>
+                                        <span><i class="fa-solid fa-screwdriver-wrench me-1"></i><span th:text="${ticket.tecnicoAsignado != null && !ticket.tecnicoAsignado.isEmpty()} ? ${ticket.tecnicoAsignado} : 'Sin asignar'">Técnico</span></span>
+                                        <span><i class="fa-solid fa-calendar me-1"></i><span th:text="${ticket.fechaLimite}">Fecha</span></span>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fa-solid fa-chevron-right text-muted"></i>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+    
+    <!-- Scripts -->
+    <div th:replace="~{layout :: scripts}"></div>
+    
+</body>
+</html>

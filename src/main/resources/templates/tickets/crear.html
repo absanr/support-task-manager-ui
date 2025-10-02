@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}">
+    <title>Crear Nuevo Ticket - Soporti</title>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav th:replace="~{layout :: navbar}"></nav>
+
+    <!-- Sidebar -->
+    <aside th:replace="~{layout :: sidebar}"></aside>
+
+    <!-- Contenido principal -->
+    <main class="content-wrap">
+        <div class="container-fluid">
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a th:href="@{/inicio}">Inicio</a></li>
+                    <li class="breadcrumb-item"><a th:href="@{/tickets}">Tickets</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Crear Nuevo Ticket</li>
+                </ol>
+            </nav>
+
+            <!-- Titulo -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 mb-0">
+                    <i class="fa-solid fa-plus-circle me-2"></i>
+                    Crear Nuevo Ticket
+                </h1>
+            </div>
+
+            <!-- Mensajes Flash -->
+            <div th:if="${mensaje}" th:class="'alert alert-' + ${tipoMensaje} + ' alert-dismissible fade show'" role="alert">
+                <span th:text="${mensaje}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <!-- Formulario -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">Informacion del Ticket</h5>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/tickets/crear}" th:object="${ticket}" method="post">
+                        
+                        <!-- Seccion 1: Informacion Basica -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2 mb-3">
+                                    <i class="fa-solid fa-info-circle me-2"></i>Informacion Basica
+                                </h5>
+                            </div>
+
+                            <!-- Cliente -->
+                            <div class="col-md-6 mb-3">
+                                <label for="cliente" class="form-label">Cliente <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="cliente" th:field="*{cliente}" 
+                                       placeholder="Nombre del cliente" required>
+                            </div>
+
+                            <!-- Equipo -->
+                            <div class="col-md-6 mb-3">
+                                <label for="equipo" class="form-label">Equipo</label>
+                                <input type="text" class="form-control" id="equipo" th:field="*{equipo}" 
+                                       placeholder="Ej: Laptop Dell Inspiron">
+                            </div>
+
+                            <!-- Descripcion -->
+                            <div class="col-md-12 mb-3">
+                                <label for="descripcion" class="form-label">Descripcion del Problema <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="descripcion" th:field="*{descripcion}" 
+                                          rows="4" placeholder="Describe detalladamente el problema..." required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Seccion 2: Clasificacion -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2 mb-3">
+                                    <i class="fa-solid fa-tags me-2"></i>Clasificacion
+                                </h5>
+                            </div>
+
+                            <!-- Prioridad -->
+                            <div class="col-md-4 mb-3">
+                                <label for="prioridad" class="form-label">Prioridad <span class="text-danger">*</span></label>
+                                <select class="form-select" id="prioridad" th:field="*{prioridad}" required>
+                                    <option value="">Seleccionar prioridad</option>
+                                    <option value="CRITICA">Critica</option>
+                                    <option value="ALTA">Alta</option>
+                                    <option value="MEDIA">Media</option>
+                                    <option value="BAJA">Baja</option>
+                                </select>
+                            </div>
+
+                            <!-- Estado -->
+                            <div class="col-md-4 mb-3">
+                                <label for="estado" class="form-label">Estado Inicial <span class="text-danger">*</span></label>
+                                <select class="form-select" id="estado" th:field="*{estado}" required>
+                                    <option value="">Seleccionar estado</option>
+                                    <option th:each="estado : ${estados}" 
+                                            th:value="${estado}" 
+                                            th:text="${estado}"
+                                            th:selected="${estado == 'BACKLOG'}">
+                                    </option>
+                                </select>
+                            </div>
+
+                            <!-- Categoria -->
+                            <div class="col-md-4 mb-3">
+                                <label for="categoria" class="form-label">Categoria</label>
+                                <select class="form-select" id="categoria" th:field="*{categoria}">
+                                    <option value="">Seleccionar categoria</option>
+                                    <option value="HARDWARE">Hardware</option>
+                                    <option value="SOFTWARE">Software</option>
+                                    <option value="RED">Red</option>
+                                    <option value="SOPORTE">Soporte</option>
+                                    <option value="MANTENIMIENTO">Mantenimiento</option>
+                                    <option value="INSTALACION">Instalacion</option>
+                                    <option value="CONFIGURACION">Configuracion</option>
+                                    <option value="OTRO">Otro</option>
+                                </select>
+                            </div>
+
+                            <!-- Etiquetas -->
+                            <div class="col-md-12 mb-3">
+                                <label for="etiquetas" class="form-label">Etiquetas</label>
+                                <input type="text" class="form-control" id="etiquetas" th:field="*{etiquetas}" 
+                                       placeholder="Ej: urgente, windows, impresora (separadas por comas)">
+                                <small class="form-text text-muted">Separa las etiquetas con comas</small>
+                            </div>
+                        </div>
+
+                        <!-- Seccion 3: Asignacion -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2 mb-3">
+                                    <i class="fa-solid fa-user-check me-2"></i>Asignacion
+                                </h5>
+                            </div>
+
+                            <!-- Tecnico Asignado -->
+                            <div class="col-md-12 mb-3">
+                                <label for="tecnicoAsignado" class="form-label">Tecnico Asignado</label>
+                                <input type="text" class="form-control" id="tecnicoAsignado" th:field="*{tecnicoAsignado}" 
+                                       placeholder="Nombre del tecnico">
+                            </div>
+                        </div>
+
+                        <!-- Seccion 4: SLA y Fechas -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2 mb-3">
+                                    <i class="fa-solid fa-clock me-2"></i>SLA y Fechas
+                                </h5>
+                            </div>
+
+                            <!-- SLA Horas -->
+                            <div class="col-md-4 mb-3">
+                                <label for="slaHoras" class="form-label">SLA (Horas)</label>
+                                <input type="number" class="form-control" id="slaHoras" th:field="*{slaHoras}" 
+                                       placeholder="24" min="1" value="24">
+                                <small class="form-text text-muted">Tiempo limite para resolver (horas)</small>
+                            </div>
+
+                            <!-- Fecha Inicio -->
+                            <div class="col-md-4 mb-3">
+                                <label for="fechaInicio" class="form-label">Fecha de Inicio</label>
+                                <input type="datetime-local" class="form-control" id="fechaInicio" th:field="*{fechaInicio}">
+                            </div>
+
+                            <!-- Fecha Limite -->
+                            <div class="col-md-4 mb-3">
+                                <label for="fechaLimite" class="form-label">Fecha Limite</label>
+                                <input type="datetime-local" class="form-control" id="fechaLimite" th:field="*{fechaLimite}">
+                            </div>
+                        </div>
+
+                        <!-- Seccion 5: Estado de Bloqueo -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2 mb-3">
+                                    <i class="fa-solid fa-lock me-2"></i>Estado de Bloqueo
+                                </h5>
+                            </div>
+
+                            <!-- Bloqueado -->
+                            <div class="col-md-12 mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="bloqueado" th:field="*{bloqueado}"
+                                           onchange="toggleMotivoBloqueo()">
+                                    <label class="form-check-label" for="bloqueado">
+                                        Ticket Bloqueado
+                                    </label>
+                                </div>
+                                <small class="form-text text-muted">Marca si el ticket esta bloqueado y no puede continuar</small>
+                            </div>
+
+                            <!-- Motivo Bloqueo -->
+                            <div class="col-md-12 mb-3" id="motivoBloqueoContainer" style="display: none;">
+                                <label for="motivoBloqueo" class="form-label">Motivo del Bloqueo</label>
+                                <textarea class="form-control" id="motivoBloqueo" th:field="*{motivoBloqueo}" 
+                                          rows="3" placeholder="Explica por que esta bloqueado el ticket..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a th:href="@{/tickets}" class="btn btn-secondary">
+                                <i class="fa-solid fa-times me-1"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-solid fa-save me-1"></i> Crear Ticket
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Script para mostrar/ocultar motivo de bloqueo -->
+                    <script>
+                        function toggleMotivoBloqueo() {
+                            const bloqueadoCheckbox = document.getElementById('bloqueado');
+                            const motivoContainer = document.getElementById('motivoBloqueoContainer');
+                            
+                            if (bloqueadoCheckbox.checked) {
+                                motivoContainer.style.display = 'block';
+                            } else {
+                                motivoContainer.style.display = 'none';
+                                document.getElementById('motivoBloqueo').value = '';
+                            }
+                        }
+
+                        // Ejecutar al cargar para mantener el estado
+                        document.addEventListener('DOMContentLoaded', function() {
+                            toggleMotivoBloqueo();
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+
+    <!-- Scripts -->
+    <div th:replace="~{layout :: scripts}"></div>
+</body>
+</html>

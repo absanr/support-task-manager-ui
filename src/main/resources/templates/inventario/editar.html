@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}">
+    <title>Editar Repuesto - Soporti</title>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav th:replace="~{layout :: navbar}"></nav>
+
+    <!-- Sidebar -->
+    <aside th:replace="~{layout :: sidebar}"></aside>
+
+    <!-- Contenido principal -->
+    <main class="content-wrap">
+        <div class="container-fluid">
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a th:href="@{/inicio}">Inicio</a></li>
+                    <li class="breadcrumb-item"><a th:href="@{/inventario}">Inventario</a></li>
+                    <li class="breadcrumb-item"><a th:href="@{/inventario/{codigo}(codigo=${repuesto.codigo})}" th:text="${repuesto.codigo}">Repuesto</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Editar</li>
+                </ol>
+            </nav>
+
+            <!-- Titulo -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 mb-0">
+                    <i class="fa-solid fa-pen-to-square me-2"></i>
+                    Editar Repuesto <span th:text="${repuesto.codigo}" class="text-success"></span>
+                </h1>
+            </div>
+
+            <!-- Mensajes Flash -->
+            <div th:if="${mensaje}" th:class="'alert alert-' + ${tipoMensaje} + ' alert-dismissible fade show'" role="alert">
+                <span th:text="${mensaje}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <!-- Formulario -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning">
+                    <h5 class="card-title mb-0">Modificar Informacion del Repuesto</h5>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/inventario/{codigo}/editar(codigo=${repuesto.codigo})}" 
+                          th:object="${repuesto}" method="post">
+                        
+                        <div class="row">
+                            <!-- Codigo (solo lectura) -->
+                            <div class="col-md-6 mb-3">
+                                <label for="codigo" class="form-label">
+                                    Codigo del Repuesto
+                                </label>
+                                <input type="text" class="form-control" id="codigo" th:value="${repuesto.codigo}" 
+                                       disabled readonly>
+                                <small class="form-text text-muted">
+                                    <i class="fa-solid fa-lock me-1"></i>
+                                    El codigo no puede modificarse
+                                </small>
+                            </div>
+
+                            <!-- Nombre -->
+                            <div class="col-md-6 mb-3">
+                                <label for="nombre" class="form-label">
+                                    Nombre del Repuesto <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="nombre" th:field="*{nombre}" 
+                                       placeholder="Ej: Disco Duro SSD 500GB" required>
+                            </div>
+
+                            <!-- Categoria -->
+                            <div class="col-md-6 mb-3">
+                                <label for="categoria" class="form-label">
+                                    Categoria <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="categoria" th:field="*{categoria}" required>
+                                    <option value="">Seleccionar categoria</option>
+                                    <option value="Hardware">Hardware</option>
+                                    <option value="Perifericos">Perifericos</option>
+                                    <option value="Cables">Cables</option>
+                                    <option value="Accesorios">Accesorios</option>
+                                    <option value="Consumibles">Consumibles</option>
+                                    <option value="Software">Software</option>
+                                    <option value="Herramientas">Herramientas</option>
+                                    <option value="General">General</option>
+                                </select>
+                            </div>
+
+                            <!-- Ubicacion -->
+                            <div class="col-md-6 mb-3">
+                                <label for="ubicacion" class="form-label">
+                                    Ubicacion <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="ubicacion" th:field="*{ubicacion}" 
+                                       placeholder="Ej: Estante A - Nivel 2" required>
+                            </div>
+
+                            <!-- Cantidad Disponible -->
+                            <div class="col-md-4 mb-3">
+                                <label for="cantidadDisponible" class="form-label">
+                                    Cantidad Disponible <span class="text-danger">*</span>
+                                </label>
+                                <input type="number" class="form-control" id="cantidadDisponible" 
+                                       th:field="*{cantidadDisponible}" min="0" required>
+                                <small th:if="${repuesto.esStockBajo()}" class="form-text text-danger">
+                                    <i class="fa-solid fa-exclamation-triangle me-1"></i>
+                                    Stock bajo
+                                </small>
+                            </div>
+
+                            <!-- Stock Minimo -->
+                            <div class="col-md-4 mb-3">
+                                <label for="stockMinimo" class="form-label">
+                                    Stock Minimo <span class="text-danger">*</span>
+                                </label>
+                                <input type="number" class="form-control" id="stockMinimo" 
+                                       th:field="*{stockMinimo}" min="1" required>
+                                <small class="form-text text-muted">Alerta cuando este por debajo</small>
+                            </div>
+
+                            <!-- Precio Unitario -->
+                            <div class="col-md-4 mb-3">
+                                <label for="precioUnitario" class="form-label">
+                                    Precio Unitario (S/) <span class="text-danger">*</span>
+                                </label>
+                                <input type="number" class="form-control" id="precioUnitario" 
+                                       th:field="*{precioUnitario}" step="0.01" min="0" required>
+                            </div>
+                        </div>
+
+                        <!-- Estado del stock -->
+                        <div th:if="${repuesto.esStockBajo()}" class="alert alert-warning">
+                            <strong>
+                                <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                                Advertencia:
+                            </strong>
+                            Este repuesto tiene stock bajo. Considera reordenar pronto.
+                        </div>
+                        <div th:unless="${repuesto.esStockBajo()}" class="alert alert-success">
+                            <strong>
+                                <i class="fa-solid fa-check-circle me-2"></i>
+                                Stock Normal:
+                            </strong>
+                            La cantidad actual esta por encima del stock minimo.
+                        </div>
+
+                        <!-- Informacion adicional (solo lectura) -->
+                        <div class="alert alert-info mt-3">
+                            <strong><i class="fa-solid fa-info-circle me-2"></i>Informacion:</strong>
+                            <ul class="mb-0 mt-2">
+                                <li>Codigo del Repuesto: <strong th:text="${repuesto.codigo}"></strong></li>
+                                <li>
+                                    Valor Total en Stock: 
+                                    <strong>S/ <span th:text="${#numbers.formatDecimal(repuesto.cantidadDisponible * repuesto.precioUnitario, 1, 2)}">0.00</span></strong>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a th:href="@{/inventario/{codigo}(codigo=${repuesto.codigo})}" class="btn btn-secondary">
+                                <i class="fa-solid fa-times me-1"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fa-solid fa-save me-1"></i> Guardar Cambios
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Card de advertencia -->
+            <div class="card border-warning mt-4">
+                <div class="card-body">
+                    <h6 class="card-title text-warning">
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                        Notas Importantes
+                    </h6>
+                    <ul class="mb-0">
+                        <li>Los cambios se aplicaran inmediatamente al guardar</li>
+                        <li>El codigo del repuesto no puede modificarse</li>
+                        <li>Verifica la cantidad disponible antes de guardar</li>
+                        <li>Ajusta el stock minimo segun tus necesidades operativas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+
+    <!-- Scripts -->
+    <div th:replace="~{layout :: scripts}"></div>
+</body>
+</html>

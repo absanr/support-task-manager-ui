@@ -1,0 +1,504 @@
+/**
+ * Estilos para componentes reutilizables
+ * Sistema de diseño estandarizado sin decoración excesiva
+ */
+
+/* ============================================
+   NAVBAR - Barra de navegación superior
+   ============================================ */
+.navbar {
+  background: var(--color-primario) !important;
+  box-shadow: var(--sombra-sm);
+  z-index: var(--z-fixed);
+  min-height: 3.5rem;
+}
+
+.navbar .navbar-brand {
+  font-weight: var(--peso-semibold);
+  font-size: var(--texto-lg);
+  transition: opacity var(--transicion-rapida);
+}
+
+.navbar .navbar-brand:hover {
+  opacity: 0.9;
+}
+
+/* ============================================
+   SIDEBAR - Menú lateral de navegación
+   ============================================ */
+.sidebar {
+  position: fixed;
+  top: 3.5rem;
+  left: 0;
+  width: 15.625rem;
+  height: calc(100% - 3.5rem);
+  overflow-y: auto;
+  background-color: var(--fondo-superficie) !important;
+  border-right: 1px solid var(--borde-claro) !important;
+  z-index: var(--z-sticky);
+}
+
+/* Forzar estilos de sidebar en modo oscuro */
+.theme-dark .sidebar,
+html.theme-dark .sidebar {
+  background-color: var(--fondo-superficie) !important;
+  border-right-color: var(--borde-claro) !important;
+}
+
+.sidebar .nav-link {
+  border-radius: var(--radio-base);
+  color: var(--texto-secundario);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  padding: var(--espacio-3) var(--espacio-4);
+  margin-bottom: var(--espacio-1);
+  transition: all var(--transicion-base);
+  min-height: var(--altura-minima-touch);
+  display: flex;
+  align-items: center;
+}
+
+.sidebar .nav-link:hover:not(.active) {
+  background-color: var(--fondo-hover);
+  color: var(--color-primario);
+}
+
+.sidebar .nav-link.active {
+  background-color: var(--fondo-seleccionado);
+  color: var(--color-primario);
+  font-weight: var(--peso-semibold);
+}
+
+/* ============================================
+   FOOTER - Pie de página
+   ============================================ */
+.footer {
+  margin-top: auto;
+  border-top: 1px solid var(--borde-claro);
+  background-color: var(--fondo-superficie) !important;
+  padding: var(--espacio-4) var(--espacio-6);
+  font-size: var(--texto-sm);
+  color: var(--texto-secundario);
+}
+
+/* Forzar estilos de footer en modo oscuro */
+.theme-dark .footer,
+html.theme-dark .footer {
+  background-color: var(--fondo-superficie) !important;
+  border-top-color: var(--borde-claro) !important;
+}
+
+@media (min-width: 992px) {
+  .footer {
+    margin-left: 15.625rem;
+  }
+}
+
+/* ============================================
+   CARDS - Tarjetas de contenido
+   ============================================ */
+.card {
+  border: 1px solid var(--borde-claro);
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-sm);
+  background-color: var(--fondo-superficie) !important;
+  transition: box-shadow var(--transicion-base);
+}
+
+.card:hover {
+  box-shadow: var(--sombra-base);
+}
+
+.card .card-header {
+  background-color: var(--fondo-superficie) !important;
+  border-bottom: 1px solid var(--borde-claro);
+  border-top-left-radius: var(--radio-md);
+  border-top-right-radius: var(--radio-md);
+  font-weight: var(--peso-semibold);
+  font-size: var(--texto-base);
+  padding: var(--espacio-4) var(--espacio-6);
+  color: var(--texto-primario);
+}
+
+.card .card-body {
+  padding: var(--espacio-6);
+}
+
+/* ============================================
+   BOTONES - Optimizados para touch y accesibilidad
+   ============================================ */
+.btn {
+  border-radius: var(--radio-base);
+  transition: all var(--transicion-base);
+  font-weight: var(--peso-medio);
+  font-size: var(--texto-base);
+  min-height: var(--altura-boton-base);
+  padding: var(--espacio-3) var(--espacio-6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn-lg {
+  min-height: var(--altura-boton-lg);
+  padding: var(--espacio-4) var(--espacio-8);
+  font-size: var(--texto-lg);
+}
+
+.btn-sm {
+  min-height: var(--altura-boton-sm);
+  padding: var(--espacio-2) var(--espacio-4);
+  font-size: var(--texto-sm);
+}
+
+.btn:focus-visible {
+  box-shadow: var(--sombra-focus);
+  outline: none;
+}
+
+.btn:hover:not(:disabled) {
+  box-shadow: var(--sombra-base);
+}
+
+.btn:active:not(:disabled) {
+  box-shadow: var(--sombra-xs);
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Variantes de color */
+.btn-primary {
+  background-color: var(--color-primario);
+  border-color: var(--color-primario);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primario-600);
+  border-color: var(--color-primario-600);
+}
+
+.btn-outline-primary {
+  color: var(--color-primario);
+  border-color: var(--color-primario);
+  background-color: transparent;
+}
+
+.btn-outline-primary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+.btn-success {
+  background-color: var(--color-exito);
+  border-color: var(--color-exito);
+  color: #ffffff;
+}
+
+.btn-warning {
+  background-color: var(--color-advertencia);
+  border-color: var(--color-advertencia);
+  color: var(--gris-900);
+}
+
+.btn-danger {
+  background-color: var(--color-error);
+  border-color: var(--color-error);
+  color: #ffffff;
+}
+
+/* ============================================
+   TABLAS - Presentación de datos
+   ============================================ */
+.table {
+  --bs-table-hover-bg: var(--fondo-hover);
+  font-size: var(--texto-sm);
+}
+
+.table thead th {
+  border-bottom: 2px solid var(--borde-medio) !important;
+  font-weight: var(--peso-semibold);
+  font-size: var(--texto-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--texto-secundario);
+  padding: var(--espacio-3) var(--espacio-4);
+  background-color: var(--fondo-pagina);
+}
+
+.table td,
+.table th {
+  border-color: var(--borde-claro) !important;
+  vertical-align: middle;
+  padding: var(--espacio-4);
+  color: var(--texto-primario);
+}
+
+.table-hover tbody tr {
+  transition: background-color var(--transicion-rapida);
+}
+
+.table-hover tbody tr:hover {
+  background-color: var(--fondo-hover) !important;
+}
+
+.table-responsive {
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-sm);
+  background: var(--fondo-superficie);
+  border: 1px solid var(--borde-claro);
+}
+
+/* ============================================
+   BADGES - Etiquetas de estado
+   ============================================ */
+.badge {
+  font-weight: var(--peso-medio);
+  padding: var(--espacio-1) var(--espacio-3);
+  min-height: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radio-base);
+  font-size: var(--texto-xs);
+  letter-spacing: 0.025em;
+}
+
+/* Badges de prioridad */
+.badge-prioridad-critica {
+  background-color: var(--color-error);
+  color: #ffffff;
+}
+
+.badge-prioridad-alta {
+  background-color: var(--color-advertencia);
+  color: var(--gris-900);
+}
+
+.badge-prioridad-media {
+  background-color: var(--color-info-100);
+  color: var(--color-info-700);
+}
+
+.badge-prioridad-baja {
+  background-color: var(--gris-300);
+  color: var(--gris-700);
+}
+
+/* Badges de estado */
+.badge-estado-backlog {
+  background-color: var(--gris-300);
+  color: var(--gris-800);
+}
+
+.badge-estado-asignado {
+  background-color: var(--color-primario-100);
+  color: var(--color-primario-700);
+}
+
+.badge-estado-proceso {
+  background-color: var(--color-advertencia-100);
+  color: var(--color-advertencia-700);
+}
+
+.badge-estado-entregado {
+  background-color: var(--color-exito-100);
+  color: var(--color-exito-700);
+}
+
+/* ============================================
+   FORMULARIOS - Inputs y controles
+   ============================================ */
+.form-control,
+.form-select {
+  border-radius: var(--radio-base);
+  border: 1px solid var(--borde-medio);
+  background-color: var(--fondo-superficie);
+  color: var(--texto-primario);
+  transition: all var(--transicion-base);
+  min-height: var(--altura-input);
+  padding: var(--espacio-3) var(--espacio-4);
+  font-size: var(--texto-base);
+}
+
+.form-control-lg,
+.form-select-lg {
+  min-height: var(--altura-boton-lg);
+  padding: var(--espacio-4) var(--espacio-5);
+  font-size: var(--texto-lg);
+}
+
+.form-control-sm,
+.form-select-sm {
+  min-height: var(--altura-boton-sm);
+  padding: var(--espacio-2) var(--espacio-3);
+  font-size: var(--texto-sm);
+}
+
+.form-control:hover:not(:disabled),
+.form-select:hover:not(:disabled) {
+  border-color: var(--borde-fuerte);
+}
+
+.form-control:focus,
+.form-select:focus {
+  box-shadow: var(--sombra-focus);
+  border-color: var(--color-primario);
+  outline: none;
+  background-color: var(--fondo-superficie);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  background-color: var(--fondo-pagina);
+  color: var(--texto-deshabilitado);
+  cursor: not-allowed;
+}
+
+.form-label {
+  font-weight: var(--peso-medio);
+  margin-bottom: var(--espacio-2);
+  color: var(--texto-primario);
+  font-size: var(--texto-sm);
+}
+
+.form-text {
+  font-size: var(--texto-xs);
+  color: var(--texto-terciario);
+  margin-top: var(--espacio-1);
+}
+
+/* ============================================
+   UTILIDADES
+   ============================================ */
+.text-muted {
+  color: var(--texto-secundario) !important;
+}
+
+.fw-semibold {
+  font-weight: var(--peso-semibold) !important;
+}
+
+.fw-medium {
+  font-weight: var(--peso-medio) !important;
+}
+
+.fw-bold {
+  font-weight: var(--peso-bold) !important;
+}
+
+/* ============================================
+   MODO OSCURO - Sobrescribir Bootstrap
+   ============================================ */
+
+/* Tablas en modo oscuro */
+.theme-dark .table,
+html.theme-dark .table {
+  color: var(--texto-primario) !important;
+  border-color: var(--borde-claro) !important;
+}
+
+.theme-dark .table thead th,
+html.theme-dark .table thead th {
+  background-color: var(--fondo-pagina) !important;
+  color: var(--texto-secundario) !important;
+  border-bottom-color: var(--borde-medio) !important;
+}
+
+.theme-dark .table td,
+html.theme-dark .table td,
+.theme-dark .table th,
+html.theme-dark .table th {
+  border-color: var(--borde-claro) !important;
+  color: var(--texto-primario) !important;
+}
+
+.theme-dark .table-hover tbody tr:hover,
+html.theme-dark .table-hover tbody tr:hover {
+  background-color: var(--fondo-hover) !important;
+}
+
+.theme-dark .table-responsive,
+html.theme-dark .table-responsive {
+  background-color: var(--fondo-superficie) !important;
+  border-color: var(--borde-claro) !important;
+}
+
+/* Formularios en modo oscuro */
+.theme-dark .form-control,
+html.theme-dark .form-control,
+.theme-dark .form-select,
+html.theme-dark .form-select {
+  background-color: var(--fondo-superficie) !important;
+  border-color: var(--borde-medio) !important;
+  color: var(--texto-primario) !important;
+}
+
+.theme-dark .form-control:focus,
+html.theme-dark .form-control:focus,
+.theme-dark .form-select:focus,
+html.theme-dark .form-select:focus {
+  background-color: var(--fondo-superficie) !important;
+  border-color: var(--color-primario) !important;
+  box-shadow: var(--sombra-focus) !important;
+}
+
+.theme-dark .form-control:disabled,
+html.theme-dark .form-control:disabled,
+.theme-dark .form-select:disabled,
+html.theme-dark .form-select:disabled {
+  background-color: var(--fondo-pagina) !important;
+  color: var(--texto-deshabilitado) !important;
+}
+
+.theme-dark .form-label,
+html.theme-dark .form-label {
+  color: var(--texto-primario) !important;
+}
+
+.theme-dark .form-text,
+html.theme-dark .form-text {
+  color: var(--texto-terciario) !important;
+}
+
+/* Botones outline en modo oscuro */
+.theme-dark .btn-outline-primary,
+html.theme-dark .btn-outline-primary {
+  color: var(--color-primario) !important;
+  border-color: var(--color-primario) !important;
+}
+
+.theme-dark .btn-outline-primary:hover,
+html.theme-dark .btn-outline-primary:hover {
+  background-color: var(--color-primario) !important;
+  color: #ffffff !important;
+}
+
+/* Badges de estado en modo oscuro - Ajustar contraste */
+.theme-dark .badge-prioridad-media,
+html.theme-dark .badge-prioridad-media {
+  background-color: var(--color-info-100);
+  color: var(--gris-900);
+}
+
+.theme-dark .badge-prioridad-baja,
+html.theme-dark .badge-prioridad-baja {
+  background-color: var(--gris-400);
+  color: var(--gris-900);
+}
+
+.theme-dark .badge-estado-backlog,
+html.theme-dark .badge-estado-backlog {
+  background-color: var(--gris-400);
+  color: var(--gris-900);
+}

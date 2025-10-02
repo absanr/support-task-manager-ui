@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}">
+    <title>Tablero Kanban - Tickets</title>
+</head>
+<body class="kanban-immersive-mode">
+    <!-- Navbar -->
+    <nav th:replace="~{layout :: navbar}"></nav>
+
+    <!-- Botones de accion flotantes -->
+    <div class="kanban-floating-actions">
+        <a th:href="@{/tickets}" class="btn-floating btn-list" title="Vista Lista">
+            <i class="fa-solid fa-list"></i>
+            <span>Vista Lista</span>
+        </a>
+        <a th:href="@{/tickets/crear}" class="btn-floating btn-new" title="Nuevo Ticket">
+            <i class="fa-solid fa-plus"></i>
+            <span>Nuevo Ticket</span>
+        </a>
+    </div>
+
+    <!-- Sidebar -->
+    <aside th:replace="~{layout :: sidebar}"></aside>
+
+    <!-- Contenido principal -->
+    <main class="content-wrap kanban-main-content">
+            <!-- Header como marca de agua -->
+            <div class="kanban-header-watermark">
+                <div class="kanban-header-left">
+                    <div class="header-icon-kanban">
+                        <i class="fa-solid fa-table-columns"></i>
+                    </div>
+                    <div class="header-info-kanban">
+                        <h1 class="kanban-title">Tablero Kanban</h1>
+                        <p class="kanban-subtitle">Gestion visual de tickets en tiempo real</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tablero Kanban Moderno -->
+            <div class="kanban-board-modern">
+                <!-- Iterar sobre cada estado -->
+                <div th:each="estado : ${estados}" class="kanban-column-modern">
+                    <!-- Header de la columna -->
+                    <div class="kanban-column-header-modern">
+                        <div class="column-title-wrapper">
+                            <span class="column-title-text" th:text="${estado}">Estado</span>
+                            <span class="column-count-badge" 
+                                  th:text="${ticketsPorEstado.get(estado) != null ? ticketsPorEstado.get(estado).size() : 0}">
+                                0
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Body de la columna con cards compactas -->
+                    <div class="kanban-column-body-modern">
+                        <!-- Tickets en este estado -->
+                        <div th:if="${ticketsPorEstado.get(estado) != null and !ticketsPorEstado.get(estado).isEmpty()}"
+                             th:each="ticket : ${ticketsPorEstado.get(estado)}" 
+                             class="kanban-card-modern"
+                             th:data-ticket-id="${ticket.id}">
+                            
+                            <!-- Header compacto: ID + Prioridad -->
+                            <div class="kanban-card-header-compact">
+                                <span class="ticket-id-kanban" th:text="${ticket.id}">T-2001</span>
+                                <span class="badge-priority-mini" 
+                                      th:classappend="${ticket.prioridad == 'Critica' ? 'priority-critical' : 
+                                                       ticket.prioridad == 'Alta' ? 'priority-high' : 
+                                                       ticket.prioridad == 'Media' ? 'priority-medium' : 'priority-low'}"
+                                      th:text="${ticket.prioridad}">
+                                    ALTA
+                                </span>
+                            </div>
+
+                            <!-- Descripcion compacta -->
+                            <div class="kanban-card-description" th:text="${ticket.descripcion}">
+                                No enciende la computadora
+                            </div>
+
+                            <!-- Informacion en grid compacto -->
+                            <div class="kanban-card-info-grid">
+                                <div class="info-item-kanban">
+                                    <i class="fa-solid fa-user"></i>
+                                    <span class="info-text-kanban" th:text="${ticket.cliente}">Juan Perez</span>
+                                </div>
+                                <div class="info-item-kanban" th:if="${ticket.equipo != null and !ticket.equipo.isEmpty()}">
+                                    <i class="fa-solid fa-laptop"></i>
+                                    <span class="info-text-kanban" th:text="${ticket.equipo}">Laptop Dell</span>
+                                </div>
+                                <div class="info-item-kanban" th:if="${ticket.tecnicoAsignado != null and !ticket.tecnicoAsignado.isEmpty()}">
+                                    <i class="fa-solid fa-user-gear"></i>
+                                    <span class="info-text-kanban" th:text="${ticket.tecnicoAsignado}">Luis</span>
+                                </div>
+                            </div>
+
+                            <!-- SLA Badge compacto -->
+                            <div class="kanban-sla-indicator">
+                                <div th:if="${ticket.obtenerEstadoSLA() == 'normal'}" class="sla-badge-mini sla-ok">
+                                    <i class="fa-solid fa-check"></i>
+                                    <span th:text="${ticket.calcularHorasRestantes() + 'h'}">24h</span>
+                                </div>
+                                <div th:if="${ticket.obtenerEstadoSLA() == 'riesgo'}" class="sla-badge-mini sla-warning">
+                                    <i class="fa-solid fa-exclamation"></i>
+                                    <span>Riesgo</span>
+                                </div>
+                                <div th:if="${ticket.obtenerEstadoSLA() == 'vencido'}" class="sla-badge-mini sla-danger">
+                                    <i class="fa-solid fa-xmark"></i>
+                                    <span>Vencido</span>
+                                </div>
+                            </div>
+
+                            <!-- Acciones compactas -->
+                            <div class="kanban-card-actions-compact">
+                                <a th:href="@{/tickets/{id}(id=${ticket.id})}" 
+                                   class="btn-kanban-action btn-kanban-view"
+                                   data-tooltip="Ver">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                                <button class="btn-kanban-action btn-kanban-move btn-move-ticket"
+                                        th:data-ticket-id="${ticket.id}"
+                                        th:data-estado-actual="${ticket.estado}"
+                                        data-tooltip="Mover">
+                                    <i class="fa-solid fa-left-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Mensaje si no hay tickets -->
+                        <div th:if="${ticketsPorEstado.get(estado) == null or ticketsPorEstado.get(estado).isEmpty()}" 
+                             class="kanban-empty-modern">
+                            <i class="fa-solid fa-inbox"></i>
+                            <p>Sin tickets</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </main>
+
+    <!-- Modal para cambiar estado -->
+    <div class="modal fade" id="modalCambiarEstado" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                        Cambiar Estado del Ticket
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formCambiarEstado">
+                        <input type="hidden" id="ticketId" name="idTicket">
+                        <input type="hidden" id="estadoOrigen" name="estadoOrigen">
+
+                        <div class="mb-3">
+                            <label class="form-label">Ticket:</label>
+                            <p id="ticketInfo" class="fw-bold"></p>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Estado actual:</label>
+                            <p id="estadoActualInfo" class="text-muted"></p>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="estadoDestino" class="form-label">Nuevo estado: *</label>
+                            <select class="form-select" id="estadoDestino" name="estadoDestino" required>
+                                <option value="">Seleccione un estado</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="usuario" class="form-label">Usuario:</label>
+                            <input type="text" class="form-control" id="usuario" name="usuario" 
+                                   value="Tecnico" placeholder="Nombre del usuario">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="comentario" class="form-label">Comentario:</label>
+                            <textarea class="form-control" id="comentario" name="comentario" 
+                                      rows="3" placeholder="Agregue un comentario sobre el cambio..."></textarea>
+                        </div>
+
+                        <div id="alertaError" class="alert alert-danger d-none" role="alert"></div>
+                        <div id="alertaExito" class="alert alert-success d-none" role="alert"></div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnConfirmarCambio">
+                        <i class="fa-solid fa-check"></i>
+                        Confirmar Cambio
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar movil -->
+    <div th:replace="~{layout :: sidebar-movil}"></div>
+
+    <!-- Scripts -->
+    <div th:replace="~{layout :: scripts}"></div>
+
+    <!-- Script especifico para Kanban -->
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        document.addEventListener('DOMContentLoaded', function() {
+            const modalCambiarEstado = new bootstrap.Modal(document.getElementById('modalCambiarEstado'));
+            const formCambiarEstado = document.getElementById('formCambiarEstado');
+            const btnConfirmarCambio = document.getElementById('btnConfirmarCambio');
+            const alertaError = document.getElementById('alertaError');
+            const alertaExito = document.getElementById('alertaExito');
+
+            // Datos del workflow desde el servidor
+            const estadosPosibles = /*[[${estados}]]*/ [];
+            const ticketsPorEstado = /*[[${ticketsPorEstado}]]*/ {};
+
+            // Manejar clic en boton de mover ticket
+            document.querySelectorAll('.btn-move-ticket').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const ticketId = this.getAttribute('data-ticket-id');
+                    const estadoActual = this.getAttribute('data-estado-actual');
+
+                    // Buscar el ticket
+                    let ticket = null;
+                    for (const estado in ticketsPorEstado) {
+                        const tickets = ticketsPorEstado[estado];
+                        if (tickets && Array.isArray(tickets)) {
+                            ticket = tickets.find(t => t.id === ticketId);
+                            if (ticket) break;
+                        }
+                    }
+
+                    if (ticket) {
+                        abrirModalCambioEstado(ticket);
+                    }
+                });
+            });
+
+            function abrirModalCambioEstado(ticket) {
+                // Limpiar alertas
+                alertaError.classList.add('d-none');
+                alertaExito.classList.add('d-none');
+
+                // Rellenar informacion del ticket
+                document.getElementById('ticketId').value = ticket.id;
+                document.getElementById('estadoOrigen').value = ticket.estado;
+                document.getElementById('ticketInfo').textContent = ticket.id + ' - ' + ticket.descripcion;
+                document.getElementById('estadoActualInfo').textContent = ticket.estado;
+
+                // Obtener transiciones posibles (simulado - en produccion vendria del servidor)
+                const transicionesPosibles = obtenerTransicionesPosibles(ticket.estado);
+                
+                // Llenar select de estados destino
+                const selectEstado = document.getElementById('estadoDestino');
+                selectEstado.innerHTML = '<option value="">Seleccione un estado</option>';
+                transicionesPosibles.forEach(estado => {
+                    const option = document.createElement('option');
+                    option.value = estado;
+                    option.textContent = estado;
+                    selectEstado.appendChild(option);
+                });
+
+                // Mostrar modal
+                modalCambiarEstado.show();
+            }
+
+            function obtenerTransicionesPosibles(estadoActual) {
+                const transiciones = {
+                    'Backlog': ['Asignado', 'Cerrado'],
+                    'Asignado': ['En diagnostico', 'En espera', 'Cerrado'],
+                    'En diagnostico': ['En reparacion', 'En espera', 'Cerrado'],
+                    'En reparacion': ['En prueba', 'En espera', 'Cerrado'],
+                    'En espera': ['Asignado', 'En diagnostico', 'En reparacion', 'Cerrado'],
+                    'En prueba': ['Listo para entrega', 'En reparacion', 'Cerrado'],
+                    'Listo para entrega': ['Entregado', 'En reparacion', 'Cerrado'],
+                    'Entregado': ['Cerrado'],
+                    'Cerrado': []
+                };
+                return transiciones[estadoActual] || [];
+            }
+
+            // Manejar confirmacion de cambio de estado
+            btnConfirmarCambio.addEventListener('click', function() {
+                // Validar formulario
+                if (!formCambiarEstado.checkValidity()) {
+                    formCambiarEstado.reportValidity();
+                    return;
+                }
+
+                // Preparar datos
+                const transicion = {
+                    idTicket: document.getElementById('ticketId').value,
+                    estadoOrigen: document.getElementById('estadoOrigen').value,
+                    estadoDestino: document.getElementById('estadoDestino').value,
+                    usuario: document.getElementById('usuario').value || 'sistema',
+                    comentario: document.getElementById('comentario').value
+                };
+
+                // Deshabilitar boton
+                btnConfirmarCambio.disabled = true;
+                        btnConfirmarCambio.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Procesando...';                // Enviar solicitud
+                fetch('/tickets/transicion', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(transicion)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.exito) {
+                        alertaExito.textContent = data.mensaje;
+                        alertaExito.classList.remove('d-none');
+                        alertaError.classList.add('d-none');
+                        
+                        // Recargar pagina despues de 1.5 segundos
+                        setTimeout(() => {
+                            window.location.reload();
+                        }, 1500);
+                    } else {
+                        alertaError.textContent = data.mensaje;
+                        alertaError.classList.remove('d-none');
+                        alertaExito.classList.add('d-none');
+                        btnConfirmarCambio.disabled = false;
+                        btnConfirmarCambio.innerHTML = '<i class="fa-solid fa-check"></i> Confirmar Cambio';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alertaError.textContent = 'Error de comunicacion con el servidor';
+                    alertaError.classList.remove('d-none');
+                    btnConfirmarCambio.disabled = false;
+                    btnConfirmarCambio.innerHTML = '<i class="fa-solid fa-check"></i> Confirmar Cambio';
+                });
+            });
+
+            // Resetear boton al cerrar modal
+            document.getElementById('modalCambiarEstado').addEventListener('hidden.bs.modal', function() {
+                btnConfirmarCambio.disabled = false;
+                btnConfirmarCambio.innerHTML = '<i class="fa-solid fa-check"></i> Confirmar Cambio';
+                formCambiarEstado.reset();
+            });
+        });
+        /*]]>*/
+    </script>
+
+    <!-- Script para control del sidebar en Kanban -->
+    <script>
+        (function() {
+            'use strict';
+            
+            const STORAGE_SIDEBAR = 'kanban_sidebar_visible';
+            
+            const body = document.body;
+            const btnToggleSidebar = document.getElementById('navbarSidebarToggle');
+            const sidebar = document.getElementById('sidebarModern');
+            
+            // Inicializar estado: sidebar oculto por defecto
+            function init() {
+                const sidebarVisible = localStorage.getItem(STORAGE_SIDEBAR) === 'true';
+                
+                // Por defecto sidebar oculto
+                if (!sidebarVisible) {
+                    body.classList.add('hide-sidebar');
+                }
+                
+                // Forzar que el sidebar no este colapsado en modo Kanban
+                if (sidebar) {
+                    sidebar.classList.remove('collapsed');
+                    body.classList.remove('sidebar-collapsed');
+                }
+                
+                // Event listener
+                if (btnToggleSidebar) {
+                    btnToggleSidebar.addEventListener('click', toggleSidebar);
+                }
+                
+                // Actualizar icono segun estado inicial
+                updateSidebarIcon(!sidebarVisible);
+                
+                console.log('[Kanban] Sidebar inicializado:', sidebarVisible ? 'visible' : 'oculto');
+            }
+            
+            function toggleSidebar() {
+                body.classList.toggle('hide-sidebar');
+                const isHidden = body.classList.contains('hide-sidebar');
+                localStorage.setItem(STORAGE_SIDEBAR, !isHidden);
+                
+                // Actualizar icono segun estado
+                updateSidebarIcon(isHidden);
+                
+                // No permitir que el sidebar se colapse en modo Kanban
+                if (sidebar) {
+                    sidebar.classList.remove('collapsed');
+                    body.classList.remove('sidebar-collapsed');
+                }
+                
+                // Animacion del boton
+                if (btnToggleSidebar) {
+                    btnToggleSidebar.style.transform = 'scale(0.9)';
+                    setTimeout(() => {
+                        btnToggleSidebar.style.transform = '';
+                    }, 150);
+                }
+                
+                console.log('[Kanban] Sidebar:', isHidden ? 'oculto' : 'visible');
+            }
+            
+            function updateSidebarIcon(isHidden) {
+                if (btnToggleSidebar) {
+                    const icon = btnToggleSidebar.querySelector('i');
+                    if (icon) {
+                        // Cambiar icono: >>> cuando esta oculto, <<< cuando esta visible
+                        icon.className = isHidden ? 'fa-solid fa-angles-right' : 'fa-solid fa-angles-left';
+                        btnToggleSidebar.title = isHidden ? 'Mostrar Sidebar' : 'Ocultar Sidebar';
+                    }
+                }
+            }
+            
+            // Deshabilitar solo el boton del sidebar interno, mantener el del navbar
+            const sidebarToggleBtn = document.getElementById('sidebarToggle');
+            
+            if (sidebarToggleBtn) {
+                sidebarToggleBtn.style.display = 'none';
+            }
+            
+            // Asegurar que el boton del navbar este visible y funcional
+            if (btnToggleSidebar) {
+                btnToggleSidebar.style.display = 'flex';
+            }
+            
+            // Inicializar al cargar
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>

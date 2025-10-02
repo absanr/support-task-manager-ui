@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}">
+    <title>Detalle Ticket | Soporti</title>
+</head>
+<body class="bg-light">
+    
+    <!-- Barra de navegación -->
+    <nav th:replace="~{layout :: navbar}"></nav>
+    
+    <!-- Sidebar -->
+    <aside th:replace="~{layout :: sidebar}"></aside>
+    <div th:replace="~{layout :: sidebar-movil}"></div>
+    
+    <!-- Contenido principal -->
+    <main class="content-wrap">
+        <div class="container-fluid py-4">
+            
+            <!-- Encabezado -->
+            <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-1">
+                        <i class="fa-solid fa-ticket me-2 text-primary"></i>
+                        <span th:text="${ticket.id}">T-2001</span>
+                    </h2>
+                    <p class="text-muted mb-0">Detalle completo del ticket</p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a th:href="@{/tickets}" class="btn btn-outline-secondary">
+                        <i class="fa-solid fa-arrow-left me-2"></i>
+                        Volver
+                    </a>
+                    <a th:href="@{/tickets/{id}/editar(id=${ticket.id})}" class="btn btn-warning">
+                        <i class="fa-solid fa-pen-to-square me-2"></i>
+                        Editar
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Información del ticket TOUCH OPTIMIZADO -->
+            <div class="row g-4">
+                <!-- Columna principal -->
+                <div class="col-12 col-lg-8">
+                    <!-- Card de información general -->
+                    <div class="card shadow border-0 mb-4">
+                        <div class="card-header bg-primary text-white py-3">
+                            <h4 class="mb-0"><i class="fa-solid fa-circle-info me-2"></i>Información General</h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <!-- ID y Descripción -->
+                            <div class="mb-4 p-4 bg-light rounded">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="avatar-circle bg-primary bg-opacity-10 me-3">
+                                        <i class="fa-solid fa-hashtag text-primary fa-lg"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted d-block">ID del Ticket</small>
+                                        <h3 class="mb-0 text-primary fw-bold" th:text="${ticket.id}">T-2001</h3>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <label class="form-label fw-bold text-muted mb-2">DESCRIPCIÓN DEL PROBLEMA</label>
+                                    <p class="fs-5 mb-0" th:text="${ticket.descripcion}">No enciende la computadora</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Información en grid -->
+                            <div class="row g-3">
+                                <div class="col-12 col-md-6">
+                                    <div class="p-3 border rounded">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fa-solid fa-user fa-lg me-3 text-primary"></i>
+                                            <div>
+                                                <small class="text-muted d-block">Cliente</small>
+                                                <strong th:text="${ticket.cliente}">Juan Pérez</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="p-3 border rounded">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fa-solid fa-laptop fa-lg me-3 text-info"></i>
+                                            <div>
+                                                <small class="text-muted d-block">Equipo</small>
+                                                <strong th:text="${ticket.equipo}">Laptop Dell</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="p-3 border rounded">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fa-solid fa-tag fa-lg me-3 text-warning"></i>
+                                            <div>
+                                                <small class="text-muted d-block">Categoría</small>
+                                                <strong th:text="${ticket.categoria}">Hardware</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="p-3 border rounded">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fa-solid fa-tags fa-lg me-3 text-secondary"></i>
+                                            <div class="w-100">
+                                                <small class="text-muted d-block mb-2">Etiquetas</small>
+                                                <div>
+                                                    <span th:each="etiqueta : ${ticket.etiquetas}" 
+                                                          class="badge bg-secondary me-1 mb-1" 
+                                                          th:text="${etiqueta}">etiqueta</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline de trazabilidad -->
+                    <div class="card shadow border-0 mb-4">
+                        <div class="card-header bg-info text-white py-3">
+                            <h4 class="mb-0"><i class="fa-solid fa-timeline me-2"></i>Historial y Trazabilidad</h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="timeline">
+                                <!-- Creación del ticket -->
+                                <div class="timeline-item">
+                                    <div class="timeline-marker bg-primary"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-header">
+                                            <strong>Ticket Creado</strong>
+                                            <span class="timeline-date" th:text="${ticket.obtenerFechaCreacionFormateada()}">01/10/2025 10:30</span>
+                                        </div>
+                                        <p class="mb-0 text-muted">El ticket fue registrado en el sistema</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Transiciones del workflow (si existen) -->
+                                <div th:if="${ticket.tieneTransiciones()}">
+                                    <div class="timeline-item" th:each="transicion : ${ticket.historialTransiciones}">
+                                        <div class="timeline-marker bg-info"></div>
+                                        <div class="timeline-content">
+                                            <div class="timeline-header">
+                                                <strong>
+                                                    <span th:text="${transicion.estadoOrigen}">Backlog</span> 
+                                                    → 
+                                                    <span th:text="${transicion.estadoDestino}">Asignado</span>
+                                                </strong>
+                                                <span class="timeline-date" th:text="${transicion.obtenerFechaFormateada()}">01/10/2025 11:00</span>
+                                            </div>
+                                            <p class="mb-1"><small class="text-muted">Usuario:</small> <span th:text="${transicion.usuario}">Admin</span></p>
+                                            <p class="mb-0 text-muted" th:if="${transicion.tieneComentario()}" th:text="${transicion.comentario}">Comentario sobre la transición</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Estado actual -->
+                                <div class="timeline-item">
+                                    <div class="timeline-marker bg-success pulsing"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-header">
+                                            <strong>Estado Actual</strong>
+                                        </div>
+                                        <span class="badge" 
+                                              th:classappend="${ticket.estado == 'Backlog'} ? 'badge-estado-backlog' : 
+                                                              (${ticket.estado == 'Asignado'} ? 'badge-estado-asignado' : 
+                                                              (${ticket.estado == 'Entregado' || ticket.estado == 'Listo para entrega'} ? 'badge-estado-entregado' : 'bg-info'))"
+                                              th:text="${ticket.estado}">En proceso</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Columna lateral -->
+                <div class="col-12 col-lg-4">
+                    <!-- Card de estado y seguimiento -->
+                    <div class="card shadow border-0 mb-4">
+                        <div class="card-header bg-success text-white py-3">
+                            <h4 class="mb-0"><i class="fa-solid fa-chart-line me-2"></i>Estado y Seguimiento</h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <!-- Estado -->
+                            <div class="mb-3 p-3 bg-light rounded text-center">
+                                <small class="text-muted d-block mb-2">ESTADO ACTUAL</small>
+                                <span class="badge fs-5 px-4 py-2" 
+                                      th:classappend="${ticket.estado == 'Backlog'} ? 'badge-estado-backlog' : 
+                                                      (${ticket.estado == 'Asignado'} ? 'badge-estado-asignado' : 
+                                                      (${ticket.estado == 'Entregado' || ticket.estado == 'Listo para entrega'} ? 'badge-estado-entregado' : 'bg-info'))"
+                                      th:text="${ticket.estado}">Asignado</span>
+                            </div>
+                            
+                            <!-- Prioridad -->
+                            <div class="mb-3 p-3 bg-light rounded text-center">
+                                <small class="text-muted d-block mb-2">PRIORIDAD</small>
+                                <span class="badge fs-5 px-4 py-2" 
+                                      th:classappend="${ticket.prioridad == 'Crítica'} ? 'badge-prioridad-critica' : 
+                                                      (${ticket.prioridad == 'Alta'} ? 'badge-prioridad-alta' : 
+                                                      (${ticket.prioridad == 'Media'} ? 'badge-prioridad-media' : 'badge-prioridad-baja'))"
+                                      th:text="${ticket.prioridad}">Alta</span>
+                            </div>
+                            
+                            <!-- Técnico -->
+                            <div class="mb-3 p-3 border rounded">
+                                <div class="d-flex align-items-center">
+                                    <i class="fa-solid fa-user-gear fa-lg me-3 text-success"></i>
+                                    <div>
+                                        <small class="text-muted d-block">Técnico Asignado</small>
+                                        <strong th:text="${ticket.tecnicoAsignado != null && !ticket.tecnicoAsignado.isEmpty()} ? ${ticket.tecnicoAsignado} : 'SIN ASIGNAR'"
+                                                th:classappend="${ticket.tecnicoAsignado == null || ticket.tecnicoAsignado.isEmpty()} ? 'text-danger' : ''">Luis</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- SLA -->
+                            <div class="mb-3 p-3 border rounded">
+                                <div class="d-flex align-items-center">
+                                    <i class="fa-solid fa-clock fa-lg me-3 text-warning"></i>
+                                    <div>
+                                        <small class="text-muted d-block">SLA (Horas)</small>
+                                        <strong th:text="${ticket.slaHoras}">72</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Fecha límite -->
+                            <div class="mb-3 p-3 border rounded">
+                                <div class="d-flex align-items-center">
+                                    <i class="fa-solid fa-calendar fa-lg me-3 text-danger"></i>
+                                    <div>
+                                        <small class="text-muted d-block">Fecha Límite</small>
+                                        <strong th:text="${ticket.fechaLimite}">2025-09-10</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Alerta de bloqueo -->
+                            <div th:if="${ticket.bloqueado}" class="alert alert-warning border-0 shadow-sm">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fa-solid fa-lock fa-lg me-2"></i>
+                                    <strong>TICKET BLOQUEADO</strong>
+                                </div>
+                                <p class="mb-0 small" th:text="${ticket.motivoBloqueo}">Motivo del bloqueo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+    
+    <!-- Scripts -->
+    <div th:replace="~{layout :: scripts}"></div>
+    
+</body>
+</html>
