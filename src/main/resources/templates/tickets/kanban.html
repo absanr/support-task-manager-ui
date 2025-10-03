@@ -269,12 +269,12 @@
             function obtenerTransicionesPosibles(estadoActual) {
                 const transiciones = {
                     'Backlog': ['Asignado', 'Cerrado'],
-                    'Asignado': ['En diagnostico', 'En espera', 'Cerrado'],
-                    'En diagnostico': ['En reparacion', 'En espera', 'Cerrado'],
-                    'En reparacion': ['En prueba', 'En espera', 'Cerrado'],
-                    'En espera': ['Asignado', 'En diagnostico', 'En reparacion', 'Cerrado'],
-                    'En prueba': ['Listo para entrega', 'En reparacion', 'Cerrado'],
-                    'Listo para entrega': ['Entregado', 'En reparacion', 'Cerrado'],
+                    'Asignado': ['En diagnóstico', 'En espera', 'Cerrado'],
+                    'En diagnóstico': ['En reparación', 'En espera', 'Cerrado'],
+                    'En reparación': ['En prueba', 'En espera', 'Cerrado'],
+                    'En espera': ['Asignado', 'En diagnóstico', 'En reparación', 'Cerrado'],
+                    'En prueba': ['Listo para entrega', 'En reparación', 'Cerrado'],
+                    'Listo para entrega': ['Entregado', 'En reparación', 'Cerrado'],
                     'Entregado': ['Cerrado'],
                     'Cerrado': []
                 };
