@@ -4,6 +4,7 @@ import com.soporti.app.taskmanager.model.Ticket;
 import com.soporti.app.taskmanager.model.Transicion;
 import com.soporti.app.taskmanager.service.ServicioTicket;
 import com.soporti.app.taskmanager.service.ServicioWorkflow;
+import com.soporti.app.taskmanager.service.ServicioTecnico;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -22,10 +23,12 @@ public class ControladorTicket {
     
     private final ServicioTicket servicioTicket;
     private final ServicioWorkflow servicioWorkflow;
+    private final ServicioTecnico servicioTecnico;
     
-    public ControladorTicket(ServicioTicket servicioTicket, ServicioWorkflow servicioWorkflow) {
+    public ControladorTicket(ServicioTicket servicioTicket, ServicioWorkflow servicioWorkflow, ServicioTecnico servicioTecnico) {
         this.servicioTicket = servicioTicket;
         this.servicioWorkflow = servicioWorkflow;
+        this.servicioTecnico = servicioTecnico;
     }
     
     /**
@@ -59,6 +62,7 @@ public class ControladorTicket {
     public String mostrarKanban(Model model) {
         model.addAttribute("ticketsPorEstado", servicioWorkflow.obtenerTicketsPorEstado());
         model.addAttribute("estados", servicioWorkflow.obtenerEstados());
+        model.addAttribute("tecnicos", servicioTecnico.listarActivos());
         return "tickets/kanban";
     }
     
@@ -96,6 +100,7 @@ public class ControladorTicket {
     public String mostrarFormularioCrear(Model model) {
         model.addAttribute("ticket", new Ticket());
         model.addAttribute("estados", servicioWorkflow.obtenerEstados());
+        model.addAttribute("tecnicos", servicioTecnico.listarActivos());
         return "tickets/crear";
     }
     
@@ -125,6 +130,7 @@ public class ControladorTicket {
                 .map(ticket -> {
                     model.addAttribute("ticket", ticket);
                     model.addAttribute("estados", servicioWorkflow.obtenerEstados());
+                    model.addAttribute("tecnicos", servicioTecnico.listarActivos());
                     return "tickets/editar";
                 })
                 .orElseGet(() -> {

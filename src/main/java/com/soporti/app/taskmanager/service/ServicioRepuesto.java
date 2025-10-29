@@ -1,63 +1,44 @@
 package com.soporti.app.taskmanager.service;
 
 import com.soporti.app.taskmanager.model.Repuesto;
+import com.soporti.app.taskmanager.repository.RepuestoRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 /**
- * Servicio que gestiona el inventario de repuestos en memoria.
+ * Servicio que gestiona el inventario de repuestos con persistencia en MySQL.
+ * Utiliza Spring Data JPA para operaciones CRUD.
  */
 @Service
+@Transactional
 public class ServicioRepuesto {
     
-    private final List<Repuesto> repuestos = new ArrayList<>();
-    
-    public ServicioRepuesto() {
-        cargarDatosIniciales();
-    }
-    
-    /**
-     * Carga datos simulados de repuestos en memoria.
-     */
-    private void cargarDatosIniciales() {
-        repuestos.add(new Repuesto("REP-001", "Disco SSD 500GB", 12, "Almacén A"));
-        repuestos.add(new Repuesto("REP-002", "Memoria RAM 8GB", 3, "Almacén B"));
-        repuestos.add(new Repuesto("REP-003", "Tóner HP 12A", 1, "Almacén B"));
-        repuestos.add(new Repuesto("REP-004", "Ventilador CPU", 7, "Almacén C"));
-        repuestos.add(new Repuesto("REP-005", "Cable HDMI 2m", 2, "Almacén A"));
-        repuestos.add(new Repuesto("REP-006", "Fuente 500W", 5, "Almacén C"));
-        repuestos.add(new Repuesto("REP-007", "Mouse USB", 14, "Almacén A"));
-        repuestos.add(new Repuesto("REP-008", "Teclado USB", 9, "Almacén A"));
-        repuestos.add(new Repuesto("REP-009", "Router WiFi", 4, "Almacén D"));
-        repuestos.add(new Repuesto("REP-010", "Pantalla 24\"", 2, "Almacén D"));
-    }
+    @Autowired
+    private RepuestoRepository repuestoRepository;
     
     /**
      * Obtiene todos los repuestos.
      */
     public List<Repuesto> obtenerTodos() {
-        return new ArrayList<>(repuestos);
+        return repuestoRepository.findAll();
     }
     
     /**
      * Obtiene un repuesto por su código.
      */
     public Optional<Repuesto> obtenerPorCodigo(String codigo) {
-        return repuestos.stream()
-                .filter(r -> r.getCodigo().equals(codigo))
-                .findFirst();
+        return repuestoRepository.findByCodigo(codigo);
     }
     
     /**
      * Cuenta repuestos con stock bajo (menor o igual a 3 unidades).
      */
     public long contarStockBajo() {
-        return repuestos.stream()
-                .filter(r -> r.getStock() <= 3)
-                .count();
+        return repuestoRepository.findByCantidadDisponibleLessThanEqual(3).size();
     }
     
     /**
@@ -67,20 +48,16 @@ public class ServicioRepuesto {
      */
     public Repuesto crear(Repuesto repuesto) {
         if (repuesto.getCodigo() == null || repuesto.getCodigo().isEmpty()) {
-            // Generar código único basado en timestamp
-            repuesto.setCodigo("REP-" + System.currentTimeMillis());
+            // Generar código secuencial REP-001, REP-002, etc.
+            repuesto.setCodigo(generarCodigoSecuencial());
         }
         
         // Validar que no exista un repuesto con el mismo código
-        boolean existe = repuestos.stream()
-                .anyMatch(r -> r.getCodigo().equals(repuesto.getCodigo()));
-        
-        if (existe) {
+        if (repuestoRepository.existsByCodigo(repuesto.getCodigo())) {
             throw new IllegalArgumentException("Ya existe un repuesto con el código: " + repuesto.getCodigo());
         }
         
-        repuestos.add(repuesto);
-        return repuesto;
+        return repuestoRepository.save(repuesto);
     }
     
     /**
@@ -89,11 +66,19 @@ public class ServicioRepuesto {
      * @return true si se actualizó, false si no se encontró
      */
     public boolean actualizar(Repuesto repuestoActualizado) {
-        for (int i = 0; i < repuestos.size(); i++) {
-            if (repuestos.get(i).getCodigo().equals(repuestoActualizado.getCodigo())) {
-                repuestos.set(i, repuestoActualizado);
-                return true;
+        Optional<Repuesto> existente = repuestoRepository.findByCodigo(repuestoActualizado.getCodigo());
+        if (existente.isPresent()) {
+            // IMPORTANTE: Copiar el ID del repuesto existente para que JPA haga UPDATE en lugar de INSERT
+            Repuesto repuestoExistente = existente.get();
+            repuestoActualizado.setId(repuestoExistente.getId());
+            
+            // Preservar fechas de creación
+            if (repuestoActualizado.getFechaCreacion() == null) {
+                repuestoActualizado.setFechaCreacion(repuestoExistente.getFechaCreacion());
             }
+            
+            repuestoRepository.save(repuestoActualizado);
+            return true;
         }
         return false;
     }
@@ -104,6 +89,43 @@ public class ServicioRepuesto {
      * @return true si se eliminó, false si no se encontró
      */
     public boolean eliminar(String codigo) {
-        return repuestos.removeIf(repuesto -> repuesto.getCodigo().equals(codigo));
+        Optional<Repuesto> repuesto = repuestoRepository.findByCodigo(codigo);
+        if (repuesto.isPresent()) {
+            repuestoRepository.delete(repuesto.get());
+            return true;
+        }
+        return false;
+    }
+    
+    /**
+     * Genera un código secuencial para repuestos: REP-001, REP-002, etc.
+     * @return Código secuencial único
+     */
+    private String generarCodigoSecuencial() {
+        // Buscar el mayor número válido en códigos REP-XXX
+        int mayorNumero = 0;
+        
+        List<Repuesto> todosRepuestos = repuestoRepository.findAll();
+        for (Repuesto r : todosRepuestos) {
+            String codigo = r.getCodigo();
+            if (codigo != null && codigo.startsWith("REP-")) {
+                try {
+                    String numeroStr = codigo.substring(4);
+                    // Solo considerar códigos numéricos de 3 dígitos
+                    if (numeroStr.matches("\\d{3}")) {
+                        int numero = Integer.parseInt(numeroStr);
+                        if (numero > mayorNumero) {
+                            mayorNumero = numero;
+                        }
+                    }
+                } catch (NumberFormatException e) {
+                    // Ignorar códigos que no sean numéricos
+                }
+            }
+        }
+        
+        // Generar siguiente número con formato REP-001
+        int siguienteNumero = mayorNumero + 1;
+        return String.format("REP-%03d", siguienteNumero);
     }
 }

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}">
+    <title>Usuarios | Soporti</title>
+</head>
+<body class="bg-light">
+    
+    <!-- Barra de navegación -->
+    <nav th:replace="~{layout :: navbar}"></nav>
+    
+    <!-- Sidebar -->
+    <aside th:replace="~{layout :: sidebar}"></aside>
+    <div th:replace="~{layout :: sidebar-movil}"></div>
+    
+    <!-- Contenido principal -->
+    <main class="content-wrap">
+        <div class="container-fluid py-4">
+            
+            <!-- Encabezado -->
+            <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-1"><i class="fas fa-users me-2"></i>Gestión de Usuarios</h2>
+                    <p class="text-muted mb-0">Total de usuarios activos: <strong th:text="${totalActivos}">0</strong></p>
+                </div>
+                <div>
+                    <a th:href="@{/usuarios/crear}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>
+                        Nuevo Usuario
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Mensajes de alerta -->
+            <div th:if="${mensaje}" th:class="'alert alert-' + ${tipo} + ' alert-dismissible fade show'" role="alert">
+                <span th:text="${mensaje}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            
+            <!-- CARDS DE USUARIOS -->
+            <div class="row g-3">
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-3" th:each="usuario : ${usuarios}">
+                    <div class="card shadow border-0 h-100">
+                        <div class="card-body p-3">
+                            <!-- Username y estado -->
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-user-circle text-primary me-2 fs-4"></i>
+                                    <div>
+                                        <h6 class="mb-0" th:text="${usuario.username}">admin</h6>
+                                        <small class="text-muted" th:text="${usuario.nombreCompleto}">Administrador</small>
+                                    </div>
+                                </div>
+                                <span th:if="${usuario.activo}" class="badge bg-success">Activo</span>
+                                <span th:unless="${usuario.activo}" class="badge bg-secondary">Inactivo</span>
+                            </div>
+                            
+                            <!-- Email y rol -->
+                            <div class="mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-envelope text-info me-2"></i>
+                                    <small class="text-muted text-truncate" th:text="${usuario.email}">email@example.com</small>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <i class="me-2"
+                                       th:classappend="${usuario.rol == 'ADMIN' ? 'fas fa-crown text-warning' : (usuario.rol == 'TECNICO' ? 'fas fa-wrench text-primary' : 'fas fa-user text-secondary')}"></i>
+                                    <span class="badge"
+                                          th:classappend="${usuario.rol == 'ADMIN' ? 'bg-warning text-dark' : (usuario.rol == 'TECNICO' ? 'bg-primary' : 'bg-secondary')}"
+                                          th:text="${usuario.rol}">ADMIN</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Estado de cuenta -->
+                            <div class="mb-3 p-2 rounded" 
+                                 th:class="${usuario.cuentaBloqueada} ? 'bg-danger bg-opacity-10' : 'bg-light'">
+                                <div th:if="${usuario.cuentaBloqueada}" class="text-danger">
+                                    <i class="fas fa-lock me-1"></i>
+                                    <small>Cuenta bloqueada</small>
+                                </div>
+                                <div th:unless="${usuario.cuentaBloqueada}">
+                                    <small class="text-muted">
+                                        <i class="fas fa-clock me-1"></i>
+                                        Último acceso: 
+                                        <span th:if="${usuario.ultimoAcceso}" th:text="${#temporals.format(usuario.ultimoAcceso, 'dd/MM/yyyy')}">--</span>
+                                        <span th:unless="${usuario.ultimoAcceso}">Nunca</span>
+                                    </small>
+                                </div>
+                            </div>
+                            
+                            <!-- Botones de acción -->
+                            <div class="d-flex gap-2 flex-wrap align-items-center">
+                                <a th:href="@{/usuarios/{id}(id=${usuario.id})}" 
+                                   class="btn btn-primary btn-sm">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a th:href="@{/usuarios/{id}/editar(id=${usuario.id})}" 
+                                   class="btn btn-warning btn-sm">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+                                
+                                <!-- Switch activar/desactivar -->
+                                <div class="form-check form-switch ms-2">
+                                    <input class="form-check-input" 
+                                           type="checkbox" 
+                                           role="switch" 
+                                           th:id="'switch-' + ${usuario.id}"
+                                           th:checked="${usuario.activo}"
+                                           th:data-form-id="'form-' + ${usuario.id}"
+                                           onchange="document.getElementById(this.dataset.formId).submit()">
+                                    <label class="form-check-label small" th:for="'switch-' + ${usuario.id}">
+                                        <span th:text="${usuario.activo} ? 'Activo' : 'Inactivo'"></span>
+                                    </label>
+                                </div>
+                                <form th:id="'form-' + ${usuario.id}" 
+                                      th:action="@{/usuarios/cambiar-estado/{id}(id=${usuario.id})}" 
+                                      method="post" style="display: none;">
+                                    <input type="hidden" name="activo" th:value="${!usuario.activo}">
+                                </form>
+                                
+                                <!-- Botón eliminar -->
+                                <form th:action="@{/usuarios/eliminar/{id}(id=${usuario.id})}" method="post" 
+                                      class="d-inline" onsubmit="return confirm('¿Eliminar este usuario?');">
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mensaje si no hay usuarios -->
+            <div th:if="${#lists.isEmpty(usuarios)}" class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>
+                No hay usuarios registrados. <a th:href="@{/usuarios/crear}">Crear el primero</a>
+            </div>
+            
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+    
+    <!-- Scripts -->
+    <div th:replace="~{layout :: scripts}"></div>
+    
+</body>
+</html>

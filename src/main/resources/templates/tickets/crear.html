@@ -142,9 +142,16 @@
 
                             <!-- Tecnico Asignado -->
                             <div class="col-md-12 mb-3">
-                                <label for="tecnicoAsignado" class="form-label">Tecnico Asignado</label>
-                                <input type="text" class="form-control" id="tecnicoAsignado" th:field="*{tecnicoAsignado}" 
-                                       placeholder="Nombre del tecnico">
+                                <label for="tecnicoAsignado" class="form-label">Técnico Asignado</label>
+                                <select class="form-select" id="tecnicoAsignado" th:field="*{tecnicoAsignado}">
+                                    <option value="">-- Sin asignar --</option>
+                                    <option th:each="tecnico : ${tecnicos}" 
+                                            th:value="${tecnico.nombre}"
+                                            th:text="${tecnico.codigo + ' - ' + tecnico.nombre + ' (' + tecnico.especialidad + ')'}">
+                                        TEC-001 - Luis Martínez (Hardware)
+                                    </option>
+                                </select>
+                                <small class="text-muted">Selecciona el técnico responsable del ticket</small>
                             </div>
                         </div>
 
@@ -167,13 +174,13 @@
                             <!-- Fecha Inicio -->
                             <div class="col-md-4 mb-3">
                                 <label for="fechaInicio" class="form-label">Fecha de Inicio</label>
-                                <input type="datetime-local" class="form-control" id="fechaInicio" th:field="*{fechaInicio}">
+                                <input type="date" class="form-control" id="fechaInicio" th:field="*{fechaInicio}">
                             </div>
 
                             <!-- Fecha Limite -->
                             <div class="col-md-4 mb-3">
                                 <label for="fechaLimite" class="form-label">Fecha Limite</label>
-                                <input type="datetime-local" class="form-control" id="fechaLimite" th:field="*{fechaLimite}">
+                                <input type="date" class="form-control" id="fechaLimite" th:field="*{fechaLimite}">
                             </div>
                         </div>
 

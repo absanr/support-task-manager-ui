@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}">
+    <title>Crear Técnico | Soporti</title>
+</head>
+<body class="bg-light">
+    
+    <nav th:replace="~{layout :: navbar}"></nav>
+    <aside th:replace="~{layout :: sidebar}"></aside>
+    <div th:replace="~{layout :: sidebar-movil}"></div>
+    
+    <main class="content-wrap">
+        <div class="container-fluid py-4">
+            
+            <!-- Encabezado -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-1"><i class="fa-solid fa-user-gear me-2"></i>Crear Nuevo Técnico</h2>
+                    <p class="text-muted mb-0">Complete los datos del técnico</p>
+                </div>
+                <a th:href="@{/tecnicos}" class="btn btn-secondary">
+                    <i class="fa-solid fa-arrow-left me-2"></i>Volver
+                </a>
+            </div>
+            
+            <!-- Formulario -->
+            <div class="row">
+                <div class="col-lg-8 col-xl-6">
+                    <div class="card shadow border-0">
+                        <div class="card-body p-4">
+                            <form th:action="@{/tecnicos/crear}" th:object="${tecnico}" method="post">
+                                
+                                <!-- Código (auto-generado) -->
+                                <div class="alert alert-info">
+                                    <i class="fa-solid fa-info-circle me-2"></i>
+                                    El código del técnico se generará automáticamente (TEC-001, TEC-002, etc.)
+                                </div>
+                                
+                                <!-- Información Básica -->
+                                <h5 class="mb-3"><i class="fa-solid fa-id-card me-2"></i>Información Básica</h5>
+                                
+                                <div class="mb-3">
+                                    <label for="nombre" class="form-label">Nombre Completo <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="nombre" th:field="*{nombre}" 
+                                           placeholder="Luis Martínez García" required minlength="3" maxlength="100">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control" id="email" th:field="*{email}" 
+                                           placeholder="tecnico@ejemplo.com" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="telefono" class="form-label">Teléfono</label>
+                                    <input type="tel" class="form-control" id="telefono" th:field="*{telefono}" 
+                                           placeholder="+51987654321" pattern="^\+?[0-9]{7,15}$">
+                                    <small class="text-muted">Formato: +51987654321</small>
+                                </div>
+                                
+                                <hr class="my-4">
+                                
+                                <!-- Información Profesional -->
+                                <h5 class="mb-3"><i class="fa-solid fa-briefcase me-2"></i>Información Profesional</h5>
+                                
+                                <div class="mb-3">
+                                    <label for="especialidad" class="form-label">Especialidad</label>
+                                    <select class="form-select" id="especialidad" th:field="*{especialidad}">
+                                        <option value="">-- Seleccionar especialidad --</option>
+                                        <option value="Hardware">Hardware</option>
+                                        <option value="Software">Software</option>
+                                        <option value="Redes">Redes</option>
+                                        <option value="Seguridad">Seguridad</option>
+                                        <option value="Base de Datos">Base de Datos</option>
+                                        <option value="Cloud">Cloud</option>
+                                        <option value="General">General</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="nivel" class="form-label">Nivel</label>
+                                    <select class="form-select" id="nivel" th:field="*{nivel}">
+                                        <option value="">-- Seleccionar nivel --</option>
+                                        <option value="JUNIOR">JUNIOR - Técnico en formación</option>
+                                        <option value="SEMI_SENIOR">SEMI SENIOR - Técnico intermedio</option>
+                                        <option value="SENIOR">SENIOR - Técnico experimentado</option>
+                                        <option value="ESPECIALISTA">ESPECIALISTA - Experto en el área</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="usuario" class="form-label">Usuario Asociado</label>
+                                    <select class="form-select" id="usuario" th:field="*{usuario.id}">
+                                        <option value="">-- Sin usuario asociado --</option>
+                                        <option th:each="u : ${usuarios}" 
+                                                th:value="${u.id}" 
+                                                th:text="${u.username + ' - ' + u.nombreCompleto}">
+                                            usuario1 - Nombre
+                                        </option>
+                                    </select>
+                                    <small class="text-muted">Opcional: vincular con un usuario del sistema para autenticación</small>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="notas" class="form-label">Notas</label>
+                                    <textarea class="form-control" id="notas" th:field="*{notas}" rows="3"
+                                              placeholder="Certificaciones, horarios, información adicional..."></textarea>
+                                </div>
+                                
+                                <hr class="my-4">
+                                
+                                <!-- Estado -->
+                                <h5 class="mb-3"><i class="fa-solid fa-toggle-on me-2"></i>Estado</h5>
+                                
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="activo" th:field="*{activo}" checked>
+                                    <label class="form-check-label" for="activo">
+                                        Técnico activo (disponible para asignación)
+                                    </label>
+                                </div>
+                                
+                                <!-- Botones -->
+                                <div class="d-flex gap-2 mt-4">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fa-solid fa-save me-2"></i>Crear Técnico
+                                    </button>
+                                    <a th:href="@{/tecnicos}" class="btn btn-secondary">
+                                        <i class="fa-solid fa-times me-2"></i>Cancelar
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+    
+    <footer th:replace="~{layout :: footer}"></footer>
+    <div th:replace="~{layout :: scripts}"></div>
+    
+</body>
+</html>

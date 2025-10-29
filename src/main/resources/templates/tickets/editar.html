@@ -37,6 +37,25 @@
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
 
+            <!-- Alerta de Ticket Bloqueado -->
+            <div th:if="${ticket.bloqueado}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-lock fa-2x me-3"></i>
+                    <div>
+                        <h5 class="alert-heading mb-1">
+                            <i class="fa-solid fa-exclamation-triangle"></i> Ticket Bloqueado
+                        </h5>
+                        <p class="mb-0">
+                            Este ticket está bloqueado y <strong>no puede cambiar de estado</strong> hasta que sea desbloqueado.
+                        </p>
+                        <p th:if="${ticket.motivoBloqueo}" class="mb-0 mt-2">
+                            <strong>Motivo:</strong> <span th:text="${ticket.motivoBloqueo}"></span>
+                        </p>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
             <!-- Formulario -->
             <div class="card shadow-sm">
                 <div class="card-header bg-warning">
@@ -44,6 +63,10 @@
                 </div>
                 <div class="card-body">
                     <form th:action="@{/tickets/{id}/editar(id=${ticket.id})}" th:object="${ticket}" method="post">
+                        
+                        <!-- Campos ocultos para preservar IDs -->
+                        <input type="hidden" th:field="*{id}">
+                        <input type="hidden" th:field="*{idNumerico}">
                         
                         <!-- Informacion del Ticket (Solo Lectura) -->
                         <div class="alert alert-info mb-4">
@@ -112,14 +135,23 @@
 
                             <!-- Estado -->
                             <div class="col-md-4 mb-3">
-                                <label for="estado" class="form-label">Estado <span class="text-danger">*</span></label>
-                                <select class="form-select" id="estado" th:field="*{estado}" required>
+                                <label for="estado" class="form-label">
+                                    Estado <span class="text-danger">*</span>
+                                    <span th:if="${ticket.bloqueado}" class="badge bg-danger ms-2">
+                                        <i class="fa-solid fa-lock"></i> Bloqueado
+                                    </span>
+                                </label>
+                                <select class="form-select" id="estado" th:field="*{estado}" 
+                                        th:disabled="${ticket.bloqueado}" required>
                                     <option value="">Seleccionar estado</option>
                                     <option th:each="estado : ${estados}" 
                                             th:value="${estado}" 
                                             th:text="${estado}">
                                     </option>
                                 </select>
+                                <small th:if="${ticket.bloqueado}" class="form-text text-danger">
+                                    <i class="fa-solid fa-info-circle"></i> No se puede cambiar el estado mientras el ticket esté bloqueado
+                                </small>
                             </div>
 
                             <!-- Categoria -->
@@ -157,9 +189,16 @@
 
                             <!-- Tecnico Asignado -->
                             <div class="col-md-12 mb-3">
-                                <label for="tecnicoAsignado" class="form-label">Tecnico Asignado</label>
-                                <input type="text" class="form-control" id="tecnicoAsignado" th:field="*{tecnicoAsignado}" 
-                                       placeholder="Nombre del tecnico">
+                                <label for="tecnicoAsignado" class="form-label">Técnico Asignado</label>
+                                <select class="form-select" id="tecnicoAsignado" th:field="*{tecnicoAsignado}">
+                                    <option value="">-- Sin asignar --</option>
+                                    <option th:each="tecnico : ${tecnicos}" 
+                                            th:value="${tecnico.nombre}"
+                                            th:text="${tecnico.codigo + ' - ' + tecnico.nombre + ' (' + tecnico.especialidad + ')'}">
+                                        TEC-001 - Luis Martínez (Hardware)
+                                    </option>
+                                </select>
+                                <small class="text-muted">Selecciona el técnico responsable del ticket</small>
                             </div>
                         </div>
 
@@ -182,13 +221,13 @@
                             <!-- Fecha Inicio -->
                             <div class="col-md-4 mb-3">
                                 <label for="fechaInicio" class="form-label">Fecha de Inicio</label>
-                                <input type="datetime-local" class="form-control" id="fechaInicio" th:field="*{fechaInicio}">
+                                <input type="date" class="form-control" id="fechaInicio" th:field="*{fechaInicio}">
                             </div>
 
                             <!-- Fecha Limite -->
                             <div class="col-md-4 mb-3">
                                 <label for="fechaLimite" class="form-label">Fecha Limite</label>
-                                <input type="datetime-local" class="form-control" id="fechaLimite" th:field="*{fechaLimite}">
+                                <input type="date" class="form-control" id="fechaLimite" th:field="*{fechaLimite}">
                             </div>
 
                             <!-- Estado SLA (Solo Lectura) -->
@@ -247,11 +286,16 @@
                         function toggleMotivoBloqueo() {
                             const bloqueadoCheckbox = document.getElementById('bloqueado');
                             const motivoContainer = document.getElementById('motivoBloqueoContainer');
+                            const estadoSelect = document.getElementById('estado');
                             
                             if (bloqueadoCheckbox.checked) {
                                 motivoContainer.style.display = 'block';
+                                estadoSelect.disabled = true;
+                                estadoSelect.classList.add('bg-light');
                             } else {
                                 motivoContainer.style.display = 'none';
+                                estadoSelect.disabled = false;
+                                estadoSelect.classList.remove('bg-light');
                             }
                         }
 
@@ -274,6 +318,7 @@
                         <li>Los cambios se aplicaran inmediatamente al guardar</li>
                         <li>Se registrara un historial de los cambios realizados</li>
                         <li>Para cambios de estado complejos, usa el tablero Kanban</li>
+                        <li class="text-danger"><strong>Los tickets bloqueados no pueden cambiar de estado hasta ser desbloqueados</strong></li>
                     </ul>
                 </div>
             </div>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}">
+    <title>Técnicos | Soporti</title>
+</head>
+<body class="bg-light">
+    
+    <!-- Barra de navegación -->
+    <nav th:replace="~{layout :: navbar}"></nav>
+    
+    <!-- Sidebar -->
+    <aside th:replace="~{layout :: sidebar}"></aside>
+    <div th:replace="~{layout :: sidebar-movil}"></div>
+    
+    <!-- Contenido principal -->
+    <main class="content-wrap">
+        <div class="container-fluid py-4">
+            
+            <!-- Encabezado -->
+            <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-1"><i class="fas fa-user-gear me-2"></i>Gestión de Técnicos</h2>
+                    <p class="text-muted mb-0">
+                        Activos: <strong th:text="${totalActivos}">0</strong> | 
+                        Con capacidad: <strong th:text="${tecnicosConCapacidad}">0</strong>
+                    </p>
+                </div>
+                <div>
+                    <a th:href="@{/tecnicos/crear}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>
+                        Nuevo Técnico
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Mensajes de alerta -->
+            <div th:if="${mensaje}" th:class="'alert alert-' + ${tipo} + ' alert-dismissible fade show'" role="alert">
+                <span th:text="${mensaje}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            
+            <!-- CARDS DE TÉCNICOS -->
+            <div class="row g-3">
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-3" th:each="tecnico : ${tecnicos}">
+                    <div class="card shadow border-0 h-100">
+                        <div class="card-body p-3">
+                            <!-- Código y nombre -->
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="d-flex align-items-center flex-grow-1">
+                                    <i class="fas fa-user-tie text-primary me-2 fs-4"></i>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="badge bg-primary bg-opacity-10 text-primary" th:text="${tecnico.codigo}">TEC-001</span>
+                                            <span th:if="${tecnico.nivel}" 
+                                                  class="badge"
+                                                  th:classappend="${(tecnico.nivel == 'SENIOR' or tecnico.nivel == 'ESPECIALISTA') ? 'bg-warning text-dark' : (tecnico.nivel == 'SEMI_SENIOR' ? 'bg-info' : 'bg-secondary')}"
+                                                  th:text="${tecnico.nivel}">SENIOR</span>
+                                        </div>
+                                        <h6 class="mb-0 mt-1" th:text="${tecnico.nombre}">Luis Martínez</h6>
+                                    </div>
+                                </div>
+                                <span th:if="${tecnico.activo}" class="badge bg-success">Activo</span>
+                                <span th:unless="${tecnico.activo}" class="badge bg-secondary">Inactivo</span>
+                            </div>
+                            
+                            <!-- Especialidad y contacto -->
+                            <div class="mb-3">
+                                <div th:if="${tecnico.especialidad}" class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-microchip text-info me-2"></i>
+                                    <small><strong th:text="${tecnico.especialidad}">Hardware</strong></small>
+                                </div>
+                                <div class="d-flex align-items-center mb-1">
+                                    <i class="fas fa-envelope text-muted me-2"></i>
+                                    <small class="text-muted text-truncate" th:text="${tecnico.email}">email@example.com</small>
+                                </div>
+                                <div th:if="${tecnico.telefono}" class="d-flex align-items-center">
+                                    <i class="fas fa-phone text-muted me-2"></i>
+                                    <small class="text-muted" th:text="${tecnico.telefono}">+51987654321</small>
+                                </div>
+                            </div>
+                            
+                            <!-- Estadísticas -->
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <div class="p-2 bg-primary bg-opacity-10 rounded text-center">
+                                        <div class="fs-5 fw-bold text-primary" th:text="${tecnico.ticketsAsignados}">3</div>
+                                        <small class="text-muted">Asignados</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-2 bg-success bg-opacity-10 rounded text-center">
+                                        <div class="fs-5 fw-bold text-success" th:text="${tecnico.ticketsResueltos}">15</div>
+                                        <small class="text-muted">Resueltos</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Capacidad disponible -->
+                            <div class="mb-3 p-2 rounded"
+                                 th:class="${tecnico.tieneCapacidad()} ? 'bg-success bg-opacity-10' : 'bg-warning bg-opacity-10'">
+                                <small th:if="${tecnico.tieneCapacidad()}" class="text-success">
+                                    <i class="fas fa-check-circle me-1"></i>
+                                    Disponible para asignación
+                                </small>
+                                <small th:unless="${tecnico.tieneCapacidad()}" class="text-warning">
+                                    <i class="fas fa-exclamation-triangle me-1"></i>
+                                    Capacidad completa (10 tickets)
+                                </small>
+                            </div>
+                            
+                            <!-- Botones de acción -->
+                            <div class="d-flex gap-2 flex-wrap align-items-center">
+                                <a th:href="@{/tecnicos/{codigo}(codigo=${tecnico.codigo})}" 
+                                   class="btn btn-primary btn-sm">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a th:href="@{/tecnicos/{codigo}/editar(codigo=${tecnico.codigo})}" 
+                                   class="btn btn-warning btn-sm">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+                                
+                                <!-- Switch activar/desactivar -->
+                                <div class="form-check form-switch ms-2">
+                                    <input class="form-check-input" 
+                                           type="checkbox" 
+                                           role="switch" 
+                                           th:id="'switch-' + ${tecnico.codigo}"
+                                           th:checked="${tecnico.activo}"
+                                           th:data-form-id="'form-' + ${tecnico.codigo}"
+                                           onchange="document.getElementById(this.dataset.formId).submit()">
+                                    <label class="form-check-label small" th:for="'switch-' + ${tecnico.codigo}">
+                                        <span th:text="${tecnico.activo} ? 'Activo' : 'Inactivo'"></span>
+                                    </label>
+                                </div>
+                                <form th:id="'form-' + ${tecnico.codigo}" 
+                                      th:action="@{/tecnicos/cambiar-estado/{codigo}(codigo=${tecnico.codigo})}" 
+                                      method="post" style="display: none;">
+                                    <input type="hidden" name="activo" th:value="${!tecnico.activo}">
+                                </form>
+                                
+                                <!-- Botón eliminar -->
+                                <form th:action="@{/tecnicos/eliminar/{codigo}(codigo=${tecnico.codigo})}" method="post" 
+                                      class="d-inline" onsubmit="return confirm('¿Eliminar este técnico?');">
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mensaje si no hay técnicos -->
+            <div th:if="${#lists.isEmpty(tecnicos)}" class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>
+                No hay técnicos registrados. <a th:href="@{/tecnicos/crear}">Crear el primero</a>
+            </div>
+            
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+    
+    <!-- Scripts -->
+    <div th:replace="~{layout :: scripts}"></div>
+    
+</body>
+</html>

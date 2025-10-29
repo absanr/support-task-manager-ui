@@ -125,7 +125,7 @@
                         </div>
                     </li>
                     <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-user me-2"></i>Mi Perfil</a></li>
+                    <li><a class="dropdown-item" th:href="@{/usuarios/perfil}"><i class="fa-solid fa-user me-2"></i>Mi Perfil</a></li>
                     <li><a class="dropdown-item" href="#"><i class="fa-solid fa-gear me-2"></i>Configuración</a></li>
                     <li><a class="dropdown-item" href="#"><i class="fa-solid fa-circle-question me-2"></i>Ayuda</a></li>
                     <li><hr class="dropdown-divider"></li>
@@ -181,6 +181,12 @@
                 <span class="sidebar-text">Inventario</span>
             </a>
             
+            <!-- Técnicos -->
+            <a class="sidebar-item" th:href="@{/tecnicos}" th:classappend="${#strings.equals(seccionActiva, 'tecnicos')} ? 'active' : ''">
+                <i class="sidebar-icon fa-solid fa-user-gear"></i>
+                <span class="sidebar-text">Técnicos</span>
+            </a>
+            
             <!-- Menú Reportes con submenús -->
             <div class="sidebar-menu">
                 <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#reportesMenu">
@@ -211,6 +217,29 @@
             <!-- Separador -->
             <hr class="sidebar-divider">
             
+            <!-- Administración -->
+            <div class="sidebar-menu">
+                <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#adminMenu">
+                    <i class="sidebar-icon fa-solid fa-shield-halved"></i>
+                    <span class="sidebar-text">Administración</span>
+                    <i class="sidebar-arrow fa-solid fa-chevron-down ms-auto"></i>
+                </button>
+                <div class="collapse sidebar-submenu" id="adminMenu">
+                    <a class="sidebar-subitem" th:href="@{/usuarios}" th:classappend="${#strings.equals(seccionActiva, 'usuarios')} ? 'active' : ''">
+                        <i class="sidebar-subicon fa-solid fa-users"></i>
+                        <span class="sidebar-text">Usuarios</span>
+                    </a>
+                    <a class="sidebar-subitem" href="#">
+                        <i class="sidebar-subicon fa-solid fa-key"></i>
+                        <span class="sidebar-text">Roles y Permisos</span>
+                    </a>
+                    <a class="sidebar-subitem" href="#">
+                        <i class="sidebar-subicon fa-solid fa-list-check"></i>
+                        <span class="sidebar-text">Logs del Sistema</span>
+                    </a>
+                </div>
+            </div>
+            
             <!-- Configuración -->
             <div class="sidebar-menu">
                 <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#configMenu">
@@ -224,12 +253,12 @@
                         <span class="sidebar-text">Mi Perfil</span>
                     </a>
                     <a class="sidebar-subitem" href="#">
-                        <i class="sidebar-subicon fa-solid fa-users-gear"></i>
-                        <span class="sidebar-text">Usuarios</span>
-                    </a>
-                    <a class="sidebar-subitem" href="#">
                         <i class="sidebar-subicon fa-solid fa-sliders"></i>
                         <span class="sidebar-text">Preferencias</span>
+                    </a>
+                    <a class="sidebar-subitem" href="#">
+                        <i class="sidebar-subicon fa-solid fa-circle-question"></i>
+                        <span class="sidebar-text">Ayuda</span>
                     </a>
                 </div>
             </div>
@@ -277,6 +306,16 @@
                 <span class="sidebar-text">Inventario</span>
             </a>
             
+            <a class="sidebar-item" th:href="@{/usuarios}">
+                <i class="sidebar-icon fas fa-users"></i>
+                <span class="sidebar-text">Usuarios</span>
+            </a>
+            
+            <a class="sidebar-item" th:href="@{/tecnicos}">
+                <i class="sidebar-icon fas fa-user-tie"></i>
+                <span class="sidebar-text">Técnicos</span>
+            </a>
+            
             <div class="sidebar-menu">
                 <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#reportesMenuMobile">
                     <i class="sidebar-icon fa-solid fa-chart-line"></i>
@@ -317,10 +356,6 @@
                         <span class="sidebar-text">Mi Perfil</span>
                     </a>
                     <a class="sidebar-subitem" href="#">
-                        <i class="sidebar-subicon fa-solid fa-users-gear"></i>
-                        <span class="sidebar-text">Usuarios</span>
-                    </a>
-                    <a class="sidebar-subitem" href="#">
                         <i class="sidebar-subicon fa-solid fa-sliders"></i>
                         <span class="sidebar-text">Preferencias</span>
                     </a>
@@ -333,7 +368,7 @@
 <!-- FOOTER -->
 <footer th:fragment="footer" class="footer bg-white border-top text-muted small py-3">
     <div class="container-fluid d-flex justify-content-between">
-        <span>© 2025 Soporti - v2.0</span>
+        <span>© 2025 Soporti - v3.0</span>
         <span class="d-none d-sm-inline">Hecho con Spring Boot | Creado por Grupo 7</span>
     </div>
 </footer>

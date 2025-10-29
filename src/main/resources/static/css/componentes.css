@@ -217,6 +217,36 @@ html.theme-dark .footer {
   color: #ffffff;
 }
 
+.btn-danger:hover:not(:disabled) {
+  background-color: #c82333;
+  border-color: #bd2130;
+  color: #ffffff;
+}
+
+.btn-outline-danger {
+  color: var(--color-error);
+  border-color: var(--color-error);
+  background-color: transparent;
+}
+
+.btn-outline-danger:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.btn-secondary {
+  background-color: var(--gris-600);
+  border-color: var(--gris-600);
+  color: #ffffff;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--gris-700);
+  border-color: var(--gris-700);
+  color: #ffffff;
+}
+
 /* ============================================
    TABLAS - Presentación de datos
    ============================================ */
@@ -502,3 +532,276 @@ html.theme-dark .badge-estado-backlog {
   background-color: var(--gris-400);
   color: var(--gris-900);
 }
+
+/* Botones en modo oscuro - Mantener colores consistentes */
+.theme-dark .btn-danger,
+html.theme-dark .btn-danger {
+  background-color: var(--color-error) !important;
+  border-color: var(--color-error) !important;
+  color: #ffffff !important;
+}
+
+.theme-dark .btn-danger:hover:not(:disabled),
+html.theme-dark .btn-danger:hover:not(:disabled) {
+  background-color: #c82333 !important;
+  border-color: #bd2130 !important;
+  color: #ffffff !important;
+}
+
+.theme-dark .btn-success,
+html.theme-dark .btn-success {
+  background-color: var(--color-exito) !important;
+  border-color: var(--color-exito) !important;
+  color: #ffffff !important;
+}
+
+.theme-dark .btn-success:hover:not(:disabled),
+html.theme-dark .btn-success:hover:not(:disabled) {
+  background-color: #218838 !important;
+  border-color: #1e7e34 !important;
+  color: #ffffff !important;
+}
+
+.theme-dark .btn-warning,
+html.theme-dark .btn-warning {
+  background-color: var(--color-advertencia) !important;
+  border-color: var(--color-advertencia) !important;
+  color: var(--gris-900) !important;
+}
+
+.theme-dark .btn-warning:hover:not(:disabled),
+html.theme-dark .btn-warning:hover:not(:disabled) {
+  background-color: #e0a800 !important;
+  border-color: #d39e00 !important;
+  color: var(--gris-900) !important;
+}
+
+.theme-dark .btn-secondary,
+html.theme-dark .btn-secondary {
+  background-color: var(--gris-600) !important;
+  border-color: var(--gris-600) !important;
+  color: #ffffff !important;
+}
+
+.theme-dark .btn-secondary:hover:not(:disabled),
+html.theme-dark .btn-secondary:hover:not(:disabled) {
+  background-color: var(--gris-700) !important;
+  border-color: var(--gris-700) !important;
+  color: #ffffff !important;
+}
+
+.theme-dark .btn-primary,
+html.theme-dark .btn-primary {
+  background-color: var(--color-primario) !important;
+  border-color: var(--color-primario) !important;
+  color: #ffffff !important;
+}
+
+.theme-dark .btn-primary:hover:not(:disabled),
+html.theme-dark .btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primario-600) !important;
+  border-color: var(--color-primario-600) !important;
+  color: #ffffff !important;
+}
+
+/* Switch en modo oscuro */
+.theme-dark .form-check-input,
+html.theme-dark .form-check-input {
+  background-color: var(--gris-600) !important;
+  border-color: var(--gris-500) !important;
+}
+
+.theme-dark .form-check-input:checked,
+html.theme-dark .form-check-input:checked {
+  background-color: var(--color-exito) !important;
+  border-color: var(--color-exito) !important;
+}
+
+.theme-dark .form-check-label,
+html.theme-dark .form-check-label {
+  color: var(--texto-primario) !important;
+}
+
+/* ============================================
+   SOBRESCRIBIR CLASES DE BOOTSTRAP EN MODO OSCURO
+   ============================================ */
+
+/* Sobrescribir bg-white en modo oscuro */
+.theme-dark .bg-white,
+html.theme-dark .bg-white,
+.theme-dark .card-header.bg-white,
+html.theme-dark .card-header.bg-white {
+  background-color: var(--fondo-superficie) !important;
+}
+
+/* Card headers sin clase bg-white también - MÁS ESPECÍFICO */
+.theme-dark .card .card-header,
+html.theme-dark .card .card-header,
+.theme-dark .card-header,
+html.theme-dark .card-header {
+  background-color: var(--fondo-superficie) !important;
+  border-bottom-color: var(--borde-claro) !important;
+  color: var(--texto-primario) !important;
+}
+
+/* Card footers */
+.theme-dark .card-footer,
+html.theme-dark .card-footer {
+  background-color: rgba(0, 0, 0, 0.2) !important;
+  border-top-color: var(--borde-claro) !important;
+}
+
+/* Cards en general */
+.theme-dark .card,
+html.theme-dark .card {
+  background-color: var(--fondo-superficie) !important;
+  border-color: var(--borde-claro) !important;
+  color: var(--texto-primario) !important;
+}
+
+.theme-dark .card-body,
+html.theme-dark .card-body {
+  color: var(--texto-primario) !important;
+}
+
+.theme-dark .card-title,
+html.theme-dark .card-title {
+  color: var(--texto-primario) !important;
+}
+
+/* Table headers con bg-white o table-light */
+.theme-dark .table-light,
+html.theme-dark .table-light,
+.theme-dark thead.table-light,
+html.theme-dark thead.table-light {
+  background-color: var(--fondo-elevado) !important;
+  color: var(--texto-primario) !important;
+  border-color: var(--borde-claro) !important;
+}
+
+.theme-dark .table-light th,
+html.theme-dark .table-light th {
+  color: var(--texto-primario) !important;
+  border-color: var(--borde-claro) !important;
+}
+
+/* Textos y títulos en cards */
+.theme-dark .card h1,
+.theme-dark .card h2,
+.theme-dark .card h3,
+.theme-dark .card h4,
+.theme-dark .card h5,
+.theme-dark .card h6,
+html.theme-dark .card h1,
+html.theme-dark .card h2,
+html.theme-dark .card h3,
+html.theme-dark .card h4,
+html.theme-dark .card h5,
+html.theme-dark .card h6 {
+  color: var(--texto-primario) !important;
+}
+
+/* Badges sutiles */
+.theme-dark .badge.bg-primary-subtle,
+html.theme-dark .badge.bg-primary-subtle {
+  background-color: rgba(33, 150, 243, 0.2) !important;
+  color: var(--color-primario) !important;
+}
+
+.theme-dark .badge.bg-success-subtle,
+html.theme-dark .badge.bg-success-subtle {
+  background-color: rgba(76, 175, 80, 0.2) !important;
+  color: var(--color-exito) !important;
+}
+
+.theme-dark .badge.bg-info-subtle,
+html.theme-dark .badge.bg-info-subtle {
+  background-color: rgba(0, 188, 212, 0.2) !important;
+  color: var(--color-info) !important;
+}
+
+.theme-dark .badge.bg-warning-subtle,
+html.theme-dark .badge.bg-warning-subtle {
+  background-color: rgba(255, 193, 7, 0.2) !important;
+  color: var(--color-advertencia) !important;
+}
+
+/* ============================================
+   MODO CLARO - Botones con colores explícitos
+   ============================================ */
+
+/* Botón danger en modo claro */
+.theme-light .btn-danger,
+html.theme-light .btn-danger,
+body:not(.theme-dark) .btn-danger {
+  background-color: #dc3545 !important;
+  border-color: #dc3545 !important;
+  color: #ffffff !important;
+}
+
+.theme-light .btn-danger:hover:not(:disabled),
+html.theme-light .btn-danger:hover:not(:disabled),
+body:not(.theme-dark) .btn-danger:hover:not(:disabled) {
+  background-color: #c82333 !important;
+  border-color: #bd2130 !important;
+  color: #ffffff !important;
+}
+
+/* Botón outline danger en modo claro */
+.theme-light .btn-outline-danger,
+html.theme-light .btn-outline-danger,
+body:not(.theme-dark) .btn-outline-danger {
+  color: #dc3545 !important;
+  border-color: #dc3545 !important;
+  background-color: transparent !important;
+}
+
+.theme-light .btn-outline-danger:hover:not(:disabled),
+html.theme-light .btn-outline-danger:hover:not(:disabled),
+body:not(.theme-dark) .btn-outline-danger:hover:not(:disabled) {
+  color: #ffffff !important;
+  background-color: #dc3545 !important;
+  border-color: #dc3545 !important;
+}
+
+/* Otros botones en modo claro */
+.theme-light .btn-primary,
+html.theme-light .btn-primary,
+body:not(.theme-dark) .btn-primary {
+  background-color: #2196f3 !important;
+  border-color: #2196f3 !important;
+  color: #ffffff !important;
+}
+
+.theme-light .btn-primary:hover:not(:disabled),
+html.theme-light .btn-primary:hover:not(:disabled),
+body:not(.theme-dark) .btn-primary:hover:not(:disabled) {
+  background-color: #1976d2 !important;
+  border-color: #1976d2 !important;
+  color: #ffffff !important;
+}
+
+.theme-light .btn-success,
+html.theme-light .btn-success,
+body:not(.theme-dark) .btn-success {
+  background-color: #4caf50 !important;
+  border-color: #4caf50 !important;
+  color: #ffffff !important;
+}
+
+.theme-light .btn-warning,
+html.theme-light .btn-warning,
+body:not(.theme-dark) .btn-warning {
+  background-color: #ffc107 !important;
+  border-color: #ffc107 !important;
+  color: #212121 !important;
+}
+
+.theme-light .btn-secondary,
+html.theme-light .btn-secondary,
+body:not(.theme-dark) .btn-secondary {
+  background-color: #757575 !important;
+  border-color: #757575 !important;
+  color: #ffffff !important;
+}
+

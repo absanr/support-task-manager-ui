@@ -122,6 +122,7 @@ function crearElementoTicket(ticket) {
                 <div class="ticket-badges-inline">
                     <span class="badge-mini ${obtenerClaseEstado(ticket.estado)}">${ticket.estado || 'Sin estado'}</span>
                     <span class="badge-mini ${obtenerClasePrioridad(ticket.prioridad)}">${ticket.prioridad || 'Sin prioridad'}</span>
+                    ${ticket.bloqueado ? `<span class="badge-mini badge-bloqueado" title="${ticket.motivoBloqueo || 'Sin motivo'}"><i class="fas fa-lock"></i> BLOQUEADO</span>` : ''}
                 </div>
             </div>
         </div>
@@ -204,6 +205,7 @@ function aplicarFiltros() {
     const filtroEstado = document.getElementById('filtroEstado').value.toLowerCase();
     const filtroTecnico = document.getElementById('filtroTecnico').value.toLowerCase();
     const filtroCliente = document.getElementById('filtroCliente').value.toLowerCase();
+    const filtroBloqueados = document.getElementById('filtroBloqueados').checked;
     
     // Filtrar tickets
     ticketsFiltrados = ticketsOriginales.filter(ticket => {
@@ -233,6 +235,11 @@ function aplicarFiltros() {
             }
         }
         
+        // Filtro de bloqueados
+        if (filtroBloqueados && !ticket.bloqueado) {
+            return false;
+        }
+        
         return true;
     });
     
@@ -251,6 +258,7 @@ function limpiarFiltros() {
     document.getElementById('filtroEstado').value = '';
     document.getElementById('filtroTecnico').value = '';
     document.getElementById('filtroCliente').value = '';
+    document.getElementById('filtroBloqueados').checked = false;
     
     // Mostrar todos los tickets
     ticketsFiltrados = [...ticketsOriginales];
@@ -373,6 +381,7 @@ function inicializarFiltrosTickets(datosTickets) {
     // Filtrar al cambiar selectores
     const selectEstado = document.getElementById('filtroEstado');
     const selectTecnico = document.getElementById('filtroTecnico');
+    const checkboxBloqueados = document.getElementById('filtroBloqueados');
     
     if (selectEstado) {
         selectEstado.addEventListener('change', aplicarFiltros);
@@ -380,6 +389,10 @@ function inicializarFiltrosTickets(datosTickets) {
     
     if (selectTecnico) {
         selectTecnico.addEventListener('change', aplicarFiltros);
+    }
+    
+    if (checkboxBloqueados) {
+        checkboxBloqueados.addEventListener('change', aplicarFiltros);
     }
     
     console.log('✅ Sistema de filtros inicializado con', ticketsOriginales.length, 'tickets');

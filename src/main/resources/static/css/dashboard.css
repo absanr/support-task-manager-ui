@@ -746,3 +746,177 @@ html.theme-dark .bg-gradient-primary {
 html.theme-dark .bg-gradient-success {
   background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important;
 }
+
+/* ============================================
+   MODO CLARO/DÍA - Estilos explícitos
+   ============================================ */
+
+.theme-light .kpi-card,
+html.theme-light .kpi-card,
+body:not(.theme-dark) .kpi-card {
+  background-color: #ffffff !important;
+  border-color: var(--gris-200) !important;
+}
+
+.theme-light .card,
+html.theme-light .card,
+body:not(.theme-dark) .card {
+  background-color: #ffffff !important;
+  border-color: var(--gris-200) !important;
+}
+
+.theme-light .card-header,
+html.theme-light .card-header,
+body:not(.theme-dark) .card-header {
+  background-color: #ffffff !important;
+  border-bottom-color: var(--gris-200) !important;
+  color: var(--gris-900) !important;
+}
+
+.theme-light .card-footer,
+html.theme-light .card-footer,
+body:not(.theme-dark) .card-footer {
+  border-top-color: var(--gris-200) !important;
+}
+
+.theme-light .card-body,
+html.theme-light .card-body,
+body:not(.theme-dark) .card-body {
+  color: var(--gris-900) !important;
+}
+
+.theme-light .card-title,
+html.theme-light .card-title,
+body:not(.theme-dark) .card-title {
+  color: var(--gris-900) !important;
+}
+
+.theme-light .metric-widget,
+html.theme-light .metric-widget,
+body:not(.theme-dark) .metric-widget {
+  background-color: #ffffff !important;
+  border-color: var(--gris-200) !important;
+}
+
+.theme-light .metric-widget-header,
+html.theme-light .metric-widget-header,
+body:not(.theme-dark) .metric-widget-header {
+  border-bottom-color: var(--gris-200) !important;
+}
+
+.theme-light .metric-widget-title,
+html.theme-light .metric-widget-title,
+body:not(.theme-dark) .metric-widget-title {
+  color: var(--gris-900) !important;
+}
+
+.theme-light .metric-list-label,
+html.theme-light .metric-list-label,
+body:not(.theme-dark) .metric-list-label {
+  color: var(--gris-700) !important;
+}
+
+.theme-light .metric-list-value,
+html.theme-light .metric-list-value,
+body:not(.theme-dark) .metric-list-value {
+  color: var(--gris-900) !important;
+}
+
+.theme-light .tecnicos-widget,
+html.theme-light .tecnicos-widget,
+body:not(.theme-dark) .tecnicos-widget {
+  background-color: #ffffff !important;
+  border-color: var(--gris-200) !important;
+}
+
+.theme-light .tecnico-nombre,
+html.theme-light .tecnico-nombre,
+body:not(.theme-dark) .tecnico-nombre {
+  color: var(--gris-900) !important;
+}
+
+.theme-light .tecnico-tickets,
+html.theme-light .tecnico-tickets,
+body:not(.theme-dark) .tecnico-tickets {
+  color: var(--gris-600) !important;
+}
+
+.theme-light .tiempo-item,
+html.theme-light .tiempo-item,
+body:not(.theme-dark) .tiempo-item {
+  background-color: #ffffff !important;
+  border-color: var(--gris-200) !important;
+}
+
+.theme-light .tiempo-item-label,
+html.theme-light .tiempo-item-label,
+body:not(.theme-dark) .tiempo-item-label {
+  color: var(--gris-700) !important;
+}
+
+.theme-light .tiempo-item-value,
+html.theme-light .tiempo-item-value,
+body:not(.theme-dark) .tiempo-item-value {
+  color: var(--gris-900) !important;
+}
+
+.theme-light .tiempo-item-unidad,
+html.theme-light .tiempo-item-unidad,
+body:not(.theme-dark) .tiempo-item-unidad {
+  color: var(--gris-600) !important;
+}
+
+.theme-light .list-group-item,
+html.theme-light .list-group-item,
+body:not(.theme-dark) .list-group-item {
+  background-color: transparent !important;
+  border-bottom-color: var(--gris-200) !important;
+  color: var(--gris-900) !important;
+}
+
+.theme-light .list-group-item:hover,
+html.theme-light .list-group-item:hover,
+body:not(.theme-dark) .list-group-item:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+.theme-light .avatar-circle,
+html.theme-light .avatar-circle,
+body:not(.theme-dark) .avatar-circle {
+  background-color: rgba(33, 150, 243, 0.1) !important;
+}
+
+/* Ajustar SLA widget en modo claro */
+.theme-light .sla-alerts-widget,
+html.theme-light .sla-alerts-widget,
+body:not(.theme-dark) .sla-alerts-widget {
+  background: linear-gradient(135deg, rgba(244, 67, 54, 0.1), rgba(244, 67, 54, 0.05)) !important;
+  border-color: var(--color-error) !important;
+}
+
+/* Texto muted debe ser gris en modo claro */
+.theme-light .text-muted,
+html.theme-light .text-muted,
+body:not(.theme-dark) .text-muted {
+  color: var(--gris-600) !important;
+}
+
+/* Asegurar que el body tenga el fondo correcto */
+.theme-light,
+html.theme-light,
+body:not(.theme-dark) {
+  background-color: var(--gris-50) !important;
+}
+
+/* Títulos h4 en card-header */
+.theme-light .card-header h4,
+html.theme-light .card-header h4,
+body:not(.theme-dark) .card-header h4 {
+  color: var(--gris-900) !important;
+}
+
+.theme-dark .card-header h4,
+html.theme-dark .card-header h4 {
+  color: var(--texto-primario) !important;
+}
+

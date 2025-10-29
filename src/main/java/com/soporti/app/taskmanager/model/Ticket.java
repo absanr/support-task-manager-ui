@@ -1,5 +1,8 @@
 package com.soporti.app.taskmanager.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -13,48 +16,127 @@ import java.util.List;
 
 /**
  * Representa un ticket de soporte técnico.
- * Incluye métodos para cálculo de tiempos y gestión de SLA.
+ * Entidad JPA mapeada a la tabla 'tickets' en MySQL.
  */
+@Entity
+@Table(name = "tickets")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Ticket {
     
-    private String id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idNumerico; // ID auto-generado por MySQL
+    
+    @Column(unique = true, nullable = false, length = 20)
+    private String id; // ID público "TK-00001" (Se genera automáticamente)
+    
+    @Column(nullable = false, length = 100)
+    @NotBlank(message = "El nombre del cliente es obligatorio")
+    @Size(min = 3, max = 100, message = "El nombre debe tener entre 3 y 100 caracteres")
     private String cliente;
+    
+    @Column(length = 100)
     private String equipo;
+    
+    @Column(columnDefinition = "TEXT")
+    @NotBlank(message = "La descripción es obligatoria")
     private String descripcion;
+    
+    @Column(nullable = false, length = 50)
+    @NotBlank(message = "El estado es obligatorio")
     private String estado;
+    
+    // Relación con Técnico (futuro uso completo)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "tecnico_id")
+    private Tecnico tecnico;
+    
+    // Campo de compatibilidad para uso actual (se mantendrá hasta migración completa)
+    @Column(length = 100)
     private String tecnicoAsignado;
+    
+    @Column(nullable = false, length = 20)
+    @NotBlank(message = "La prioridad es obligatoria")
     private String prioridad;
+    
+    @Column(length = 50)
     private String categoria;
+    
+    @ElementCollection
+    @CollectionTable(name = "ticket_etiquetas", joinColumns = @JoinColumn(name = "ticket_idNumerico"))
+    @Column(name = "etiquetas")
     private List<String> etiquetas = new ArrayList<>();
-    private boolean bloqueado;
+    
+    @Column(nullable = false)
+    private boolean bloqueado = false;
+    
+    @Column(columnDefinition = "TEXT")
     private String motivoBloqueo;
-    private int slaHoras;
-    private String fechaInicio;
-    private String fechaLimite;
-    private String fechaFin;
-    private double duracionHoras;
+    
+    @Column(nullable = false)
+    @Min(value = 1, message = "El SLA debe ser al menos 1 hora")
+    private int slaHoras = 24;
+    
+    @Column
+    private LocalDate fechaInicio;
+    
+    @Column
+    @Future(message = "La fecha límite debe ser futura")
+    private LocalDate fechaLimite;
+    
+    @Column
+    private LocalDate fechaFin;
+    
+    @Column(nullable = false)
+    private double duracionHoras = 0.0;
+    
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @JoinColumn(name = "ticket_id")
     private List<HistorialTicket> historial = new ArrayList<>();
     
-    // Campos para trazabilidad
+    @Column(nullable = false, updatable = false)
     private LocalDateTime fechaCreacion;
+    
+    @Column
+    private LocalDateTime fechaActualizacion;
+    
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @JoinColumn(name = "ticket_id")
     private List<TransicionEstado> historialTransiciones = new ArrayList<>();
+    
+    /**
+     * Método ejecutado antes de persistir (INSERT).
+     */
+    @PrePersist
+    protected void onCreate() {
+        fechaCreacion = LocalDateTime.now();
+        fechaActualizacion = LocalDateTime.now();
+    }
+    
+    /**
+     * Método ejecutado antes de actualizar (UPDATE).
+     */
+    @PreUpdate
+    protected void onUpdate() {
+        fechaActualizacion = LocalDateTime.now();
+    }
     
     /**
      * Calcula las horas transcurridas desde el inicio hasta ahora (o hasta el fin).
      * @return horas transcurridas
      */
     public double calcularHorasTranscurridas() {
-        if (fechaInicio == null || fechaInicio.isEmpty()) {
+        if (fechaInicio == null) {
             return 0.0;
         }
         
         try {
-            LocalDate inicio = LocalDate.parse(fechaInicio);
-            LocalDate fin = (fechaFin != null && !fechaFin.isEmpty()) 
-                ? LocalDate.parse(fechaFin) 
+            LocalDate inicio = fechaInicio;
+            LocalDate fin = (fechaFin != null) 
+                ? fechaFin 
                 : LocalDate.now();
             
             long dias = ChronoUnit.DAYS.between(inicio, fin);
@@ -69,12 +151,12 @@ public class Ticket {
      * @return horas restantes (negativo si está vencido)
      */
     public double calcularHorasRestantes() {
-        if (fechaLimite == null || fechaLimite.isEmpty()) {
+        if (fechaLimite == null) {
             return 0.0;
         }
         
         try {
-            LocalDate limite = LocalDate.parse(fechaLimite);
+            LocalDate limite = fechaLimite;
             LocalDate ahora = LocalDate.now();
             
             long dias = ChronoUnit.DAYS.between(ahora, limite);
