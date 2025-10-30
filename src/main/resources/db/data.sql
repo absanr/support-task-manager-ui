@@ -50,55 +50,55 @@ VALUES
     -- Tickets asignados a Luis (TEC-001)
     ('TK-00001', 'Juan Pérez', 'Laptop Dell', 'No enciende', 'Asignado', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-001'), 'Luis Martínez', 
-     'Alta', 'Hardware', FALSE, NULL, 72, '2025-10-20', '2025-10-29', NULL, 0.0, '2025-10-20 09:00:00', '2025-10-20 09:00:00'),
+     'Alta', 'Hardware', FALSE, NULL, 72, '2025-10-28', '2025-11-03', NULL, 0.0, '2025-10-28 09:00:00', '2025-10-28 09:00:00'),
     
     ('TK-00007', 'María Cieza', 'All-in-One HP', 'Pantalla parpadea', 'Asignado', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-001'), 'Luis Martínez', 
-     'Media', 'Hardware', FALSE, NULL, 72, '2025-10-22', '2025-10-31', NULL, 0.0, '2025-10-22 09:00:00', '2025-10-22 09:00:00'),
+     'Media', 'Hardware', FALSE, NULL, 72, '2025-10-29', '2025-11-04', NULL, 0.0, '2025-10-29 09:00:00', '2025-10-29 09:00:00'),
     
     ('TK-00012', 'Tienda ABC', 'POS Verifone', 'No procesa pagos', 'Listo para entrega', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-001'), 'Luis Martínez', 
-     'Alta', 'Software', FALSE, NULL, 48, '2025-10-15', '2025-10-23', '2025-10-22', 2.1, '2025-10-15 09:00:00', '2025-10-22 15:00:00'),
+     'Alta', 'Software', FALSE, NULL, 48, '2025-10-28', '2025-11-02', NULL, 0.0, '2025-10-28 09:00:00', '2025-10-29 15:00:00'),
     
     -- Tickets asignados a María (TEC-002)
     ('TK-00003', 'Ricardo Lima', 'PC Lenovo', 'Lento al iniciar', 'Listo para entrega', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-002'), 'María García', 
-     'Media', 'Software', FALSE, NULL, 72, '2025-10-18', '2025-10-27', '2025-10-25', 2.3, '2025-10-18 09:00:00', '2025-10-25 14:00:00'),
+     'Media', 'Software', FALSE, NULL, 72, '2025-10-28', '2025-11-03', NULL, 0.0, '2025-10-28 09:00:00', '2025-10-29 14:00:00'),
     
     ('TK-00010', 'Pedro Ramos', 'Impresora Epson', 'Tinta baja', 'Entregado', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-002'), 'María García', 
-     'Baja', 'Periféricos', FALSE, NULL, 24, '2025-10-10', '2025-10-12', '2025-10-11', 2.4, '2025-10-10 09:00:00', '2025-10-11 13:00:00'),
+     'Baja', 'Periféricos', FALSE, NULL, 24, '2025-10-27', '2025-11-01', '2025-10-28', 2.4, '2025-10-27 09:00:00', '2025-10-28 13:00:00'),
     
     -- Tickets asignados a Diego (TEC-003)
     ('TK-00004', 'Empresa ACME', 'Servidor', 'Actualización pendiente', 'Asignado', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-003'), 'Diego López', 
-     'Alta', 'Software', FALSE, NULL, 96, '2025-10-25', '2025-11-05', NULL, 0.0, '2025-10-25 09:00:00', '2025-10-25 09:00:00'),
+     'Alta', 'Software', FALSE, NULL, 96, '2025-10-30', '2025-11-10', NULL, 0.0, '2025-10-30 09:00:00', '2025-10-30 09:00:00'),
     
     ('TK-00008', 'Servicios XYZ', 'Router Cisco', 'Intermitencia de red', 'Listo para entrega', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-003'), 'Diego López', 
-     'Crítica', 'Redes', FALSE, NULL, 24, '2025-10-12', '2025-10-14', '2025-10-13', 1.8, '2025-10-12 09:00:00', '2025-10-13 12:00:00'),
+     'Crítica', 'Redes', FALSE, NULL, 24, '2025-10-29', '2025-11-02', NULL, 0.0, '2025-10-29 09:00:00', '2025-10-29 12:00:00'),
     
     -- Tickets asignados a Claudia (TEC-004)
     ('TK-00005', 'Laura Gómez', 'MacBook Pro', 'Batería no carga', 'Entregado', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-004'), 'Claudia Ruiz', 
-     'Alta', 'Hardware', FALSE, NULL, 72, '2025-10-08', '2025-10-17', '2025-10-15', 3.0, '2025-10-08 09:00:00', '2025-10-15 16:00:00'),
+     'Alta', 'Hardware', FALSE, NULL, 72, '2025-10-26', '2025-11-01', '2025-10-29', 3.0, '2025-10-26 09:00:00', '2025-10-29 16:00:00'),
     
     ('TK-00011', 'SoftPlus', 'Servidor Linux', 'Disco casi lleno', 'Asignado', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-004'), 'Claudia Ruiz', 
-     'Crítica', 'Software', TRUE, 'Esperando ventana de mantenimiento', 120, '2025-10-20', '2025-11-10', NULL, 0.0, '2025-10-20 09:00:00', '2025-10-20 09:00:00'),
+     'Crítica', 'Software', TRUE, 'Esperando ventana de mantenimiento', 120, '2025-10-30', '2025-11-15', NULL, 0.0, '2025-10-30 09:00:00', '2025-10-30 09:00:00'),
     
     -- Tickets sin asignar (en Backlog)
     ('TK-00002', 'Ana Torres', 'Impresora HP', 'Atasco de papel', 'Backlog', 
      NULL, '', 
-     'Media', 'Periféricos', FALSE, NULL, 48, '2025-10-26', '2025-11-05', NULL, 0.0, '2025-10-26 09:00:00', '2025-10-26 09:00:00'),
+     'Media', 'Periféricos', FALSE, NULL, 48, '2025-10-30', '2025-11-05', NULL, 0.0, '2025-10-30 09:00:00', '2025-10-30 09:00:00'),
     
     ('TK-00006', 'Gonzalo Ruiz', 'PC ASUS', 'Ruido en ventilador', 'Backlog', 
      NULL, '', 
-     'Baja', 'Hardware', FALSE, NULL, 120, '2025-10-27', '2025-11-08', NULL, 0.0, '2025-10-27 09:00:00', '2025-10-27 09:00:00'),
+     'Baja', 'Hardware', FALSE, NULL, 120, '2025-10-30', '2025-11-10', NULL, 0.0, '2025-10-30 09:00:00', '2025-10-30 09:00:00'),
     
     ('TK-00009', 'Carmen Vidal', 'Laptop Acer', 'Teclado no responde', 'Backlog', 
      NULL, '', 
-     'Media', 'Hardware', FALSE, NULL, 72, '2025-10-28', '2025-11-06', NULL, 0.0, '2025-10-28 09:00:00', '2025-10-28 09:00:00');
+     'Media', 'Hardware', FALSE, NULL, 72, '2025-10-30', '2025-11-05', NULL, 0.0, '2025-10-30 09:00:00', '2025-10-30 09:00:00');
 
 
 -- ============================================================================
@@ -145,7 +145,7 @@ SELECT idNumerico, 'pagos' FROM tickets WHERE id = 'TK-00012';
 INSERT INTO transicion_estado (ticket_id, fecha, estadoOrigen, estadoDestino, usuario_id, usuario, comentario)
 SELECT 
     idNumerico, 
-    '2025-10-20 10:00:00', 
+    '2025-10-28 10:00:00', 
     'Backlog', 
     'Asignado',
     (SELECT id FROM usuarios WHERE username = 'luis.tech'),
@@ -157,7 +157,7 @@ FROM tickets WHERE id = 'TK-00001';
 INSERT INTO transicion_estado (ticket_id, fecha, estadoOrigen, estadoDestino, usuario_id, usuario, comentario)
 SELECT 
     idNumerico, 
-    '2025-10-18 10:00:00', 
+    '2025-10-28 10:00:00', 
     'Backlog', 
     'Asignado',
     (SELECT id FROM usuarios WHERE username = 'maria.tech'),
@@ -167,7 +167,7 @@ FROM tickets WHERE id = 'TK-00003'
 UNION ALL
 SELECT 
     idNumerico, 
-    '2025-10-25 14:00:00', 
+    '2025-10-29 14:00:00', 
     'Asignado', 
     'Listo para entrega',
     (SELECT id FROM usuarios WHERE username = 'maria.tech'),
@@ -179,7 +179,7 @@ FROM tickets WHERE id = 'TK-00003';
 INSERT INTO transicion_estado (ticket_id, fecha, estadoOrigen, estadoDestino, usuario_id, usuario, comentario)
 SELECT 
     idNumerico, 
-    '2025-10-25 10:00:00', 
+    '2025-10-30 10:00:00', 
     'Backlog', 
     'Asignado',
     (SELECT id FROM usuarios WHERE username = 'diego.tech'),
@@ -191,7 +191,7 @@ FROM tickets WHERE id = 'TK-00004';
 INSERT INTO transicion_estado (ticket_id, fecha, estadoOrigen, estadoDestino, usuario_id, usuario, comentario)
 SELECT 
     idNumerico, 
-    '2025-10-08 10:00:00', 
+    '2025-10-26 10:00:00', 
     'Backlog', 
     'Asignado',
     (SELECT id FROM usuarios WHERE username = 'claudia.tech'),
@@ -201,7 +201,7 @@ FROM tickets WHERE id = 'TK-00005'
 UNION ALL
 SELECT 
     idNumerico, 
-    '2025-10-12 16:00:00', 
+    '2025-10-28 16:00:00', 
     'Asignado', 
     'Listo para entrega',
     (SELECT id FROM usuarios WHERE username = 'claudia.tech'),
@@ -211,7 +211,7 @@ FROM tickets WHERE id = 'TK-00005'
 UNION ALL
 SELECT 
     idNumerico, 
-    '2025-10-15 16:00:00', 
+    '2025-10-29 16:00:00', 
     'Listo para entrega', 
     'Entregado',
     (SELECT id FROM usuarios WHERE username = 'claudia.tech'),
@@ -223,7 +223,7 @@ FROM tickets WHERE id = 'TK-00005';
 INSERT INTO transicion_estado (ticket_id, fecha, estadoOrigen, estadoDestino, usuario_id, usuario, comentario)
 SELECT 
     idNumerico, 
-    '2025-10-22 10:00:00', 
+    '2025-10-29 10:00:00', 
     'Backlog', 
     'Asignado',
     (SELECT id FROM usuarios WHERE username = 'luis.tech'),
@@ -235,7 +235,7 @@ FROM tickets WHERE id = 'TK-00007';
 INSERT INTO transicion_estado (ticket_id, fecha, estadoOrigen, estadoDestino, usuario_id, usuario, comentario)
 SELECT 
     idNumerico, 
-    '2025-10-12 10:00:00', 
+    '2025-10-29 10:00:00', 
     'Backlog', 
     'Asignado',
     (SELECT id FROM usuarios WHERE username = 'diego.tech'),
@@ -245,7 +245,7 @@ FROM tickets WHERE id = 'TK-00008'
 UNION ALL
 SELECT 
     idNumerico, 
-    '2025-10-13 12:00:00', 
+    '2025-10-29 12:00:00', 
     'Asignado', 
     'Listo para entrega',
     (SELECT id FROM usuarios WHERE username = 'diego.tech'),
@@ -257,7 +257,7 @@ FROM tickets WHERE id = 'TK-00008';
 INSERT INTO transicion_estado (ticket_id, fecha, estadoOrigen, estadoDestino, usuario_id, usuario, comentario)
 SELECT 
     idNumerico, 
-    '2025-10-10 10:00:00', 
+    '2025-10-27 10:00:00', 
     'Backlog', 
     'Asignado',
     (SELECT id FROM usuarios WHERE username = 'maria.tech'),
@@ -267,7 +267,7 @@ FROM tickets WHERE id = 'TK-00010'
 UNION ALL
 SELECT 
     idNumerico, 
-    '2025-10-11 11:00:00', 
+    '2025-10-28 11:00:00', 
     'Asignado', 
     'Listo para entrega',
     (SELECT id FROM usuarios WHERE username = 'maria.tech'),
@@ -277,7 +277,7 @@ FROM tickets WHERE id = 'TK-00010'
 UNION ALL
 SELECT 
     idNumerico, 
-    '2025-10-11 13:00:00', 
+    '2025-10-28 13:00:00', 
     'Listo para entrega', 
     'Entregado',
     (SELECT id FROM usuarios WHERE username = 'maria.tech'),
@@ -289,7 +289,7 @@ FROM tickets WHERE id = 'TK-00010';
 INSERT INTO transicion_estado (ticket_id, fecha, estadoOrigen, estadoDestino, usuario_id, usuario, comentario)
 SELECT 
     idNumerico, 
-    '2025-10-20 10:00:00', 
+    '2025-10-30 10:00:00', 
     'Backlog', 
     'Asignado',
     (SELECT id FROM usuarios WHERE username = 'claudia.tech'),
@@ -301,7 +301,7 @@ FROM tickets WHERE id = 'TK-00011';
 INSERT INTO transicion_estado (ticket_id, fecha, estadoOrigen, estadoDestino, usuario_id, usuario, comentario)
 SELECT 
     idNumerico, 
-    '2025-10-15 10:00:00', 
+    '2025-10-28 10:00:00', 
     'Backlog', 
     'Asignado',
     (SELECT id FROM usuarios WHERE username = 'luis.tech'),
@@ -311,7 +311,7 @@ FROM tickets WHERE id = 'TK-00012'
 UNION ALL
 SELECT 
     idNumerico, 
-    '2025-10-22 15:00:00', 
+    '2025-10-29 15:00:00', 
     'Asignado', 
     'Listo para entrega',
     (SELECT id FROM usuarios WHERE username = 'luis.tech'),
@@ -328,8 +328,8 @@ FROM tickets WHERE id = 'TK-00012';
 INSERT INTO historial_ticket (ticket_id, marcaTiempo, fechaHora, estadoAnterior, estadoNuevo, usuario_id, usuario, nota)
 SELECT 
     idNumerico, 
-    '2025-10-18 10:00:00', 
-    '2025-10-18 10:00:00', 
+    '2025-10-28 10:00:00', 
+    '2025-10-28 10:00:00', 
     '', 
     'Asignado',
     (SELECT id FROM usuarios WHERE username = 'maria.tech'),
@@ -339,8 +339,8 @@ FROM tickets WHERE id = 'TK-00003'
 UNION ALL
 SELECT 
     idNumerico, 
-    '2025-10-25 14:00:00', 
-    '2025-10-25 14:00:00', 
+    '2025-10-29 14:00:00', 
+    '2025-10-29 14:00:00', 
     'Asignado', 
     'Listo para entrega',
     (SELECT id FROM usuarios WHERE username = 'maria.tech'),
@@ -352,8 +352,8 @@ FROM tickets WHERE id = 'TK-00003';
 INSERT INTO historial_ticket (ticket_id, marcaTiempo, fechaHora, estadoAnterior, estadoNuevo, usuario_id, usuario, nota)
 SELECT 
     idNumerico, 
-    '2025-10-08 10:00:00', 
-    '2025-10-08 10:00:00', 
+    '2025-10-26 10:00:00', 
+    '2025-10-26 10:00:00', 
     '', 
     'Asignado',
     (SELECT id FROM usuarios WHERE username = 'claudia.tech'),
@@ -363,8 +363,8 @@ FROM tickets WHERE id = 'TK-00005'
 UNION ALL
 SELECT 
     idNumerico, 
-    '2025-10-12 16:00:00', 
-    '2025-10-12 16:00:00', 
+    '2025-10-28 16:00:00', 
+    '2025-10-28 16:00:00', 
     'Asignado', 
     'Listo para entrega',
     (SELECT id FROM usuarios WHERE username = 'claudia.tech'),
@@ -374,8 +374,8 @@ FROM tickets WHERE id = 'TK-00005'
 UNION ALL
 SELECT 
     idNumerico, 
-    '2025-10-15 16:00:00', 
-    '2025-10-15 16:00:00', 
+    '2025-10-29 16:00:00', 
+    '2025-10-29 16:00:00', 
     'Listo para entrega', 
     'Entregado',
     (SELECT id FROM usuarios WHERE username = 'claudia.tech'),
@@ -387,8 +387,8 @@ FROM tickets WHERE id = 'TK-00005';
 INSERT INTO historial_ticket (ticket_id, marcaTiempo, fechaHora, estadoAnterior, estadoNuevo, usuario_id, usuario, nota)
 SELECT 
     idNumerico, 
-    '2025-10-12 10:00:00', 
-    '2025-10-12 10:00:00', 
+    '2025-10-29 10:00:00', 
+    '2025-10-29 10:00:00', 
     '', 
     'Asignado',
     (SELECT id FROM usuarios WHERE username = 'diego.tech'),
@@ -398,8 +398,8 @@ FROM tickets WHERE id = 'TK-00008'
 UNION ALL
 SELECT 
     idNumerico, 
-    '2025-10-13 12:00:00', 
-    '2025-10-13 12:00:00', 
+    '2025-10-29 12:00:00', 
+    '2025-10-29 12:00:00', 
     'Asignado', 
     'Listo para entrega',
     (SELECT id FROM usuarios WHERE username = 'diego.tech'),
