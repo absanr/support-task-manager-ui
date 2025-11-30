@@ -802,6 +802,85 @@ html.theme-dark .ticket-info-value {
 }
 
 /* ============================================
+   FILTRO DE BLOQUEADOS - Switch personalizado
+   ============================================ */
+#filtroBloqueados {
+  cursor: pointer;
+  background-color: var(--gris-300);
+  border-color: var(--gris-400);
+  transition: all var(--transicion-base);
+}
+
+#filtroBloqueados:checked {
+  background-color: var(--color-error);
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px rgba(244, 67, 54, 0.2);
+}
+
+#filtroBloqueados:focus {
+  box-shadow: 0 0 0 3px rgba(244, 67, 54, 0.3);
+  border-color: var(--color-error);
+}
+
+.form-check-label[for="filtroBloqueados"] {
+  color: var(--texto-primario);
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--transicion-base);
+}
+
+.form-check-label[for="filtroBloqueados"]:hover {
+  color: var(--color-error);
+}
+
+#filtroBloqueados:checked ~ .form-check-label[for="filtroBloqueados"] {
+  color: var(--color-error);
+  font-weight: var(--peso-semibold);
+}
+
+/* Modo Oscuro - Filtro Bloqueados */
+.theme-dark #filtroBloqueados,
+html.theme-dark #filtroBloqueados {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.theme-dark #filtroBloqueados:hover,
+html.theme-dark #filtroBloqueados:hover {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.theme-dark #filtroBloqueados:checked,
+html.theme-dark #filtroBloqueados:checked {
+  background-color: #ef5350 !important;
+  border-color: #ef5350 !important;
+  box-shadow: 0 0 0 3px rgba(239, 83, 80, 0.3) !important;
+}
+
+.theme-dark #filtroBloqueados:focus,
+html.theme-dark #filtroBloqueados:focus {
+  box-shadow: 0 0 0 3px rgba(239, 83, 80, 0.35) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.theme-dark .form-check-label[for="filtroBloqueados"],
+html.theme-dark .form-check-label[for="filtroBloqueados"] {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.theme-dark .form-check-label[for="filtroBloqueados"]:hover,
+html.theme-dark .form-check-label[for="filtroBloqueados"]:hover {
+  color: #ef5350 !important;
+}
+
+.theme-dark #filtroBloqueados:checked ~ .form-check-label[for="filtroBloqueados"],
+html.theme-dark #filtroBloqueados:checked ~ .form-check-label[for="filtroBloqueados"] {
+  color: #ef5350 !important;
+  font-weight: var(--peso-semibold) !important;
+}
+
+/* ============================================
    LISTA DE TICKETS COMPACTA - Diseño horizontal
    ============================================ */
 .tickets-list-compact {
@@ -1005,6 +1084,16 @@ html.theme-dark .ticket-info-value {
 .badge-prioridad-baja {
   background: var(--gris-200);
   color: var(--gris-700);
+}
+
+/* Bloqueado */
+.badge-bloqueado {
+  background: var(--color-error);
+  color: #ffffff;
+}
+
+.badge-bloqueado i {
+  font-size: 9px;
 }
 
 /* ============================================

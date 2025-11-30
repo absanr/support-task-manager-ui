@@ -9,6 +9,9 @@
 
     <!-- Sidebar -->
     <aside th:replace="~{layout :: sidebar}"></aside>
+    
+    <!-- Sidebar Móvil (Offcanvas) -->
+    <div th:replace="~{layout :: sidebar-movil}"></div>
 
     <!-- Contenido principal -->
     <main class="content-wrap">
@@ -44,23 +47,16 @@
                 <div class="card-body">
                     <form th:action="@{/inventario/crear}" th:object="${repuesto}" method="post">
                         <div class="row">
-                            <!-- Codigo -->
-                            <div class="col-md-6 mb-3">
-                                <label for="codigo" class="form-label">
-                                    Codigo del Repuesto <span class="text-danger">*</span>
-                                </label>
-                                <input type="text" class="form-control" id="codigo" th:field="*{codigo}" 
-                                       placeholder="Ej: REP-001" required>
-                                <small class="form-text text-muted">El codigo debe ser unico</small>
-                            </div>
-
+                            <!-- El código se genera automáticamente por el sistema -->
+                            
                             <!-- Nombre -->
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-12 mb-3">
                                 <label for="nombre" class="form-label">
                                     Nombre del Repuesto <span class="text-danger">*</span>
                                 </label>
                                 <input type="text" class="form-control" id="nombre" th:field="*{nombre}" 
                                        placeholder="Ej: Disco Duro SSD 500GB" required>
+                                <small class="form-text text-muted">El código se generará automáticamente (REP-XXX)</small>
                             </div>
 
                             <!-- Categoria -->
@@ -130,7 +126,7 @@
                             <a th:href="@{/inventario}" class="btn btn-secondary">
                                 <i class="fa-solid fa-times me-1"></i> Cancelar
                             </a>
-                            <button type="submit" class="btn btn-success">
+                            <button type="submit" class="btn btn-primary">
                                 <i class="fa-solid fa-save me-1"></i> Guardar Repuesto
                             </button>
                         </div>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registro | Soporti</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+    <div class="register-container">
+        <!-- Panel Izquierdo - Branding -->
+        <div class="register-branding">
+            <div class="brand-logo">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+            <h1 class="brand-title">Soporti</h1>
+            <p class="brand-subtitle">
+                Únete a la plataforma de gestión de soporte técnico más completa. 
+                Regístrate y comienza a optimizar tu trabajo hoy.
+            </p>
+        </div>
+        
+        <!-- Panel Derecho - Formulario -->
+        <div class="register-form-container">
+            <div class="register-form-wrapper">
+                <div class="register-header">
+                    <h1>Crear Cuenta</h1>
+                    <p>Completa tus datos para registrarte</p>
+                </div>
+                
+                <!-- Mensajes de error -->
+                <div th:if="${error}" class="alert-custom alert-error">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span th:text="${error}">Error</span>
+                </div>
+                
+                <!-- Formulario de Registro -->
+                <form th:action="@{/registro}" th:object="${registroDTO}" method="post" novalidate>
+                    <div class="form-row">
+                        <!-- Nombre Completo -->
+                        <div class="form-group full-width">
+                            <label class="form-label" for="nombreCompleto">Nombre Completo</label>
+                            <div class="input-group-custom">
+                                <input type="text" 
+                                       class="form-control-custom"
+                                       th:classappend="${#fields.hasErrors('nombreCompleto')} ? 'is-invalid' : ''"
+                                       id="nombreCompleto" 
+                                       th:field="*{nombreCompleto}" 
+                                       placeholder="Ej: Juan Pérez García"
+                                       required>
+                                <i class="fa-solid fa-id-card input-icon"></i>
+                            </div>
+                            <div th:if="${#fields.hasErrors('nombreCompleto')}" class="invalid-feedback" th:errors="*{nombreCompleto}">Error</div>
+                        </div>
+                        
+                        <!-- Username -->
+                        <div class="form-group">
+                            <label class="form-label" for="username">Usuario</label>
+                            <div class="input-group-custom">
+                                <input type="text" 
+                                       class="form-control-custom"
+                                       th:classappend="${#fields.hasErrors('username')} ? 'is-invalid' : ''"
+                                       id="username" 
+                                       th:field="*{username}" 
+                                       placeholder="nombre_usuario"
+                                       required>
+                                <i class="fa-solid fa-user input-icon"></i>
+                            </div>
+                            <div th:if="${#fields.hasErrors('username')}" class="invalid-feedback" th:errors="*{username}">Error</div>
+                        </div>
+                        
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email</label>
+                            <div class="input-group-custom">
+                                <input type="email" 
+                                       class="form-control-custom"
+                                       th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''"
+                                       id="email" 
+                                       th:field="*{email}" 
+                                       placeholder="correo@ejemplo.com"
+                                       required>
+                                <i class="fa-solid fa-envelope input-icon"></i>
+                            </div>
+                            <div th:if="${#fields.hasErrors('email')}" class="invalid-feedback" th:errors="*{email}">Error</div>
+                        </div>
+                        
+                        <!-- Password -->
+                        <div class="form-group">
+                            <label class="form-label" for="password">Contraseña</label>
+                            <div class="input-group-custom">
+                                <input type="password" 
+                                       class="form-control-custom"
+                                       th:classappend="${#fields.hasErrors('password')} ? 'is-invalid' : ''"
+                                       id="password" 
+                                       th:field="*{password}" 
+                                       placeholder="••••••••"
+                                       required
+                                       onkeyup="checkPasswordStrength(this.value)">
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <button type="button" class="password-toggle" onclick="togglePassword('password', 'toggleIcon1')">
+                                    <i class="fa-solid fa-eye" id="toggleIcon1"></i>
+                                </button>
+                            </div>
+                            <div th:if="${#fields.hasErrors('password')}" class="invalid-feedback" th:errors="*{password}">Error</div>
+                            <div class="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-fill" id="strengthFill"></div>
+                                </div>
+                                <div class="strength-text" id="strengthText"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Confirmar Password -->
+                        <div class="form-group">
+                            <label class="form-label" for="confirmarPassword">Confirmar Contraseña</label>
+                            <div class="input-group-custom">
+                                <input type="password" 
+                                       class="form-control-custom"
+                                       th:classappend="${#fields.hasErrors('confirmarPassword')} ? 'is-invalid' : ''"
+                                       id="confirmarPassword" 
+                                       th:field="*{confirmarPassword}" 
+                                       placeholder="••••••••"
+                                       required>
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <button type="button" class="password-toggle" onclick="togglePassword('confirmarPassword', 'toggleIcon2')">
+                                    <i class="fa-solid fa-eye" id="toggleIcon2"></i>
+                                </button>
+                            </div>
+                            <div th:if="${#fields.hasErrors('confirmarPassword')}" class="invalid-feedback" th:errors="*{confirmarPassword}">Error</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Términos -->
+                    <div class="terms-check">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">
+                            Acepto los <a href="#">Términos y Condiciones</a> y la 
+                            <a href="#">Política de Privacidad</a>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-register">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Crear Cuenta
+                    </button>
+                </form>
+                
+                <div class="divider">
+                    <span>¿Ya tienes cuenta?</span>
+                </div>
+                
+                <p class="login-link">
+                    <a th:href="@{/login}">Iniciar Sesión</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function togglePassword(inputId, iconId) {
+            const passwordInput = document.getElementById(inputId);
+            const toggleIcon = document.getElementById(iconId);
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+        
+        function checkPasswordStrength(password) {
+            const strengthFill = document.getElementById('strengthFill');
+            const strengthText = document.getElementById('strengthText');
+            
+            // Eliminar clases anteriores
+            strengthFill.classList.remove('weak', 'medium', 'strong');
+            
+            if (password.length === 0) {
+                strengthFill.style.width = '0%';
+                strengthText.textContent = '';
+                return;
+            }
+            
+            let strength = 0;
+            
+            // Longitud
+            if (password.length >= 6) strength++;
+            if (password.length >= 8) strength++;
+            
+            // Mayúsculas y minúsculas
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+            
+            // Números
+            if (/\d/.test(password)) strength++;
+            
+            // Caracteres especiales
+            if (/[^a-zA-Z0-9]/.test(password)) strength++;
+            
+            if (strength <= 2) {
+                strengthFill.classList.add('weak');
+                strengthText.textContent = 'Débil - Agrega más caracteres y variedad';
+            } else if (strength <= 3) {
+                strengthFill.classList.add('medium');
+                strengthText.textContent = 'Media - Agrega números o símbolos';
+            } else {
+                strengthFill.classList.add('strong');
+                strengthText.textContent = 'Fuerte - ¡Excelente contraseña!';
+            }
+        }
+    </script>
+</body>
+</html>

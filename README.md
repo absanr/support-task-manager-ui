@@ -1,497 +1,667 @@
-# 🎯 Soporti - Sistema Avanzado de Gestión de Tickets
+<p align="center">
+  <img src="https://img.shields.io/badge/Spring%20Boot-3.5.6-brightgreen?style=for-the-badge&logo=springboot" alt="Spring Boot"/>
+  <img src="https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk" alt="Java"/>
+  <img src="https://img.shields.io/badge/MySQL-8.0-blue?style=for-the-badge&logo=mysql" alt="MySQL"/>
+  <img src="https://img.shields.io/badge/Spring%20Security-6-green?style=for-the-badge&logo=springsecurity" alt="Spring Security"/>
+  <img src="https://img.shields.io/badge/JWT-Auth-red?style=for-the-badge&logo=jsonwebtokens" alt="JWT"/>
+</p>
 
-**Sistema profesional de gestión de tickets de soporte técnico** desarrollado con **Spring Boot 3**, **Thymeleaf** y **Lombok**. Incluye tablero **Kanban inmersivo**, gestión completa de inventario y sistema de diseño moderno.
+<h1 align="center">🎯 Soporti</h1>
+<h3 align="center">Sistema de Gestión de Tickets de Soporte Técnico</h3>
 
----
+<p align="center">
+  <strong>Aplicación web empresarial para la gestión integral de tickets de soporte técnico, inventario de repuestos y administración de técnicos.</strong>
+</p>
 
-## ✨ Características Principales
-
-### 🏗️ **Arquitectura y Backend**
-- **Arquitectura MVC limpia y profesional**
-- **Spring Boot 3.5.6** con Java 21
-- **Controladores RESTful** para gestión de tickets
-- **Servicios de negocio** con lógica centralizada
-- **Modelos de dominio** con Lombok (POJOs limpios)
-
-### 🎫 **Gestión Avanzada de Tickets**
-- **Vista Lista**: Tabla completa con filtros y búsqueda
-- **Vista Kanban Inmersiva**: Tablero drag & drop con controles flotantes
-- **Estados dinámicos**: 6 estados configurables (Backlog → En Prueba)
-- **Prioridades visuales**: Crítica, Alta, Media, Baja (con colores)
-- **Asignación de técnicos** y control de equipos
-- **Marca de agua personalizada** en modo Kanban
-
-### 📦 **Control de Inventario**
-- **Gestión completa de repuestos**
-- **Alertas de stock bajo** (≤3 unidades)
-- **Códigos únicos** por repuesto
-- **Ubicación física** en almacén
-- **Vista detalle** con información completa
-
-### 🎨 **Sistema de Diseño Profesional**
-- **Paleta de 7 colores funcionales** (Material Design)
-- **Modo claro y oscuro** completamente funcional
-- **Interfaz responsive** con Bootstrap 5.3.3
-- **Sistema de variables CSS** (120+ tokens)
-- **Accesibilidad WCAG 2.1** (touch-friendly, contraste AA)
-- **Animaciones fluidas** sin distractores
-
-### 🚀 **Experiencia de Usuario**
-- **Navbar moderno** con búsqueda central y notificaciones
-- **Sidebar colapsible** con localStorage persistence
-- **Controles flotantes** en modo Kanban inmersivo
-- **Botones de acción** posicionados como app móvil
-- **Transiciones suaves** y feedback visual
-- **Íconos dinámicos** que cambian según el estado
+<p align="center">
+  <a href="#-características">Características</a> •
+  <a href="#-tecnologías">Tecnologías</a> •
+  <a href="#-instalación">Instalación</a> •
+  <a href="#-uso">Uso</a> •
+  <a href="#-arquitectura">Arquitectura</a> •
+  <a href="#-seguridad">Seguridad</a> •
+  <a href="#-contribuidores">Contribuidores</a>
+</p>
 
 ---
 
-## 🛠️ **Stack Tecnológico**
+## 📋 Descripción
 
-### **Backend**
-- ![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk) **Java 21** (compatible con Java 17+)
-- ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.6-brightgreen?logo=springboot) **Spring Boot 3.5.6**
-- ![Spring Web](https://img.shields.io/badge/Spring%20Web%20MVC-6.1.x-green?logo=spring) **Spring Web MVC**
-- ![Thymeleaf](https://img.shields.io/badge/Thymeleaf-3.1.x-blue?logo=thymeleaf) **Thymeleaf** para vistas dinámicas
-- ![Lombok](https://img.shields.io/badge/Lombok-1.18.x-red?logo=lombok) **Lombok** para reducir código repetitivo
-- ![Maven](https://img.shields.io/badge/Maven-3.9.x-purple?logo=apachemaven) **Maven** como gestor de dependencias
+**Soporti** es un sistema completo de gestión de tickets de soporte técnico desarrollado con **Spring Boot 3.5.6**. Permite a las empresas de soporte técnico gestionar eficientemente sus tickets, controlar el inventario de repuestos, administrar técnicos y generar reportes.
 
-### **Frontend**
-- ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.3-purple?logo=bootstrap) **Bootstrap 5.3.3** para diseño responsive
-- ![Font Awesome](https://img.shields.io/badge/Font%20Awesome-6.5.1-blue?logo=fontawesome) **Font Awesome 6.5.1** para iconografía
-- ![CSS3](https://img.shields.io/badge/CSS3-Variables%20+%20Grid-blue?logo=css3) **CSS3 moderno** con variables, grid y flexbox
-- ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-yellow?logo=javascript) **JavaScript ES6+** para interactividad
+El sistema implementa un modelo de **control de acceso basado en roles (RBAC)** con tres niveles de usuario:
+- **ADMIN**: Acceso total al sistema
+- **TECNICO**: Gestión de tickets e inventario
+- **USER**: Seguimiento de tickets propios (clientes)
 
 ---
 
-## 📁 **Estructura del Proyecto**
+## ✨ Características
+
+### 🎫 Gestión de Tickets
+- ✅ CRUD completo de tickets
+- ✅ Vista **Kanban** con drag & drop
+- ✅ Vista de **listado** con filtros y búsqueda
+- ✅ **6 estados** de workflow: Backlog → Asignado → En Diagnóstico → En Reparación → Listo para Entrega → Entregado
+- ✅ Prioridades: Crítica, Alta, Media, Baja
+- ✅ Asignación de técnicos
+- ✅ Historial de cambios y transiciones
+- ✅ Control de SLA (Service Level Agreement)
+
+### 👥 Portal de Clientes (Mis Tickets)
+- ✅ Seguimiento de equipos en reparación
+- ✅ Timeline visual del proceso
+- ✅ Historial de actividad
+- ✅ Notificaciones de estado
+
+### 📦 Control de Inventario
+- ✅ Gestión de repuestos
+- ✅ Alertas de stock bajo
+- ✅ Control de ubicación física
+- ✅ Historial de movimientos
+
+### 👨‍💼 Administración de Técnicos
+- ✅ Registro de técnicos
+- ✅ Niveles: Junior, Semi-Senior, Senior
+- ✅ Especialidades técnicas
+- ✅ Métricas de rendimiento
+
+### 👤 Gestión de Usuarios
+- ✅ CRUD de usuarios
+- ✅ Roles y permisos
+- ✅ Bloqueo de cuentas
+- ✅ Perfil de usuario
+
+### 🔐 Seguridad
+- ✅ **Spring Security 6**
+- ✅ **JWT** para API REST
+- ✅ Sesiones para interfaz web
+- ✅ Encriptación **BCrypt**
+- ✅ Control de acceso por roles
+- ✅ Protección CSRF
+
+### 📊 Reportes y Dashboard
+- ✅ Dashboard con métricas
+- ✅ Estadísticas de tickets
+- ✅ Reportes de inventario
+- ✅ Métricas de técnicos
+
+### 🎨 Interfaz de Usuario
+- ✅ Diseño responsive (Bootstrap 5.3)
+- ✅ Modo **claro/oscuro**
+- ✅ Sistema de diseño profesional
+- ✅ Iconografía Font Awesome 6
+
+---
+
+## 🛠 Tecnologías
+
+### Backend
+| Tecnología | Versión | Descripción |
+|------------|---------|-------------|
+| Java | 21 | Lenguaje de programación |
+| Spring Boot | 3.5.6 | Framework principal |
+| Spring Security | 6.x | Seguridad y autenticación |
+| Spring Data JPA | 3.x | Persistencia de datos |
+| Thymeleaf | 3.1.x | Motor de plantillas |
+| JWT (jjwt) | 0.12.5 | Tokens de autenticación API |
+| Lombok | 1.18.x | Reducción de código boilerplate |
+| Maven | 3.9.x | Gestión de dependencias |
+
+### Base de Datos
+| Tecnología | Versión | Descripción |
+|------------|---------|-------------|
+| MySQL | 8.0+ | Base de datos relacional |
+
+### Frontend
+| Tecnología | Versión | Descripción |
+|------------|---------|-------------|
+| Bootstrap | 5.3.3 | Framework CSS |
+| Font Awesome | 6.5.1 | Iconografía |
+| JavaScript | ES6+ | Interactividad |
+| Thymeleaf Security | 6.x | Integración seguridad en vistas |
+
+---
+
+## 📁 Estructura del Proyecto
 
 ```
 📂 taskmanager/
 ├── 📂 src/main/java/com/soporti/app/taskmanager/
+│   ├── 📂 config/
+│   │   └── 🔧 SecurityConfig.java          → Configuración de seguridad
 │   ├── 📂 controller/
 │   │   ├── 🏠 ControladorInicio.java       → Dashboard principal
-│   │   ├── 🎫 ControladorTicket.java       → Gestión de tickets (Lista + Kanban)
-│   │   └── 📦 ControladorInventario.java   → Gestión de inventario
+│   │   ├── 🔐 ControladorAuth.java         → Login/Registro/Logout
+│   │   ├── 🎫 ControladorTicket.java       → Gestión de tickets
+│   │   ├── 📋 ControladorMisTickets.java   → Portal de clientes
+│   │   ├── 📦 ControladorInventario.java   → Gestión de inventario
+│   │   ├── 👨‍🔧 ControladorTecnico.java      → Gestión de técnicos
+│   │   ├── 👤 ControladorUsuario.java      → Gestión de usuarios
+│   │   ├── 🛡️ ControladorAdmin.java        → Panel de administración
+│   │   ├── 📊 ControladorReportes.java     → Reportes y estadísticas
+│   │   └── ❌ ControladorError.java        → Manejo de errores
 │   ├── 📂 model/
-│   │   ├── 📄 Ticket.java                  → Modelo de ticket
-│   │   ├── 🔧 Repuesto.java                → Modelo de repuesto
-│   │   ├── 📊 EstadoTicket.java            → Estados del workflow
-│   │   ├── ⚠️ PrioridadTicket.java         → Niveles de prioridad
-│   │   └── 📝 HistorialTicket.java         → Historial de cambios
+│   │   ├── 🎫 Ticket.java                  → Entidad ticket
+│   │   ├── 👤 Usuario.java                 → Entidad usuario
+│   │   ├── 👨‍🔧 Tecnico.java                 → Entidad técnico
+│   │   ├── 🔧 Repuesto.java                → Entidad repuesto
+│   │   ├── 📝 HistorialTicket.java         → Historial de cambios
+│   │   └── 🔄 TransicionEstado.java        → Transiciones de estado
+│   ├── 📂 repository/
+│   │   ├── 🎫 TicketRepository.java
+│   │   ├── 👤 UsuarioRepository.java
+│   │   ├── 👨‍🔧 TecnicoRepository.java
+│   │   └── 🔧 RepuestoRepository.java
 │   ├── 📂 service/
-│   │   ├── 🎫 ServicioTicket.java          → Lógica de negocio tickets
-│   │   └── 📦 ServicioRepuesto.java        → Lógica de negocio inventario
-│   └── ⚡ TaskmanagerApplication.java      → Clase principal Spring Boot
+│   │   ├── 🎫 ServicioTicket.java
+│   │   ├── 👤 ServicioUsuario.java
+│   │   ├── 👨‍🔧 ServicioTecnico.java
+│   │   └── 🔧 ServicioRepuesto.java
+│   ├── 📂 security/
+│   │   ├── 🔐 CustomUserDetailsService.java
+│   │   ├── 🔐 CustomUserDetails.java
+│   │   ├── 🎯 CustomAuthenticationSuccessHandler.java
+│   │   └── 📂 jwt/
+│   │       ├── 🔑 JwtTokenProvider.java
+│   │       └── 🛡️ JwtAuthenticationFilter.java
+│   └── ⚡ TaskmanagerApplication.java
 ├── 📂 src/main/resources/
 │   ├── 📂 templates/
-│   │   ├── 🏗️ layout.html                  → Plantilla base con fragmentos
-│   │   ├── 🏠 inicio.html                  → Dashboard con métricas
-│   │   ├── 📂 tickets/
-│   │   │   ├── 📋 listado.html             → Vista lista con filtros
-│   │   │   ├── 🎯 kanban.html              → Vista Kanban inmersiva
-│   │   │   └── 🔍 detalle.html             → Detalle completo de ticket
-│   │   └── 📂 inventario/
-│   │       ├── 📦 listado.html             → Lista de repuestos
-│   │       └── 🔍 detalle.html             → Detalle de repuesto
+│   │   ├── 🏗️ layout.html                  → Plantilla base
+│   │   ├── 🏠 inicio.html                  → Dashboard
+│   │   ├── 📂 auth/                        → Login, Registro, Recuperar
+│   │   ├── 📂 tickets/                     → Listado, Kanban, Detalle, CRUD
+│   │   ├── 📂 mis-tickets/                 → Portal de clientes
+│   │   ├── 📂 inventario/                  → Gestión de repuestos
+│   │   ├── 📂 tecnicos/                    → Gestión de técnicos
+│   │   ├── 📂 usuarios/                    → Gestión de usuarios
+│   │   ├── 📂 admin/                       → Panel de administración
+│   │   ├── 📂 reportes/                    → Reportes y estadísticas
+│   │   └── 📂 error/                       → Páginas de error
 │   ├── 📂 static/
-│   │   ├── 📂 css/
-│   │   │   ├── 🎨 variables.css            → Sistema de tokens de diseño
-│   │   │   ├── 🏗️ layout.css               → Navbar, sidebar, layout
-│   │   │   ├── 🧩 componentes.css          → Componentes reutilizables
-│   │   │   ├── 📊 dashboard.css            → Estilos del dashboard
-│   │   │   ├── 🎫 tickets.css              → Estilos vista lista tickets
-│   │   │   ├── 🎯 kanban.css               → Estilos Kanban inmersivo
-│   │   │   └── 📦 inventario.css           → Estilos inventario
-│   │   └── 📂 js/
-│   │       ├── 🌓 theme-manager.js         → Gestor modo claro/oscuro
-│   │       └── 📱 sidebar-manager.js       → Gestor sidebar colapsible
-│   └── ⚙️ application.properties           → Configuración aplicación
-├── 📄 pom.xml                              → Dependencias Maven
-└── 📖 README.md                            → Documentación principal
+│   │   ├── 📂 css/                         → Estilos CSS
+│   │   └── 📂 js/                          → JavaScript
+│   ├── 📂 db/
+│   │   ├── 📄 schema.sql                   → Estructura de BD
+│   │   └── 📄 data.sql                     → Datos iniciales
+│   └── ⚙️ application.properties
+└── 📄 pom.xml
 ```
 
-## [PATTERN] Patrón arquitectónico
-
-### Modelo-Vista-Controlador (MVC)
-
-**Model (Modelo)**
-- `Ticket`: Representa un ticket de soporte con toda su información
-- `Repuesto`: Representa un repuesto del inventario
-- `HistorialTicket`: Registro de cambios en los tickets
-
-**View (Vista)**
-- Plantillas Thymeleaf en `src/main/resources/templates/`
-- Layout reutilizable con fragmentos (navbar, sidebar, footer)
-- Vistas dinámicas con `th:each`, `th:text`, `th:if`
-
-**Controller (Controlador)**
-- `ControladorInicio`: Gestiona el dashboard principal
-- `ControladorTicket`: Gestiona tickets de soporte
-- `ControladorInventario`: Gestiona el inventario de repuestos
-
-## [DATA] Gestión de datos
-
-Los datos se gestionan en **memoria** mediante `ArrayList`, sin uso de base de datos:
-
-- **ServicioTicket**: Contiene 12 tickets precargados en memoria
-- **ServicioRepuesto**: Contiene 10 repuestos precargados en memoria
-
-Los servicios son **@Service** de Spring e implementan la lógica de negocio.
-
 ---
 
-## 🗺️ **Mapa de Rutas**
+## 🚀 Instalación
 
-| Ruta | Descripción | Vista | Características |
-|------|-------------|-------|----------------|
-| `/` o `/inicio` | 🏠 **Dashboard Principal** | `inicio.html` | Métricas, últimos tickets, navegación rápida |
-| `/tickets` | 📋 **Lista de Tickets** | `tickets/listado.html` | Tabla completa, filtros, búsqueda |
-| `/tickets/kanban` | 🎯 **Kanban Inmersivo** | `tickets/kanban.html` | Tablero visual, controles flotantes, drag & drop |
-| `/tickets/{id}` | 🔍 **Detalle de Ticket** | `tickets/detalle.html` | Información completa, historial, acciones |
-| `/inventario` | 📦 **Lista de Inventario** | `inventario/listado.html` | Repuestos, alertas stock, filtros |
-| `/inventario/{codigo}` | 🔧 **Detalle de Repuesto** | `inventario/detalle.html` | Especificaciones, ubicación, stock |
+### Requisitos Previos
 
----
+- ☕ **Java 21** o superior ([Descargar OpenJDK](https://openjdk.org/))
+- 🐬 **MySQL 8.0** o superior ([Descargar MySQL](https://dev.mysql.com/downloads/))
+- 🔧 **Maven 3.8+** (incluido wrapper en el proyecto)
+- 📝 **Git** para clonar el repositorio
 
-## 🎯 **Kanban Inmersivo - Características Avanzadas**
+### Paso 1: Clonar el Repositorio
 
-### **Experiencia Visual**
-- 🎨 **Marca de agua dinámica**: "Tablero Kanban" con opacidad personalizable
-- 🎭 **Controles flotantes**: Botones posicionados como app móvil
-- 🎪 **6 estados de workflow**: Backlog → Asignado → En Diagnóstico → En Reparación → En Espera → En Prueba
-- 🏷️ **Etiquetas de prioridad**: Visual con colores (Crítica-Roja, Alta-Naranja, Media-Azul, Baja-Gris)
-
-### **Interactividad Avanzada**
-- 📱 **Sidebar colapsible**: Ícono dinámico (`>>>` cuando oculto, `<<<` cuando visible)
-- 🔄 **Persistencia localStorage**: Recuerda el estado del sidebar
-- ⚡ **Animaciones fluidas**: Transiciones de 0.3s sin distractores
-- 🎛️ **Controles intuitivos**: 
-  - Botón sidebar en navbar (esquina superior izquierda)
-  - "Vista Lista" (botón secundario, esquina inferior derecha)
-  - "Nuevo Ticket" (botón principal azul, esquina inferior derecha)
-
-### **Responsive Design**
-- 📱 **Móvil**: Sidebar se convierte en offcanvas automáticamente
-- 💻 **Desktop**: Control total de sidebar colapsible
-- 🎨 **Botones adaptativos**: Tamaños y posiciones optimizados por dispositivo
-
-## [RUN] Cómo ejecutar
-
-### Requisitos previos
-- Java 17 o superior instalado
-- Maven 3.8+ (incluido en el proyecto con wrapper)
-
-### Compilar el proyecto
 ```bash
+git clone https://github.com/absanr/support-task-manager-ui.git
+cd support-task-manager-ui
+```
+
+### Paso 2: Configurar la Base de Datos
+
+1. **Crear la base de datos en MySQL:**
+```sql
+CREATE DATABASE soporti_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+2. **Configurar credenciales** en `src/main/resources/application.properties`:
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/soporti_db
+spring.datasource.username=tu_usuario
+spring.datasource.password=tu_contraseña
+```
+
+### Paso 3: Compilar el Proyecto
+
+```bash
+# Windows
+./mvnw.cmd clean compile
+
+# Linux/Mac
 ./mvnw clean compile
 ```
 
-### Ejecutar la aplicación
+### Paso 4: Ejecutar la Aplicación
+
 ```bash
+# Windows
+./mvnw.cmd spring-boot:run
+
+# Linux/Mac
 ./mvnw spring-boot:run
 ```
 
-### Acceder a la aplicación
+### Paso 5: Acceder a la Aplicación
+
 Abrir navegador en: **http://localhost:8080**
 
-## [CONFIG] Configuración
+---
 
-El archivo `application.properties` contiene:
+## 💻 Uso
 
-- **Puerto del servidor**: 8080
-- **Configuración de Thymeleaf**: Sin caché para desarrollo
-- **Codificación UTF-8**: Para caracteres en español
-- **Logging**: Nivel INFO para seguimiento
+### Credenciales de Prueba
 
-## [MIGRATION] Proceso de migración
+| Usuario | Contraseña | Rol | Descripción |
+|---------|------------|-----|-------------|
+| `admin` | `password123` | ADMIN | Acceso total |
+| `luis.tech` | `password123` | TECNICO | Técnico Senior |
+| `maria.tech` | `password123` | TECNICO | Técnico Semi-Senior |
+| `juan.cliente` | `password123` | USER | Cliente (ve TK-00001) |
+| `ana.cliente` | `password123` | USER | Cliente (ve TK-00002) |
 
-### Desde carpeta `old/`
+### Mapa de Rutas
 
-**Origen:**
-- Frontend HTML estático con JavaScript
-- Datos en archivos JSON
-- Sin backend integrado
-
-**Destino:**
-- Aplicación Spring Boot con arquitectura MVC
-- Vistas dinámicas con Thymeleaf
-- Datos simulados en memoria con POJOs
-- Backend Java profesional
-
-### Cambios realizados
-
-1. **Modelos de dominio**: Creación de POJOs con Lombok
-2. **Servicios de datos**: Servicios Spring con datos en memoria
-3. **Controladores MVC**: Controladores con rutas en español
-4. **Plantillas Thymeleaf**: Conversión de HTML estático a dinámico
-5. **Layout reutilizable**: Fragmentos Thymeleaf para navbar/sidebar/footer
-6. **Todo en español**: Código, comentarios, rutas y mensajes
+| Ruta | Descripción | Roles |
+|------|-------------|-------|
+| `/` | Dashboard principal | ADMIN, TECNICO |
+| `/tickets` | Lista de tickets | ADMIN, TECNICO |
+| `/tickets/kanban` | Vista Kanban | ADMIN, TECNICO |
+| `/tickets/crear` | Crear ticket | ADMIN, TECNICO |
+| `/mis-tickets` | Portal de clientes | USER |
+| `/inventario` | Gestión de inventario | ADMIN, TECNICO |
+| `/tecnicos` | Gestión de técnicos | ADMIN, TECNICO |
+| `/usuarios` | Gestión de usuarios | ADMIN |
+| `/admin` | Panel de administración | ADMIN |
+| `/reportes` | Reportes | ADMIN, TECNICO |
 
 ---
 
-## ⚡ **Funcionalidades Implementadas**
+## 🏗 Arquitectura
 
-### 🏠 **Dashboard Inteligente**
-- 📊 **Indicadores clave**: Tickets pendientes, en progreso, cerrados, stock crítico
-- 📈 **Métricas visuales**: Cards con iconografía y colores semánticos
-- 🕐 **Últimos tickets**: Tabla con los 10 tickets más recientes
-- 🚀 **Navegación rápida**: Acceso directo a todas las secciones
-- 🎨 **Adaptativo**: Se ajusta automáticamente al modo claro/oscuro
+### Patrón MVC + Capas
 
-### 🎫 **Gestión Avanzada de Tickets**
-
-#### **Vista Lista Profesional**
-- 📋 **Tabla completa**: Todos los tickets con paginación
-- 🔍 **Filtros dinámicos**: Por estado, prioridad, técnico asignado
-- 🔎 **Búsqueda en tiempo real**: Por código, título, cliente
-- 🏷️ **Estados visuales**: 6 estados con colores distintivos
-- ⚠️ **Prioridades**: Crítica (roja), Alta (naranja), Media (azul), Baja (gris)
-
-#### **Vista Kanban Inmersiva** ⭐
-- 🎯 **Tablero visual**: Arrastrar y soltar entre columnas
-- 🎨 **Marca de agua**: "Tablero Kanban" de fondo personalizable
-- 📱 **Controles flotantes**: Botones posicionados como app móvil
-- 🔄 **Sidebar dinámico**: Ícono cambia según estado (>>> | <<<)
-- 💾 **Persistencia**: Estado guardado en localStorage
-- ⚡ **Animaciones**: Transiciones fluidas de 0.3s
-
-#### **Detalle Completo**
-- 📝 **Información completa**: Todos los campos del ticket
-- 👥 **Técnico asignado**: Control de asignación
-- 🏢 **Cliente y equipo**: Datos de contacto y hardware
-- 📋 **Descripción del problema**: Detalle técnico
-- ⏱️ **Historial**: Registro de cambios de estado
-
-### 📦 **Control de Inventario Inteligente**
-- 📊 **Lista de repuestos**: Vista tabular con toda la información
-- ⚠️ **Alertas automáticas**: Stock bajo (≤3 unidades) resaltado
-- 🔧 **Detalle completo**: Especificaciones, ubicación, proveedores
-- 📍 **Control de ubicación**: Estantes y posiciones físicas
-- 🔎 **Búsqueda avanzada**: Por código, nombre, categoría
-
----
-
-## 🎨 **Sistema de Diseño Profesional v2.0**
-
-### **Paleta de Colores Funcional**
-```css
-/* 🔵 Primario - Acciones principales */
---color-primario: #2196f3;     /* Botones principales, enlaces */
---color-primario-600: #1976d2; /* Hover states */
---color-primario-100: #bbdefb; /* Fondos suaves */
-
-/* ✅ Éxito - Confirmaciones */  
---color-exito: #4caf50;        /* Tickets completados, confirmaciones */
-
-/* ⚠️ Advertencia - Alertas */
---color-advertencia: #ffc107;  /* Stock bajo, advertencias */
-
-/* ❌ Error - Crítico */
---color-error: #f44336;        /* Errores, prioridad crítica */
-
-/* ℹ️ Info - Información */
---color-info: #00bcd4;         /* Información neutral */
-
-/* 🌫️ Escala de Grises */
---gris-50 a --gris-900;        /* Textos, fondos, bordes */
+```
+┌─────────────────────────────────────────────────────────────┐
+│                      PRESENTACIÓN                            │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │
+│  │  Thymeleaf  │  │    CSS      │  │    JavaScript       │  │
+│  │  Templates  │  │   Styles    │  │    (Frontend)       │  │
+│  └─────────────┘  └─────────────┘  └─────────────────────┘  │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                      CONTROLADORES                           │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │
+│  │ControladorA │  │ControladorB │  │    ControladorN     │  │
+│  │   @PreAuth  │  │   @PreAuth  │  │      @PreAuth       │  │
+│  └─────────────┘  └─────────────┘  └─────────────────────┘  │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                       SEGURIDAD                              │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │              Spring Security 6                       │    │
+│  │  ┌──────────────┐  ┌──────────────┐  ┌───────────┐ │    │
+│  │  │   Sessions   │  │     JWT      │  │  BCrypt   │ │    │
+│  │  │    (Web)     │  │    (API)     │  │ Password  │ │    │
+│  │  └──────────────┘  └──────────────┘  └───────────┘ │    │
+│  └─────────────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                       SERVICIOS                              │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │
+│  │ Servicio    │  │ Servicio    │  │    Servicio         │  │
+│  │  Ticket     │  │  Usuario    │  │    Inventario       │  │
+│  └─────────────┘  └─────────────┘  └─────────────────────┘  │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                     REPOSITORIOS                             │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │
+│  │  Ticket     │  │  Usuario    │  │    Repuesto         │  │
+│  │ Repository  │  │ Repository  │  │   Repository        │  │
+│  └─────────────┘  └─────────────┘  └─────────────────────┘  │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    BASE DE DATOS                             │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │                   MySQL 8.0                          │    │
+│  │   usuarios │ tickets │ tecnicos │ repuestos │ ...   │    │
+│  └─────────────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────────┘
 ```
 
-### **Tipografía Escalada** 
-```css
---texto-xs: 0.75rem;    /* 12px - Metadatos */
---texto-sm: 0.875rem;   /* 14px - Texto secundario */
---texto-base: 1rem;     /* 16px - Texto principal */
---texto-lg: 1.125rem;   /* 18px - Subtítulos */
---texto-xl: 1.25rem;    /* 20px - Encabezados pequeños */
---texto-2xl: 1.5rem;    /* 24px - Encabezados medianos */
---texto-3xl: 1.875rem;  /* 30px - Encabezados grandes */
---texto-4xl: 2.25rem;   /* 36px - Títulos principales */
+### Modelo de Datos (Entidades Principales)
+
 ```
-
-### **Sistema de Espaciado**
-```css
---espacio-1: 0.25rem;   /* 4px */
---espacio-2: 0.5rem;    /* 8px */
---espacio-4: 1rem;      /* 16px - Base */
---espacio-6: 1.5rem;    /* 24px */
---espacio-8: 2rem;      /* 32px */
---espacio-12: 3rem;     /* 48px */
-```
-
-### **Características de Accesibilidad**
-- ✅ **Contraste WCAG 2.1 AA**: Todos los elementos cumplen estándares
-- ✅ **Touch-friendly**: Áreas táctiles mínimas de 44px
-- ✅ **Navegación por teclado**: Focus states visibles
-- ✅ **Responsive mobile-first**: Diseño adaptativo completo
-- ✅ **Sin animaciones distractoras**: Solo transiciones funcionales
-
-### **Modo Oscuro Inteligente**
-- 🌓 **Toggle automático**: Botón en navbar para cambio instantáneo  
-- 💾 **Persistencia**: Preferencia guardada en localStorage
-- 🎨 **Adaptación completa**: Todos los componentes se adaptan
-- 🔄 **Sincronización**: Mantiene consistencia entre pestañas
-
----
-
-## 📝 **Convenciones de Código**
-
-### **Estilo Java**
-- 🇪🇸 **Nombres en español**: Clases, métodos, variables, atributos
-- 📚 **JavaDoc completo**: Documentación clara en español
-- 🧹 **Código limpio**: Principios SOLID y Clean Code
-- 🏷️ **Lombok**: Reducción de boilerplate con anotaciones
-
-### **Estilo Frontend**
-- 📱 **Mobile-first**: Responsive design desde móvil hacia desktop
-- 🧩 **Componentes reutilizables**: CSS modular y mantenible
-- 🎨 **Variables CSS**: Sistema de tokens centralizado
-- ⚡ **Performance**: Carga optimizada de recursos
-- 🔧 **JavaScript progresivo**: Funcionalidad básica sin JS, mejorada con JS
-
----
-
-## 🚀 **Cómo Ejecutar el Proyecto**
-
-### **Requisitos Previos**
-- ☕ **Java 17+** instalado ([Descargar OpenJDK](https://openjdk.org/))
-- 🔧 **Maven 3.8+** (incluido wrapper en el proyecto)
-- 🌐 **Navegador moderno** (Chrome 90+, Firefox 88+, Safari 14+)
-
-### **Pasos de Instalación**
-
-1. **Clonar el repositorio**
-   ```bash
-   git clone <repository-url>
-   cd taskmanager
-   ```
-
-2. **Compilar el proyecto**
-   ```bash
-   ./mvnw clean compile
-   ```
-
-3. **Ejecutar la aplicación**
-   ```bash
-   ./mvnw spring-boot:run
-   ```
-
-4. **Acceder a la aplicación**
-   ```
-   🌐 URL: http://localhost:8080
-   🏠 Dashboard: http://localhost:8080/inicio
-   📋 Tickets: http://localhost:8080/tickets
-   🎯 Kanban: http://localhost:8080/tickets/kanban
-   📦 Inventario: http://localhost:8080/inventario
-   ```
-
-### **Configuración Avanzada**
-
-**Cambiar puerto** (opcional):
-```properties
-# application.properties
-server.port=9090
-```
-
-**Activar logs detallados** (desarrollo):
-```properties
-logging.level.com.soporti=DEBUG
-spring.thymeleaf.cache=false
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│   Usuario   │     │   Ticket    │     │   Tecnico   │
+├─────────────┤     ├─────────────┤     ├─────────────┤
+│ id          │◄────│ creadoPor   │     │ id          │
+│ username    │     │ clienteUsr  │     │ codigo      │
+│ password    │     │ tecnico_id  │────►│ nombre      │
+│ email       │     │ estado      │     │ especialidad│
+│ rol         │     │ prioridad   │     │ nivel       │
+│ activo      │     │ slaHoras    │     │ usuario_id  │────┐
+└─────────────┘     └─────────────┘     └─────────────┘    │
+       │                   │                               │
+       │                   ▼                               │
+       │            ┌─────────────┐                        │
+       │            │  Historial  │                        │
+       │            │   Ticket    │                        │
+       │            ├─────────────┤                        │
+       │            │ ticket_id   │                        │
+       │            │ estadoAnt   │                        │
+       │            │ estadoNuevo │                        │
+       │            │ usuario_id  │◄───────────────────────┘
+       │            └─────────────┘
+       │
+       ▼
+┌─────────────┐
+│  Repuesto   │
+├─────────────┤
+│ id          │
+│ codigo      │
+│ nombre      │
+│ cantidad    │
+│ stockMinimo │
+└─────────────┘
 ```
 
 ---
 
-## 🎯 **Información del Proyecto**
+## 🔐 Seguridad
+
+### Sistema de Autenticación Dual
+
+El sistema implementa **dos mecanismos de autenticación**:
+
+#### 1. Sesiones HTTP (Interfaz Web)
+- Login tradicional con formulario
+- Sesiones almacenadas en servidor
+- Protección CSRF habilitada
+- Remember-me opcional
+
+#### 2. JWT (API REST)
+- Tokens JWT para endpoints `/api/**`
+- Sin estado (stateless)
+- Ideal para integraciones externas
+
+### Control de Acceso por Roles (RBAC)
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                         ADMIN                                │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │ • Gestión completa de usuarios                      │    │
+│  │ • Administración del sistema                        │    │
+│  │ • Todos los permisos de TECNICO                     │    │
+│  └─────────────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                        TECNICO                               │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │ • CRUD de tickets                                    │    │
+│  │ • Ver inventario                                     │    │
+│  │ • Ver técnicos                                       │    │
+│  │ • Generar reportes                                   │    │
+│  └─────────────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                          USER                                │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │ • Ver sus propios tickets (/mis-tickets)            │    │
+│  │ • Seguimiento de reparaciones                       │    │
+│  │ • Actualizar perfil                                 │    │
+│  └─────────────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Niveles de Protección
+
+1. **URL Level** - `SecurityConfig.java`
+2. **Method Level** - `@PreAuthorize` en controladores
+3. **View Level** - `sec:authorize` en templates Thymeleaf
+
+---
+
+## 🎨 Sistema de Diseño
+
+### Paleta de Colores
+
+| Color | Código | Uso |
+|-------|--------|-----|
+| 🔵 Primario | `#2196f3` | Acciones principales |
+| ✅ Éxito | `#4caf50` | Completado, confirmaciones |
+| ⚠️ Advertencia | `#ffc107` | Alertas, en proceso |
+| ❌ Error | `#f44336` | Errores, crítico |
+| ℹ️ Info | `#00bcd4` | Información |
+
+### Modo Oscuro
+
+El sistema incluye soporte completo para modo claro/oscuro con:
+- Toggle en navbar
+- Persistencia en localStorage
+- Variables CSS adaptativas
+
+---
+
+## 📊 Base de Datos
+
+### Diagrama ER Simplificado
+
+```sql
+-- Tablas principales
+usuarios            -- Usuarios del sistema
+tecnicos            -- Técnicos de soporte
+tickets             -- Tickets de soporte
+repuestos           -- Inventario de repuestos
+historial_ticket    -- Historial de cambios
+transicion_estado   -- Transiciones de estado
+ticket_etiquetas    -- Etiquetas de tickets
+```
+
+### Scripts SQL
+
+- `schema.sql` - Estructura de tablas (se ejecuta con `spring.sql.init.mode=always`)
+- `data.sql` - Datos iniciales de prueba
+
+---
+
+## 🧪 Testing
+
+```bash
+# Ejecutar tests
+./mvnw test
+
+# Test con cobertura
+./mvnw test jacoco:report
+```
+
+---
+
+## 📝 API REST (Endpoints JWT)
+
+El sistema expone endpoints REST protegidos con JWT:
+
+```bash
+# Obtener token
+POST /api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password123"
+}
+
+# Response
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "tipo": "Bearer"
+}
+
+# Usar token en requests
+GET /api/tickets
+Authorization: Bearer <token>
+```
+
+---
+
+## 🛣 Roadmap
+
+### ✅ Completado
+- [x] Sistema de autenticación con Spring Security
+- [x] JWT para API REST
+- [x] Control de acceso por roles (RBAC)
+- [x] Portal de clientes (Mis Tickets)
+- [x] Vista Kanban con drag & drop
+- [x] Modo claro/oscuro
+- [x] CRUD completo de tickets
+- [x] Gestión de inventario
+- [x] Gestión de técnicos
+- [x] Gestión de usuarios
+
+### 🚧 Próximas Funcionalidades
+- [ ] Notificaciones por email
+- [ ] WebSockets para actualizaciones en tiempo real
+- [ ] Exportación de reportes (PDF, Excel)
+- [ ] Dashboard con gráficos (Chart.js)
+- [ ] PWA (Progressive Web App)
+- [ ] Docker + Docker Compose
+- [ ] Tests unitarios e integración
+- [ ] CI/CD con GitHub Actions
+
+---
+
+## 🤝 Contribuir
+
+¡Las contribuciones son bienvenidas! Para contribuir:
+
+1. **Fork** el repositorio
+2. **Crear** rama feature (`git checkout -b feature/nueva-funcionalidad`)
+3. **Commit** cambios (`git commit -m 'Agregar nueva funcionalidad'`)
+4. **Push** a la rama (`git push origin feature/nueva-funcionalidad`)
+5. **Crear** Pull Request
+
+### Guía de Estilo
+
+- Código en **español** (variables, métodos, comentarios)
+- Usar **Lombok** para reducir boilerplate
+- Seguir convenciones de **Spring Boot**
+- Documentar con **JavaDoc**
+
+---
+
+## 👥 Contribuidores
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/absanr">
+        <img src="https://avatars.githubusercontent.com/u/88864000?v=4" width="100px;" alt="Roger"/>
+        <br />
+        <sub><b>Roger</b></sub>
+      </a>
+      <br />
+      <sub>💻 Desarrollador</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/linochamorro">
+        <img src="https://avatars.githubusercontent.com/u/139192957?v=4" width="100px;" alt="Lino"/>
+        <br />
+        <sub><b>Lino Chamorro</b></sub>
+      </a>
+      <br />
+      <sub>💻 Desarrollador</sub>
+    </td>
+    <!-- <td align="center">
+      <a href="https://github.com/">
+        <img src="https://via.placeholder.com/100?text=👤" width="100px;" alt="Colaborador"/>
+        <br />
+        <sub><b>Tu Nombre</b></sub>
+      </a>
+      <br />
+      <sub>🌟 ¡Únete!</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/">
+        <img src="https://via.placeholder.com/100?text=👤" width="100px;" alt="Colaborador"/>
+        <br />
+        <sub><b>Tu Nombre</b></sub>
+      </a>
+      <br />
+      <sub>🌟 ¡Únete!</sub> -->
+    </td>
+  </tr>
+</table>
+
+---
+
+## 📄 Licencia
+
+Este proyecto es de código abierto con fines educativos.
+
+```
+MIT License
+
+Copyright (c) 2025 Soporti Team
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software.
+```
+
+---
+
+## 🎓 Información Académica
 
 | Campo | Valor |
 |-------|-------|
-| **Nombre** | Soporti - Sistema Avanzado de Gestión de Tickets |
-| **Versión** | 2.0 (Kanban Inmersivo) |
-| **Framework** | Spring Boot 3.5.6 |
-| **Java Version** | 21 (compatible con 17+) |
-| **Arquitectura** | MVC + Sistema de Diseño Moderno |
-| **Estado** | ✅ Completo y Funcional |
-| **Licencia** | 📚 Proyecto Educativo |
-| **Desarrollado por** | Grupo de Desarrollo [group 1] - Curso Marcos de Desarrollo Web |
+| **Universidad** | Universidad Tecnológica del Perú |
+| **Curso** | Marcos de Desarrollo Web |
+| **Sección** | 44141 |
+| **Ciclo** | VI |
+| **Año** | 2025 |
 
 ---
 
-## 🛣️ **Roadmap - Próximos Pasos**
+## 📞 Contacto
 
-### **Fase 1: Funcionalidades Core** 
-- [ ] 📝 **Formularios CRUD**: Crear/editar/eliminar tickets
-- [ ] 🔐 **Sistema de autenticación**: Spring Security + roles
-- [ ] 🗄️ **Persistencia**: Migración a Spring Data JPA + H2/PostgreSQL
-- [ ] ✅ **Validaciones**: Bean Validation en formularios
-
-### **Fase 2: Características Avanzadas**
-- [ ] 🔍 **Búsqueda avanzada**: Elasticsearch/Lucene integration  
-- [ ] 📊 **Reportes y dashboards**: Gráficos con Chart.js
-- [ ] 📧 **Notificaciones**: Email/SMS cuando cambian estados
-- [ ] 🔄 **API REST**: Endpoints para integración externa
-
-### **Fase 3: Optimización y Escalabilidad**
-- [ ] 📱 **PWA**: Progressive Web App capabilities
-- [ ] 🔄 **Real-time**: WebSockets para actualizaciones en vivo
-- [ ] 🧪 **Testing**: Unit tests con JUnit 5 + Mockito
-- [ ] 🐳 **Containerización**: Docker + Docker Compose
-- [ ] ☁️ **Deploy**: Preparación para cloud (AWS/Azure)
+- **Repositorio**: [github.com/absanr/support-task-manager-ui](https://github.com/absanr/support-task-manager-ui)
+- **Issues**: [Reportar problema](https://github.com/absanr/support-task-manager-ui/issues)
+- **Pull Requests**: [Contribuir](https://github.com/absanr/support-task-manager-ui/pulls)
 
 ---
 
-## 🆘 **Soporte y Documentación**
-
-### **Documentación Técnica**
-- README.md
-
-### **Enlaces Útiles**
-- 📖 [Spring Boot Documentation](https://spring.io/projects/spring-boot)
-- 🎨 [Thymeleaf Documentation](https://www.thymeleaf.org/)
-- 🎯 [Bootstrap 5 Documentation](https://getbootstrap.com/docs/5.3/)
-- ⚙️ [Lombok Documentation](https://projectlombok.org/)
-
-### **Resolución de Problemas**
-- 📊 **Logs**: Revisar consola para errores detallados
-- ⚙️ **Configuración**: Verificar `application.properties`
-- 🔄 **Puerto ocupado**: Cambiar puerto en configuración
-- 🧹 **Cache**: Limpiar con `./mvnw clean` si hay problemas
-
----
-
-## 🏆 **Estado del Proyecto**
-
-### **✅ Completado**
-- 🏗️ Arquitectura MVC profesional
-- 🎫 Gestión completa de tickets (Lista + Kanban)
-- 📦 Control de inventario con alertas
-- 🎨 Sistema de diseño moderno (7 colores funcionales)
-- 🌓 Modo claro/oscuro completamente funcional
-- 📱 Diseño responsive mobile-first
-- 🎯 Kanban inmersivo con controles flotantes
-- 💾 Persistencia de preferencias (localStorage)
-- ⚡ Animaciones y transiciones fluidas
-
-### **🚧 En Desarrollo**
-- 📝 Formularios de creación/edición
-- 🔐 Sistema de autenticación
-- 🗄️ Persistencia en base de datos
-
----
-
-**✨ Proyecto exitosamente migrado y modernizado desde frontend estático a aplicación Spring Boot profesional con experiencia Kanban inmersiva.**
-
----
-### 👥 Contribuidores
-
-<p align="left">
-  <a href="https://github.com/absanr" target="_blank">
-    <img src="https://avatars.githubusercontent.com/u/88864000?v=4" width="60" alt="roger" title="roger" />
-  </a>
-  <a href="https://github.com/linochamorro" target="_blank">
-    <img src="https://avatars.githubusercontent.com/u/139192957?v=4" width="60" alt="linochamorro" title="linochamorro" />
-  </a>
+<p align="center">
+  <strong>⭐ Si te gusta este proyecto, ¡dale una estrella! ⭐</strong>
 </p>
 
----
-*Última actualización: Octubre 2025* 🗓️
+<p align="center">
+  <img src="https://img.shields.io/github/stars/absanr/support-task-manager-ui?style=social" alt="Stars"/>
+  <img src="https://img.shields.io/github/forks/absanr/support-task-manager-ui?style=social" alt="Forks"/>
+  <img src="https://img.shields.io/github/watchers/absanr/support-task-manager-ui?style=social" alt="Watchers"/>
+</p>
+
+<p align="center">
+  Desarrollado con ❤️ usando 
+  <img src="https://img.shields.io/badge/Spring%20Boot-brightgreen?logo=springboot&logoColor=white" alt="Spring Boot"/>
+</p>
+
+<p align="center">
+  <i>Última actualización: Noviembre 2025</i>
+</p>
 

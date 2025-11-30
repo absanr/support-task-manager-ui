@@ -9,6 +9,9 @@
 
     <!-- Sidebar -->
     <aside th:replace="~{layout :: sidebar}"></aside>
+    
+    <!-- Sidebar Móvil (Offcanvas) -->
+    <div th:replace="~{layout :: sidebar-movil}"></div>
 
     <!-- Contenido principal -->
     <main class="content-wrap">
@@ -46,13 +49,17 @@
                     <form th:action="@{/inventario/{codigo}/editar(codigo=${repuesto.codigo})}" 
                           th:object="${repuesto}" method="post">
                         
+                        <!-- Campos ocultos para preservar IDs -->
+                        <input type="hidden" th:field="*{id}">
+                        <input type="hidden" th:field="*{codigo}">
+                        
                         <div class="row">
                             <!-- Codigo (solo lectura) -->
                             <div class="col-md-6 mb-3">
-                                <label for="codigo" class="form-label">
+                                <label for="codigoDisplay" class="form-label">
                                     Codigo del Repuesto
                                 </label>
-                                <input type="text" class="form-control" id="codigo" th:value="${repuesto.codigo}" 
+                                <input type="text" class="form-control" id="codigoDisplay" th:value="${repuesto.codigo}" 
                                        disabled readonly>
                                 <small class="form-text text-muted">
                                     <i class="fa-solid fa-lock me-1"></i>

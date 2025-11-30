@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{layout :: head}">
     <title>Tickets | Soporti</title>
 </head>
@@ -25,23 +26,27 @@
                                 <i class="fa-solid fa-ticket fa-2x"></i>
                             </div>
                             <div>
-                                <h1 class="mb-1">Gestión de Tickets</h1>
+                                <!-- Título diferente según rol -->
+                                <h1 class="mb-1" sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">Gestión de Tickets</h1>
+                                <h1 class="mb-1" sec:authorize="hasRole('USER')">Mis Equipos en Reparación</h1>
                                 <p class="text-muted mb-0 fs-5">
                                     <span class="badge bg-primary bg-opacity-10 text-primary me-2">
                                         <i class="fa-solid fa-list-check me-1"></i>
                                         <span th:text="${#lists.size(tickets)}">0</span> tickets
                                     </span>
-                                    Lista completa de tickets de soporte
+                                    <span sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">Lista completa de tickets de soporte</span>
+                                    <span sec:authorize="hasRole('USER')">Seguimiento de tus equipos</span>
                                 </p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-6">
+                    <div class="col-lg-6" sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                         <div class="d-flex gap-3 justify-content-lg-end">
                             <a th:href="@{/tickets/kanban}" class="btn btn-outline-primary btn-lg px-4">
                                 <i class="fa-solid fa-table-columns me-2"></i>
                                 Vista Kanban
                             </a>
+                            <!-- Solo ADMIN y TECNICO pueden crear tickets -->
                             <a th:href="@{/tickets/crear}" class="btn btn-primary btn-lg px-4">
                                 <i class="fa-solid fa-plus me-2"></i>
                                 Nuevo Ticket
@@ -51,8 +56,8 @@
                 </div>
             </div>
             
-            <!-- Filtros modernos con glassmorphism -->
-            <div class="filters-card-modern mb-5">
+            <!-- Filtros modernos - Solo ADMIN y TECNICO -->
+            <div class="filters-card-modern mb-5" sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                 <div class="d-flex align-items-center justify-content-between mb-4">
                     <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
                         <i class="fa-solid fa-sliders text-primary"></i>
@@ -65,7 +70,7 @@
                 </div>
                 <form>
                     <div class="row g-4">
-                        <div class="col-lg-3 col-md-6">
+                        <div class="col-lg-2 col-md-4">
                             <div class="form-floating">
                                 <select class="form-select" id="filtroEstado">
                                     <option value="" selected>Todos</option>
@@ -81,7 +86,7 @@
                                 </label>
                             </div>
                         </div>
-                        <div class="col-lg-3 col-md-6">
+                        <div class="col-lg-2 col-md-4">
                             <div class="form-floating">
                                 <select class="form-select" id="filtroTecnico">
                                     <option value="" selected>Todos</option>
@@ -95,7 +100,18 @@
                                 </label>
                             </div>
                         </div>
-                        <div class="col-lg-4 col-md-6">
+                        <div class="col-lg-2 col-md-4">
+                            <div class="d-flex align-items-center justify-content-center h-100">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="filtroBloqueados" style="width: 3em; height: 1.5em;">
+                                    <label class="form-check-label ms-2 fw-semibold" for="filtroBloqueados">
+                                        <i class="fas fa-lock text-danger me-1"></i>
+                                        Bloqueados
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-5 col-md-8">
                             <div class="form-floating">
                                 <input type="text" class="form-control" id="filtroCliente" placeholder="Buscar...">
                                 <label for="filtroCliente">
@@ -103,7 +119,7 @@
                                 </label>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-md-6">
+                        <div class="col-lg-1 col-md-4">
                             <button type="button" class="btn btn-primary w-100 h-100 d-flex align-items-center justify-content-center gap-2">
                                 <i class="fa-solid fa-filter"></i>
                                 Aplicar
@@ -156,30 +172,39 @@
                                       th:text="${ticket.estado}">
                                     ASIGNADO
                                 </span>
-                                <span class="badge-mini" 
+                                <span class="badge-mini"
                                       th:classappend="${ticket.prioridad == 'Crítica'} ? 'badge-prioridad-critica' : 
                                                       (${ticket.prioridad == 'Alta'} ? 'badge-prioridad-alta' : 
                                                       (${ticket.prioridad == 'Media'} ? 'badge-prioridad-media' : 'badge-prioridad-baja'))"
                                       th:text="${ticket.prioridad}">
                                     ALTA
                                 </span>
+                                <!-- Badge Bloqueado -->
+                                <span th:if="${ticket.bloqueado}" 
+                                      class="badge-mini badge-bloqueado"
+                                      th:title="${ticket.motivoBloqueo}"
+                                      data-tooltip="Bloqueado">
+                                    <i class="fas fa-lock"></i> BLOQUEADO
+                                </span>
                             </div>
                         </div>
-                    </div>
-                    
-                    <!-- Sección Derecha: Acciones -->
+                    </div>                    <!-- Sección Derecha: Acciones -->
                     <div class="ticket-actions-section">
                         <a th:href="@{/tickets/{id}(id=${ticket.id})}" 
                            class="btn-icon-compact btn-icon-view"
                            data-tooltip="Ver">
                             <i class="fa-solid fa-eye"></i>
                         </a>
+                        <!-- Solo ADMIN y TECNICO pueden editar -->
                         <a th:href="@{/tickets/{id}/editar(id=${ticket.id})}" 
                            class="btn-icon-compact btn-icon-edit"
-                           data-tooltip="Editar">
+                           data-tooltip="Editar"
+                           sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </a>
-                        <form th:action="@{/tickets/{id}/eliminar(id=${ticket.id})}" method="post" class="d-inline">
+                        <!-- Solo ADMIN y TECNICO pueden eliminar -->
+                        <form th:action="@{/tickets/{id}/eliminar(id=${ticket.id})}" method="post" class="d-inline"
+                              sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                             <button type="submit" 
                                     class="btn-icon-compact btn-icon-delete"
                                     data-tooltip="Eliminar"
@@ -197,7 +222,8 @@
                     </div>
                     <h3>No hay tickets disponibles</h3>
                     <p>Comienza creando un nuevo ticket de soporte</p>
-                    <a th:href="@{/tickets/crear}" class="btn btn-primary btn-lg mt-3">
+                    <a th:href="@{/tickets/crear}" class="btn btn-primary btn-lg mt-3"
+                       sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                         <i class="fa-solid fa-plus me-2"></i>
                         Crear Primer Ticket
                     </a>
@@ -212,6 +238,18 @@
     
     <!-- Scripts -->
     <div th:replace="~{layout :: scripts}"></div>
+    
+    <!-- Script de filtros de tickets -->
+    <script th:src="@{/js/tickets-filtros.js}"></script>
+    <script th:inline="javascript">
+        // Pasar datos de Thymeleaf a JavaScript
+        const ticketsData = /*[[${tickets}]]*/ [];
+        
+        // Inicializar filtros cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            inicializarFiltrosTickets(ticketsData);
+        });
+    </script>
     
 </body>
 </html>

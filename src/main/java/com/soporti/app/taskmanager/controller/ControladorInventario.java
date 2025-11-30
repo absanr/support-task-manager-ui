@@ -2,6 +2,7 @@ package com.soporti.app.taskmanager.controller;
 
 import com.soporti.app.taskmanager.model.Repuesto;
 import com.soporti.app.taskmanager.service.ServicioRepuesto;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -46,6 +47,7 @@ public class ControladorInventario {
      * Muestra el formulario para crear un nuevo repuesto.
      */
     @GetMapping("/crear")
+    @PreAuthorize("hasRole('ADMIN')")
     public String mostrarFormularioCrear(Model model) {
         model.addAttribute("repuesto", new Repuesto());
         return "inventario/crear";
@@ -55,6 +57,7 @@ public class ControladorInventario {
      * Procesa la creación de un nuevo repuesto.
      */
     @PostMapping("/crear")
+    @PreAuthorize("hasRole('ADMIN')")
     public String crearRepuesto(@ModelAttribute Repuesto repuesto, RedirectAttributes redirectAttributes) {
         try {
             servicioRepuesto.crear(repuesto);
@@ -72,6 +75,7 @@ public class ControladorInventario {
      * Muestra el formulario para editar un repuesto existente.
      */
     @GetMapping("/{codigo}/editar")
+    @PreAuthorize("hasRole('ADMIN')")
     public String mostrarFormularioEditar(@PathVariable String codigo, Model model, RedirectAttributes redirectAttributes) {
         return servicioRepuesto.obtenerPorCodigo(codigo)
                 .map(repuesto -> {
@@ -89,6 +93,7 @@ public class ControladorInventario {
      * Procesa la actualización de un repuesto.
      */
     @PostMapping("/{codigo}/editar")
+    @PreAuthorize("hasRole('ADMIN')")
     public String actualizarRepuesto(@PathVariable String codigo, @ModelAttribute Repuesto repuesto,
                                     RedirectAttributes redirectAttributes) {
         try {
@@ -108,6 +113,7 @@ public class ControladorInventario {
      * Elimina un repuesto.
      */
     @PostMapping("/{codigo}/eliminar")
+    @PreAuthorize("hasRole('ADMIN')")
     public String eliminarRepuesto(@PathVariable String codigo, RedirectAttributes redirectAttributes) {
         try {
             boolean eliminado = servicioRepuesto.eliminar(codigo);

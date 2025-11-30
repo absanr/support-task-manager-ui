@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head}">
+    <title>Mis Tickets | Soporti</title>
+</head>
+<body class="bg-light">
+    
+    <!-- Barra de navegación -->
+    <nav th:replace="~{layout :: navbar}"></nav>
+    
+    <!-- Sidebar -->
+    <aside th:replace="~{layout :: sidebar}"></aside>
+    <div th:replace="~{layout :: sidebar-movil}"></div>
+    
+    <!-- Contenido principal -->
+    <main class="content-wrap">
+        <div class="container-fluid py-4">
+            
+            <!-- Encabezado -->
+            <div class="page-header-modern mb-4">
+                <div class="row align-items-center">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="header-icon-wrapper bg-primary bg-opacity-10">
+                                <i class="fa-solid fa-ticket text-primary fa-2x"></i>
+                            </div>
+                            <div>
+                                <h1 class="mb-1">Mis Tickets</h1>
+                                <p class="text-muted mb-0">
+                                    Seguimiento de tus equipos en reparación
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Resumen de estados -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <div class="display-6 fw-bold text-primary" th:text="${totalTickets}">0</div>
+                            <small class="text-muted">Total</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <div class="display-6 fw-bold text-warning" th:text="${enProceso}">0</div>
+                            <small class="text-muted">En Proceso</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <div class="display-6 fw-bold text-info" th:text="${listos}">0</div>
+                            <small class="text-muted">Listos</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <div class="display-6 fw-bold text-success" th:text="${entregados}">0</div>
+                            <small class="text-muted">Entregados</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Lista de tickets -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">
+                        <i class="fa-solid fa-list me-2 text-primary"></i>
+                        Historial de Reparaciones
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <!-- Tickets del usuario -->
+                    <div class="list-group list-group-flush" th:if="${not #lists.isEmpty(tickets)}">
+                        <a th:href="@{/mis-tickets/{id}(id=${ticket.id})}" 
+                           class="list-group-item list-group-item-action py-3"
+                           th:each="ticket : ${tickets}">
+                            <div class="row align-items-center">
+                                <!-- Info principal -->
+                                <div class="col-12 col-md-6 mb-2 mb-md-0">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <!-- Icono de estado -->
+                                        <div class="rounded-circle p-2"
+                                             th:classappend="${ticket.estado == 'Entregado'} ? 'bg-success bg-opacity-10' : 
+                                                             (${ticket.estado == 'Listo para entrega'} ? 'bg-info bg-opacity-10' : 
+                                                             (${ticket.estado == 'Backlog'} ? 'bg-secondary bg-opacity-10' : 'bg-warning bg-opacity-10'))">
+                                            <i class="fa-solid"
+                                               th:classappend="${ticket.estado == 'Entregado'} ? 'fa-check text-success' : 
+                                                               (${ticket.estado == 'Listo para entrega'} ? 'fa-box text-info' : 
+                                                               (${ticket.estado == 'Backlog'} ? 'fa-clock text-secondary' : 'fa-wrench text-warning'))"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 fw-semibold">
+                                                <span th:text="${ticket.equipo}">Laptop Dell</span>
+                                            </h6>
+                                            <small class="text-muted" th:text="${ticket.descripcion}">Problema descrito</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Estado y fecha -->
+                                <div class="col-6 col-md-3">
+                                    <span class="badge rounded-pill"
+                                          th:classappend="${ticket.estado == 'Entregado'} ? 'bg-success' : 
+                                                          (${ticket.estado == 'Listo para entrega'} ? 'bg-info' : 
+                                                          (${ticket.estado == 'Backlog'} ? 'bg-secondary' : 'bg-warning text-dark'))"
+                                          th:text="${ticket.estado}">
+                                        Estado
+                                    </span>
+                                </div>
+                                
+                                <!-- Ticket ID y acción -->
+                                <div class="col-6 col-md-3 text-end">
+                                    <span class="badge bg-light text-dark me-2" th:text="${ticket.id}">TK-0001</span>
+                                    <i class="fa-solid fa-chevron-right text-muted"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- Barra de progreso visual -->
+                            <div class="progress mt-3" style="height: 4px;">
+                                <div class="progress-bar"
+                                     th:classappend="${ticket.estado == 'Entregado'} ? 'bg-success' : 
+                                                     (${ticket.estado == 'Listo para entrega'} ? 'bg-info' : 'bg-warning')"
+                                     role="progressbar"
+                                     th:style="${ticket.estado == 'Backlog'} ? 'width: 10%' : 
+                                               (${ticket.estado == 'Asignado'} ? 'width: 25%' : 
+                                               (${ticket.estado == 'En diagnóstico'} ? 'width: 40%' : 
+                                               (${ticket.estado == 'En reparación'} ? 'width: 60%' : 
+                                               (${ticket.estado == 'Listo para entrega'} ? 'width: 85%' : 'width: 100%'))))">
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- Mensaje si no hay tickets -->
+                    <div th:if="${#lists.isEmpty(tickets)}" class="text-center py-5">
+                        <div class="mb-3">
+                            <i class="fa-solid fa-inbox fa-4x text-muted"></i>
+                        </div>
+                        <h5 class="text-muted">No tienes tickets registrados</h5>
+                        <p class="text-muted mb-0">
+                            Cuando lleves un equipo a reparación, aparecerá aquí para que puedas dar seguimiento.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Leyenda de estados -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-body">
+                    <h6 class="mb-3">
+                        <i class="fa-solid fa-info-circle me-2 text-info"></i>
+                        ¿Qué significa cada estado?
+                    </h6>
+                    <div class="row g-3">
+                        <div class="col-6 col-md-4 col-lg-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-secondary">Backlog</span>
+                                <small class="text-muted">En espera</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-warning text-dark">Asignado</span>
+                                <small class="text-muted">Técnico asignado</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-warning text-dark">Diagnóstico</span>
+                                <small class="text-muted">Evaluando</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-warning text-dark">Reparación</span>
+                                <small class="text-muted">Trabajando</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-info">Listo</span>
+                                <small class="text-muted">Para recoger</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-success">Entregado</span>
+                                <small class="text-muted">Completado</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+    
+    <!-- Scripts -->
+    <div th:replace="~{layout :: scripts}"></div>
+    
+</body>
+</html>

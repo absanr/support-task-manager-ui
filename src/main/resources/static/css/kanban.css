@@ -353,6 +353,31 @@
 }
 
 /* ============================================
+   CONTENEDOR PRINCIPAL KANBAN
+   ============================================ */
+/* Desactivar scroll global en modo Kanban */
+.kanban-immersive-mode {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Sobrescribir estilos del layout para el modo Kanban */
+.kanban-immersive-mode .content-wrap {
+  max-height: calc(100vh - 64px); /* 64px = altura del navbar */
+  height: calc(100vh - 64px);
+  overflow-y: hidden;
+  overflow-x: hidden;
+  padding: 0;
+}
+
+.kanban-main-content {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--espacio-6);
+}
+
+/* ============================================
    TABLERO KANBAN MODERNO - Diseño tipo App
    ============================================ */
 .kanban-board-modern {
@@ -360,6 +385,7 @@
   gap: var(--espacio-4);
   overflow-x: auto;
   padding-bottom: var(--espacio-6);
+  margin: var(--espacio-4);
   min-height: 600px;
   align-items: flex-start;
 }
@@ -372,7 +398,7 @@
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - 200px);
+  max-height: calc(100vh - 130px); /* Altura relativa al viewport */
 }
 
 /* ============================================
@@ -540,6 +566,61 @@
   color: var(--gris-700);
 }
 
+/* Badge de Bloqueado en Kanban */
+.kanban-bloqueado-badge {
+  position: absolute;
+  bottom: var(--espacio-12);
+  right: var(--espacio-3);
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  background: var(--color-error);
+  color: #ffffff;
+  padding: 4px 8px;
+  border-radius: var(--radio-sm);
+  font-size: 9px;
+  font-weight: var(--peso-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 4px rgba(244, 67, 54, 0.3);
+  z-index: 5;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transicion-base), visibility var(--transicion-base);
+}
+
+/* Mostrar badge al hacer hover en la tarjeta */
+/* .kanban-card-modern:hover .kanban-bloqueado-badge {
+  opacity: 1;
+  visibility: visible;
+} */
+
+.kanban-bloqueado-badge i.fa-lock {
+  font-size: 8px;
+}
+
+.kanban-bloqueado-badge .bloqueado-motivo {
+  margin-left: 4px;
+  cursor: help;
+  opacity: 0.9;
+  transition: opacity var(--transicion-rapida);
+}
+
+.kanban-bloqueado-badge .bloqueado-motivo:hover {
+  opacity: 1;
+}
+
+.kanban-bloqueado-badge .bloqueado-motivo i {
+  font-size: 9px;
+}
+
+/* Modo Oscuro - Badge Bloqueado Kanban */
+.theme-dark .kanban-bloqueado-badge,
+html.theme-dark .kanban-bloqueado-badge {
+  background: #ef5350;
+  box-shadow: 0 2px 4px rgba(239, 83, 80, 0.4);
+}
+
 /* Descripción compacta */
 .kanban-card-description {
   font-size: var(--texto-sm);
@@ -692,6 +773,27 @@
   border-color: var(--color-info);
   transform: scale(1.05);
   box-shadow: 0 4px 12px rgba(3, 169, 244, 0.3);
+}
+
+.btn-kanban-blocked {
+  color: var(--color-error);
+  border-color: var(--color-error-200);
+  background: var(--color-error-50);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.btn-kanban-blocked:hover {
+  background: var(--color-error-50);
+  color: var(--color-error);
+  border-color: var(--color-error-200);
+  transform: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-kanban-blocked:disabled {
+  opacity: 0.7;
 }
 
 /* Tooltips para botones Kanban */
@@ -898,6 +1000,18 @@ html.theme-dark .kanban-card-modern {
 .theme-dark .btn-kanban-action::after,
 .theme-dark .btn-kanban-header::after {
   border-top-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.theme-dark .btn-kanban-blocked {
+  color: #ef5350;
+  border-color: rgba(239, 83, 80, 0.3);
+  background: rgba(239, 83, 80, 0.1);
+}
+
+.theme-dark .btn-kanban-blocked:hover {
+  background: rgba(239, 83, 80, 0.1);
+  color: #ef5350;
+  border-color: rgba(239, 83, 80, 0.3);
 }
 
 /* ============================================

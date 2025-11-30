@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{layout :: head}">
     <title>Inventario | Soporti</title>
 </head>
@@ -22,8 +23,9 @@
                     <h2 class="mb-1"><i class="fa-solid fa-boxes-stacked me-2"></i>Gestión de Inventario</h2>
                     <p class="text-muted mb-0">Repuestos y materiales</p>
                 </div>
-                <div>
-                    <a th:href="@{/inventario/crear}" class="btn btn-success btn-lg">
+                <!-- Solo ADMIN puede crear repuestos -->
+                <div sec:authorize="hasRole('ADMIN')">
+                    <a th:href="@{/inventario/crear}" class="btn btn-primary btn-lg">
                         <i class="fa-solid fa-plus me-2"></i>
                         Nuevo Repuesto
                     </a>
@@ -74,8 +76,10 @@
                                     <i class="fa-solid fa-eye me-1"></i>
                                     Ver
                                 </a>
+                                <!-- Solo ADMIN puede editar -->
                                 <a th:href="@{/inventario/{codigo}/editar(codigo=${repuesto.codigo})}" 
-                                   class="btn btn-warning btn-sm flex-fill">
+                                   class="btn btn-warning btn-sm flex-fill"
+                                   sec:authorize="hasRole('ADMIN')">
                                     <i class="fa-solid fa-pen me-1"></i>
                                     Editar
                                 </a>

@@ -7,7 +7,6 @@ import com.soporti.app.taskmanager.model.Workflow;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -104,6 +103,11 @@ public class ServicioWorkflow {
             return false;
         }
         
+        // Validar que el ticket no esté bloqueado
+        if (ticket.isBloqueado()) {
+            return false; // No permitir cambios de estado en tickets bloqueados
+        }
+        
         // Validar que el estado actual coincida
         if (!ticket.getEstado().equals(transicion.getEstadoOrigen())) {
             return false;
@@ -119,7 +123,7 @@ public class ServicioWorkflow {
         
         // Registrar en el historial
         HistorialTicket registro = new HistorialTicket();
-        registro.setMarcaTiempo(LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
+        // fechaHora se auto-genera con @PrePersist
         registro.setEstadoAnterior(transicion.getEstadoOrigen());
         registro.setEstadoNuevo(transicion.getEstadoDestino());
         registro.setUsuario(transicion.getUsuario() != null ? transicion.getUsuario() : "sistema");
@@ -129,8 +133,8 @@ public class ServicioWorkflow {
         
         // Si el ticket pasa a estado final, registrar fecha de fin
         if ("Entregado".equals(transicion.getEstadoDestino()) || "Cerrado".equals(transicion.getEstadoDestino())) {
-            if (ticket.getFechaFin() == null || ticket.getFechaFin().isEmpty()) {
-                ticket.setFechaFin(LocalDateTime.now().toLocalDate().toString());
+            if (ticket.getFechaFin() == null) {
+                ticket.setFechaFin(LocalDateTime.now().toLocalDate());
                 ticket.setDuracionHoras(ticket.calcularHorasTranscurridas());
             }
         }

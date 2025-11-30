@@ -1,0 +1,595 @@
+/**
+ * Estilos para páginas de autenticación (login, registro, recuperar-password)
+ * Colores de la marca Soporti
+ */
+
+:root {
+    --color-primario: #2196f3;
+    --color-primario-dark: #1976d2;
+    --color-primario-light: #42a5f5;
+    --color-secundario: #1565c0;
+    --color-fondo: #f8fafc;
+    --color-texto: #212121;
+    --color-error: #f44336;
+    --color-exito: #4caf50;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+}
+
+/* ========================================
+   CONTENEDOR PRINCIPAL
+   ======================================== */
+.login-container,
+.register-container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* ========================================
+   PANEL IZQUIERDO - BRANDING
+   ======================================== */
+.login-branding,
+.register-branding {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-branding::before,
+.register-branding::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.03);
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+.brand-logo {
+    font-size: 5rem;
+    margin-bottom: 2rem;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.brand-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.brand-subtitle {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    max-width: 400px;
+    line-height: 1.6;
+}
+
+.brand-features {
+    margin-top: 3rem;
+    text-align: left;
+}
+
+.brand-feature {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.brand-feature i {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   PANEL DERECHO - FORMULARIO
+   ======================================== */
+.login-form-container,
+.register-form-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem;
+    background: white;
+    border-radius: 2rem 0 0 2rem;
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.1);
+}
+
+.register-form-container {
+    flex: 1.2;
+    padding: 2rem 3rem;
+    overflow-y: auto;
+}
+
+.login-form-wrapper,
+.register-form-wrapper {
+    width: 100%;
+    max-width: 420px;
+}
+
+.register-form-wrapper {
+    max-width: 500px;
+}
+
+.login-header,
+.register-header {
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.register-header {
+    margin-bottom: 2rem;
+}
+
+.login-header h1,
+.register-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-texto);
+    margin-bottom: 0.5rem;
+}
+
+.login-header p,
+.register-header p {
+    color: #64748b;
+    font-size: 1rem;
+}
+
+/* ========================================
+   FORMULARIOS
+   ======================================== */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-label {
+    display: block;
+    font-weight: 600;
+    color: var(--color-texto);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.input-group-custom {
+    position: relative;
+}
+
+.input-group-custom i,
+.input-group-custom i.input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+
+.form-control-custom {
+    width: 100%;
+    padding: 0.875rem 1rem 0.875rem 3rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    background: #f8fafc;
+}
+
+.form-control-custom:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(33, 150, 243, 0.15);
+}
+
+.form-control-custom.is-invalid {
+    border-color: var(--color-error);
+}
+
+.form-control-custom:focus + i,
+.form-control-custom:focus ~ i,
+.form-control-custom:focus ~ i.input-icon {
+    color: var(--color-primario);
+}
+
+.password-toggle {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 0;
+    font-size: 1.1rem;
+}
+
+.password-toggle:hover {
+    color: var(--color-primario);
+}
+
+.invalid-feedback {
+    color: var(--color-error);
+    font-size: 0.8rem;
+    margin-top: 0.35rem;
+}
+
+/* ========================================
+   PASSWORD STRENGTH
+   ======================================== */
+.password-strength {
+    margin-top: 0.5rem;
+}
+
+.strength-bar {
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    transition: all 0.3s;
+}
+
+.strength-fill.weak { width: 33%; background: #ef4444; }
+.strength-fill.medium { width: 66%; background: #f59e0b; }
+.strength-fill.strong { width: 100%; background: #10b981; }
+
+.strength-text {
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    color: #64748b;
+}
+
+/* ========================================
+   OPCIONES DE FORMULARIO
+   ======================================== */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.form-check-custom {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-check-custom input {
+    width: 1.125rem;
+    height: 1.125rem;
+    accent-color: var(--color-primario);
+}
+
+.form-check-custom label {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.forgot-password {
+    font-size: 0.9rem;
+    color: var(--color-primario);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   TÉRMINOS Y CONDICIONES
+   ======================================== */
+.terms-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.terms-check input {
+    margin-top: 0.25rem;
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--color-primario);
+}
+
+.terms-check label {
+    font-size: 0.85rem;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+.terms-check a {
+    color: var(--color-primario);
+    text-decoration: none;
+}
+
+.terms-check a:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   BOTONES
+   ======================================== */
+.btn-login,
+.btn-register,
+.btn-recovery {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.btn-register {
+    margin-top: 0.5rem;
+    padding: 0.875rem;
+    border-radius: 10px;
+}
+
+.btn-login:hover,
+.btn-register:hover,
+.btn-recovery:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(33, 150, 243, 0.4);
+}
+
+.btn-login:active,
+.btn-register:active,
+.btn-recovery:active {
+    transform: translateY(0);
+}
+
+/* ========================================
+   DIVISOR Y ENLACES
+   ======================================== */
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 2rem 0;
+    color: #94a3b8;
+    font-size: 0.875rem;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.divider span {
+    padding: 0 1rem;
+}
+
+.register-link,
+.login-link {
+    text-align: center;
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+.register-link a,
+.login-link a {
+    color: var(--color-primario);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-link a:hover,
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   ALERTAS
+   ======================================== */
+.alert-custom {
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.alert-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+}
+
+.alert-success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #16a34a;
+}
+
+/* ========================================
+   CARD DE RECUPERACIÓN
+   ======================================== */
+.recovery-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 3rem;
+    max-width: 450px;
+    width: 100%;
+    margin: 1rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.recovery-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.recovery-icon i {
+    font-size: 2rem;
+    color: white;
+}
+
+.recovery-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1e293b;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.recovery-subtitle {
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+    color: var(--color-primario);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.info-box {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 10px;
+    padding: 1rem;
+    margin-top: 1.5rem;
+}
+
+.info-box p {
+    margin: 0;
+    color: #0369a1;
+    font-size: 0.85rem;
+}
+
+.info-box i {
+    color: #0ea5e9;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 992px) {
+    .login-branding,
+    .register-branding {
+        display: none;
+    }
+    
+    .login-form-container,
+    .register-form-container {
+        border-radius: 0;
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .login-form-container,
+    .register-form-container {
+        padding: 1.5rem;
+    }
+    
+    .login-header h1,
+    .register-header h1 {
+        font-size: 1.75rem;
+    }
+    
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-group.full-width {
+        grid-column: span 1;
+    }
+    
+    .recovery-card {
+        padding: 2rem;
+        margin: 0.5rem;
+    }
+}
