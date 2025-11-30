@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head}"></head>
+<body>
+    <!-- Navbar -->
+    <nav th:replace="~{layout :: navbar}"></nav>
+    
+    <!-- Sidebar -->
+    <aside th:replace="~{layout :: sidebar}"></aside>
+    
+    <!-- Sidebar Móvil -->
+    <div th:replace="~{layout :: sidebar-movil}"></div>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <div class="container-fluid py-4">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3 mb-1">
+                        <i class="fa-solid fa-key text-primary me-2"></i>
+                        Roles y Permisos
+                    </h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item"><a th:href="@{/}">Inicio</a></li>
+                            <li class="breadcrumb-item"><a th:href="@{/usuarios}">Usuarios</a></li>
+                            <li class="breadcrumb-item active">Roles y Permisos</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Tarjetas de Roles -->
+            <div class="row g-4 mb-4">
+                <!-- Rol ADMIN -->
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-danger text-white">
+                            <h5 class="mb-0">
+                                <i class="fa-solid fa-shield-halved me-2"></i>
+                                ADMIN
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted mb-3">Administrador del sistema con acceso total.</p>
+                            <h6 class="fw-bold mb-2">Permisos:</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                    Gestión completa de usuarios
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                    Gestión de tickets (todos)
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                    Gestión de inventario
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                    Gestión de técnicos
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                    Acceso a reportes
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                    Configuración del sistema
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-light">
+                            <small class="text-muted">
+                                <i class="fa-solid fa-users me-1"></i>
+                                <span th:text="${usuariosAdmin != null ? usuariosAdmin : 1}">1</span> usuario(s) con este rol
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rol TECNICO -->
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">
+                                <i class="fa-solid fa-user-gear me-2"></i>
+                                TECNICO
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted mb-3">Técnico de soporte con permisos operativos.</p>
+                            <h6 class="fw-bold mb-2">Permisos:</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                    Ver y gestionar tickets asignados
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                    Cambiar estado de tickets
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                    Ver inventario
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                    Usar repuestos en tickets
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                    Ver reportes propios
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-times text-danger me-2"></i>
+                                    Sin gestión de usuarios
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-light">
+                            <small class="text-muted">
+                                <i class="fa-solid fa-users me-1"></i>
+                                <span th:text="${usuariosTecnico != null ? usuariosTecnico : 4}">4</span> usuario(s) con este rol
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rol USER -->
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-secondary text-white">
+                            <h5 class="mb-0">
+                                <i class="fa-solid fa-user me-2"></i>
+                                USER
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted mb-3">Usuario básico con acceso limitado.</p>
+                            <h6 class="fw-bold mb-2">Permisos:</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                    Ver tickets propios
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                    Crear tickets
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                    Ver estado de tickets
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-times text-danger me-2"></i>
+                                    Sin acceso a inventario
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-times text-danger me-2"></i>
+                                    Sin acceso a técnicos
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-times text-danger me-2"></i>
+                                    Sin acceso a reportes
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-light">
+                            <small class="text-muted">
+                                <i class="fa-solid fa-users me-1"></i>
+                                <span th:text="${usuariosUser != null ? usuariosUser : 0}">0</span> usuario(s) con este rol
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla de Permisos por Ruta -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">
+                        <i class="fa-solid fa-route me-2 text-primary"></i>
+                        Matriz de Permisos por Ruta
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Ruta / Recurso</th>
+                                    <th class="text-center">ADMIN</th>
+                                    <th class="text-center">TECNICO</th>
+                                    <th class="text-center">USER</th>
+                                    <th>Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>/</code></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-success"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-success"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-success"></i></td>
+                                    <td>Dashboard principal</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/tickets/**</code></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-success"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-success"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-success"></i></td>
+                                    <td>Gestión de tickets</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/inventario/**</code></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-success"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-success"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-times text-danger"></i></td>
+                                    <td>Gestión de inventario</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/tecnicos/**</code></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-success"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-success"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-times text-danger"></i></td>
+                                    <td>Gestión de técnicos</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/reportes/**</code></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-success"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-success"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-times text-danger"></i></td>
+                                    <td>Reportes y estadísticas</td>
+                                </tr>
+                                <tr class="table-warning">
+                                    <td><code>/usuarios/**</code></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-success"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-times text-danger"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-times text-danger"></i></td>
+                                    <td>Gestión de usuarios (Solo ADMIN)</td>
+                                </tr>
+                                <tr class="table-warning">
+                                    <td><code>/admin/**</code></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-success"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-times text-danger"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-times text-danger"></i></td>
+                                    <td>Administración (Solo ADMIN)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/api/auth/**</code></td>
+                                    <td class="text-center"><i class="fa-solid fa-globe text-info"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-globe text-info"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-globe text-info"></i></td>
+                                    <td>API de autenticación (Público)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/api/**</code></td>
+                                    <td class="text-center"><i class="fa-solid fa-key text-warning"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-key text-warning"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-key text-warning"></i></td>
+                                    <td>API REST (Requiere JWT)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer bg-light">
+                    <div class="d-flex gap-4 flex-wrap">
+                        <small><i class="fa-solid fa-check text-success me-1"></i> Permitido</small>
+                        <small><i class="fa-solid fa-times text-danger me-1"></i> Denegado</small>
+                        <small><i class="fa-solid fa-globe text-info me-1"></i> Público</small>
+                        <small><i class="fa-solid fa-key text-warning me-1"></i> Requiere Token JWT</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info de Seguridad -->
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white">
+                            <h6 class="mb-0">
+                                <i class="fa-solid fa-shield-halved me-2 text-success"></i>
+                                Seguridad Implementada
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-lock text-primary me-2"></i>
+                                    Contraseñas encriptadas con <strong>BCrypt</strong>
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-fingerprint text-primary me-2"></i>
+                                    Autenticación con <strong>Spring Security 6</strong>
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-ticket text-primary me-2"></i>
+                                    Tokens <strong>JWT</strong> para API REST
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-ban text-primary me-2"></i>
+                                    Protección <strong>CSRF</strong> en formularios
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-clock text-primary me-2"></i>
+                                    Sesiones con <strong>Remember Me</strong> (7 días)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white">
+                            <h6 class="mb-0">
+                                <i class="fa-solid fa-info-circle me-2 text-info"></i>
+                                Información del Sistema
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2">
+                                    <strong>Framework:</strong> Spring Boot 3.5.6
+                                </li>
+                                <li class="mb-2">
+                                    <strong>Security:</strong> Spring Security 6
+                                </li>
+                                <li class="mb-2">
+                                    <strong>JWT Library:</strong> JJWT 0.12.5
+                                </li>
+                                <li class="mb-2">
+                                    <strong>Token Expiration:</strong> 24 horas
+                                </li>
+                                <li>
+                                    <strong>Refresh Token:</strong> 7 días
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+    
+    <!-- Scripts -->
+    <div th:replace="~{layout :: scripts}"></div>
+</body>
+</html>

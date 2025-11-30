@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{layout :: head}">
     <title>Técnicos | Soporti</title>
 </head>
@@ -25,7 +26,8 @@
                         Con capacidad: <strong th:text="${tecnicosConCapacidad}">0</strong>
                     </p>
                 </div>
-                <div>
+                <!-- Solo ADMIN puede crear técnicos -->
+                <div sec:authorize="hasRole('ADMIN')">
                     <a th:href="@{/tecnicos/crear}" class="btn btn-primary btn-lg">
                         <i class="fas fa-user-plus me-2"></i>
                         Nuevo Técnico
@@ -114,13 +116,15 @@
                                    class="btn btn-primary btn-sm">
                                     <i class="fas fa-eye"></i>
                                 </a>
+                                <!-- Solo ADMIN puede editar -->
                                 <a th:href="@{/tecnicos/{codigo}/editar(codigo=${tecnico.codigo})}" 
-                                   class="btn btn-warning btn-sm">
+                                   class="btn btn-warning btn-sm"
+                                   sec:authorize="hasRole('ADMIN')">
                                     <i class="fas fa-pen"></i>
                                 </a>
                                 
-                                <!-- Switch activar/desactivar -->
-                                <div class="form-check form-switch ms-2">
+                                <!-- Switch activar/desactivar - Solo ADMIN -->
+                                <div class="form-check form-switch ms-2" sec:authorize="hasRole('ADMIN')">
                                     <input class="form-check-input" 
                                            type="checkbox" 
                                            role="switch" 
@@ -134,13 +138,15 @@
                                 </div>
                                 <form th:id="'form-' + ${tecnico.codigo}" 
                                       th:action="@{/tecnicos/cambiar-estado/{codigo}(codigo=${tecnico.codigo})}" 
-                                      method="post" style="display: none;">
+                                      method="post" style="display: none;"
+                                      sec:authorize="hasRole('ADMIN')">
                                     <input type="hidden" name="activo" th:value="${!tecnico.activo}">
                                 </form>
                                 
-                                <!-- Botón eliminar -->
+                                <!-- Botón eliminar - Solo ADMIN -->
                                 <form th:action="@{/tecnicos/eliminar/{codigo}(codigo=${tecnico.codigo})}" method="post" 
-                                      class="d-inline" onsubmit="return confirm('¿Eliminar este técnico?');">
+                                      class="d-inline" onsubmit="return confirm('¿Eliminar este técnico?');"
+                                      sec:authorize="hasRole('ADMIN')">
                                     <button type="submit" class="btn btn-danger btn-sm">
                                         <i class="fas fa-trash"></i>
                                     </button>
@@ -154,7 +160,8 @@
             <!-- Mensaje si no hay técnicos -->
             <div th:if="${#lists.isEmpty(tecnicos)}" class="alert alert-info">
                 <i class="fas fa-info-circle me-2"></i>
-                No hay técnicos registrados. <a th:href="@{/tecnicos/crear}">Crear el primero</a>
+                No hay técnicos registrados. 
+                <a th:href="@{/tecnicos/crear}" sec:authorize="hasRole('ADMIN')">Crear el primero</a>
             </div>
             
         </div>

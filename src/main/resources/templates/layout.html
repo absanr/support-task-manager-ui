@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:fragment="head">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -47,8 +48,9 @@
 
         <!-- Acciones derecha -->
         <div class="navbar-right">
-            <!-- Botón Nuevo Ticket -->
-            <a th:href="@{/tickets}" class="btn-new-ticket d-none d-lg-flex" title="Crear nuevo ticket">
+            <!-- Botón Nuevo Ticket - Solo ADMIN y TECNICO -->
+            <a th:href="@{/tickets/crear}" class="btn-new-ticket d-none d-lg-flex" title="Crear nuevo ticket"
+               sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                 <i class="fa-solid fa-plus"></i>
                 <span>Nuevo Ticket</span>
             </a>
@@ -106,32 +108,44 @@
             </button>
 
             <!-- Usuario -->
-            <div class="navbar-item dropdown">
+            <div class="navbar-item dropdown" sec:authorize="isAuthenticated()">
                 <button class="navbar-user-btn" type="button" data-bs-toggle="dropdown">
-                    <img src="https://ui-avatars.com/api/?name=Admin&background=0d6efd&color=fff" 
-                         alt="Admin" class="user-avatar">
-                    <span class="user-name d-none d-xl-inline">admin</span>
+                    <img th:src="${'https://ui-avatars.com/api/?name=' + #authentication.name + '&background=0d6efd&color=fff'}" 
+                         alt="Usuario" class="user-avatar">
+                    <span class="user-name d-none d-xl-inline" sec:authentication="name">usuario</span>
                     <i class="fa-solid fa-chevron-down d-none d-xl-inline"></i>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end navbar-dropdown">
                     <li class="dropdown-header">
                         <div class="d-flex align-items-center">
-                            <img src="https://ui-avatars.com/api/?name=Admin&background=0d6efd&color=fff" 
-                                 alt="Admin" class="rounded-circle me-2" width="40" height="40">
+                            <img th:src="${'https://ui-avatars.com/api/?name=' + #authentication.name + '&background=0d6efd&color=fff'}" 
+                                 alt="Usuario" class="rounded-circle me-2" width="40" height="40">
                             <div>
-                                <div class="fw-semibold">admin</div>
-                                <small class="text-muted">admin@soporti.com</small>
+                                <div class="fw-semibold" sec:authentication="name">usuario</div>
+                                <small class="text-muted" sec:authentication="principal.email">email@example.com</small>
                             </div>
                         </div>
                     </li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" th:href="@{/usuarios/perfil}"><i class="fa-solid fa-user me-2"></i>Mi Perfil</a></li>
-                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-gear me-2"></i>Configuración</a></li>
-                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-circle-question me-2"></i>Ayuda</a></li>
+                    <!-- <li><a class="dropdown-item disabled" href="#"><i class="fa-solid fa-gear me-2"></i>Configuración</a></li> -->
+                    <li><a class="dropdown-item" th:href="@{/ayuda}"><i class="fa-solid fa-circle-question me-2"></i>Ayuda</a></li>
                     <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item text-danger" href="#"><i class="fa-solid fa-right-from-bracket me-2"></i>Cerrar sesión</a></li>
+                    <li>
+                        <form th:action="@{/logout}" method="post" class="d-inline w-100">
+                            <button type="submit" class="dropdown-item text-danger w-100 text-start">
+                                <i class="fa-solid fa-right-from-bracket me-2"></i>Cerrar sesión
+                            </button>
+                        </form>
+                    </li>
                 </ul>
             </div>
+            
+            <!-- Botón de Login para usuarios no autenticados -->
+            <a th:href="@{/login}" class="btn-new-ticket d-flex" sec:authorize="!isAuthenticated()" title="Iniciar sesión">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span class="d-none d-lg-inline">Iniciar Sesión</span>
+            </a>
         </div>
     </div>
 </nav>
@@ -146,14 +160,24 @@
         
         <!-- Navegación -->
         <nav class="sidebar-nav">
-            <!-- Dashboard -->
-            <a class="sidebar-item" th:href="@{/}" th:classappend="${#strings.equals(seccionActiva, 'inicio')} ? 'active' : ''">
+            <!-- Dashboard - Solo ADMIN y TECNICO -->
+            <a class="sidebar-item" th:href="@{/}" th:classappend="${#strings.equals(seccionActiva, 'inicio')} ? 'active' : ''"
+               sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                 <i class="sidebar-icon fa-solid fa-gauge"></i>
                 <span class="sidebar-text">Dashboard</span>
             </a>
             
-            <!-- Menú Tickets con submenús -->
-            <div class="sidebar-menu">
+            <!-- ========== MENÚ PARA CLIENTES (USER) ========== -->
+            <!-- Mis Tickets - Solo para USER -->
+            <a class="sidebar-item" th:href="@{/mis-tickets}" th:classappend="${#strings.equals(seccionActiva, 'mis-tickets')} ? 'active' : ''"
+               sec:authorize="hasRole('USER')">
+                <i class="sidebar-icon fa-solid fa-ticket"></i>
+                <span class="sidebar-text">Mis Tickets</span>
+            </a>
+            
+            <!-- ========== MENÚ PARA ADMIN Y TECNICO ========== -->
+            <!-- Menú Tickets con submenús - Solo ADMIN y TECNICO -->
+            <div class="sidebar-menu" sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                 <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#ticketsMenu">
                     <i class="sidebar-icon fa-solid fa-ticket"></i>
                     <span class="sidebar-text">Tickets</span>
@@ -164,31 +188,36 @@
                         <i class="sidebar-subicon fa-solid fa-list"></i>
                         <span class="sidebar-text">Listado</span>
                     </a>
-                    <a class="sidebar-subitem" th:href="@{/tickets/kanban}" th:classappend="${#strings.equals(seccionActiva, 'kanban')} ? 'active' : ''">
+                    <!-- Kanban solo ADMIN y TECNICO -->
+                    <a class="sidebar-subitem" th:href="@{/tickets/kanban}" th:classappend="${#strings.equals(seccionActiva, 'kanban')} ? 'active' : ''"
+                       sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                         <i class="sidebar-subicon fa-solid fa-table-columns"></i>
                         <span class="sidebar-text">Kanban</span>
                     </a>
-                    <a class="sidebar-subitem" th:href="@{/tickets/crear}">
+                    <!-- Solo ADMIN y TECNICO pueden crear tickets -->
+                    <a class="sidebar-subitem" th:href="@{/tickets/crear}" sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                         <i class="sidebar-subicon fa-solid fa-plus"></i>
                         <span class="sidebar-text">Nuevo Ticket</span>
                     </a>
                 </div>
             </div>
             
-            <!-- Inventario -->
-            <a class="sidebar-item" th:href="@{/inventario}" th:classappend="${#strings.equals(seccionActiva, 'inventario')} ? 'active' : ''">
+            <!-- Inventario - Solo ADMIN y TECNICO -->
+            <a class="sidebar-item" th:href="@{/inventario}" th:classappend="${#strings.equals(seccionActiva, 'inventario')} ? 'active' : ''"
+               sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                 <i class="sidebar-icon fa-solid fa-boxes-stacked"></i>
                 <span class="sidebar-text">Inventario</span>
             </a>
             
-            <!-- Técnicos -->
-            <a class="sidebar-item" th:href="@{/tecnicos}" th:classappend="${#strings.equals(seccionActiva, 'tecnicos')} ? 'active' : ''">
+            <!-- Técnicos - Solo ADMIN y TECNICO pueden ver -->
+            <a class="sidebar-item" th:href="@{/tecnicos}" th:classappend="${#strings.equals(seccionActiva, 'tecnicos')} ? 'active' : ''"
+               sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                 <i class="sidebar-icon fa-solid fa-user-gear"></i>
                 <span class="sidebar-text">Técnicos</span>
             </a>
             
-            <!-- Menú Reportes con submenús -->
-            <div class="sidebar-menu">
+            <!-- Menú Reportes con submenús - Solo ADMIN y TECNICO -->
+            <div class="sidebar-menu" sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                 <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#reportesMenu">
                     <i class="sidebar-icon fa-solid fa-chart-line"></i>
                     <span class="sidebar-text">Reportes</span>
@@ -214,11 +243,11 @@
                 </div>
             </div>
             
-            <!-- Separador -->
-            <hr class="sidebar-divider">
+            <!-- Separador - Solo para ADMIN/TECNICO -->
+            <hr class="sidebar-divider" sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
             
-            <!-- Administración -->
-            <div class="sidebar-menu">
+            <!-- Administración - Solo visible para ADMIN -->
+            <div class="sidebar-menu" sec:authorize="hasRole('ADMIN')">
                 <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#adminMenu">
                     <i class="sidebar-icon fa-solid fa-shield-halved"></i>
                     <span class="sidebar-text">Administración</span>
@@ -229,36 +258,13 @@
                         <i class="sidebar-subicon fa-solid fa-users"></i>
                         <span class="sidebar-text">Usuarios</span>
                     </a>
-                    <a class="sidebar-subitem" href="#">
+                    <a class="sidebar-subitem" th:href="@{/admin/roles}">
                         <i class="sidebar-subicon fa-solid fa-key"></i>
                         <span class="sidebar-text">Roles y Permisos</span>
                     </a>
-                    <a class="sidebar-subitem" href="#">
+                    <a class="sidebar-subitem" th:href="@{/admin/logs}">
                         <i class="sidebar-subicon fa-solid fa-list-check"></i>
                         <span class="sidebar-text">Logs del Sistema</span>
-                    </a>
-                </div>
-            </div>
-            
-            <!-- Configuración -->
-            <div class="sidebar-menu">
-                <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#configMenu">
-                    <i class="sidebar-icon fa-solid fa-gear"></i>
-                    <span class="sidebar-text">Configuración</span>
-                    <i class="sidebar-arrow fa-solid fa-chevron-down ms-auto"></i>
-                </button>
-                <div class="collapse sidebar-submenu" id="configMenu">
-                    <a class="sidebar-subitem" href="#">
-                        <i class="sidebar-subicon fa-solid fa-user"></i>
-                        <span class="sidebar-text">Mi Perfil</span>
-                    </a>
-                    <a class="sidebar-subitem" href="#">
-                        <i class="sidebar-subicon fa-solid fa-sliders"></i>
-                        <span class="sidebar-text">Preferencias</span>
-                    </a>
-                    <a class="sidebar-subitem" href="#">
-                        <i class="sidebar-subicon fa-solid fa-circle-question"></i>
-                        <span class="sidebar-text">Ayuda</span>
                     </a>
                 </div>
             </div>
@@ -274,12 +280,21 @@
     </div>
     <div class="offcanvas-body p-0">
         <nav class="sidebar-nav-mobile">
-            <a class="sidebar-item" th:href="@{/}">
+            <!-- Dashboard - Solo ADMIN y TECNICO -->
+            <a class="sidebar-item" th:href="@{/}" sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                 <i class="sidebar-icon fa-solid fa-gauge"></i>
                 <span class="sidebar-text">Dashboard</span>
             </a>
             
-            <div class="sidebar-menu">
+            <!-- ========== MENÚ PARA CLIENTES (USER) ========== -->
+            <!-- Mis Tickets - Solo para USER -->
+            <a class="sidebar-item" th:href="@{/mis-tickets}" sec:authorize="hasRole('USER')">
+                <i class="sidebar-icon fa-solid fa-ticket"></i>
+                <span class="sidebar-text">Mis Tickets</span>
+            </a>
+            
+            <!-- ========== MENÚ PARA ADMIN Y TECNICO ========== -->
+            <div class="sidebar-menu" sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                 <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#ticketsMenuMobile">
                     <i class="sidebar-icon fa-solid fa-ticket"></i>
                     <span class="sidebar-text">Tickets</span>
@@ -290,33 +305,39 @@
                         <i class="sidebar-subicon fa-solid fa-list"></i>
                         <span class="sidebar-text">Listado</span>
                     </a>
-                    <a class="sidebar-subitem" th:href="@{/tickets/kanban}">
+                    <!-- Kanban solo ADMIN y TECNICO -->
+                    <a class="sidebar-subitem" th:href="@{/tickets/kanban}" sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                         <i class="sidebar-subicon fa-solid fa-table-columns"></i>
                         <span class="sidebar-text">Kanban</span>
                     </a>
-                    <a class="sidebar-subitem" th:href="@{/tickets/crear}">
+                    <!-- Solo ADMIN y TECNICO pueden crear tickets -->
+                    <a class="sidebar-subitem" th:href="@{/tickets/crear}" sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                         <i class="sidebar-subicon fa-solid fa-plus"></i>
                         <span class="sidebar-text">Nuevo Ticket</span>
                     </a>
                 </div>
             </div>
             
-            <a class="sidebar-item" th:href="@{/inventario}">
+            <!-- Inventario - Solo ADMIN y TECNICO -->
+            <a class="sidebar-item" th:href="@{/inventario}" sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                 <i class="sidebar-icon fa-solid fa-boxes-stacked"></i>
                 <span class="sidebar-text">Inventario</span>
             </a>
             
-            <a class="sidebar-item" th:href="@{/usuarios}">
+            <!-- Usuarios - Solo ADMIN -->
+            <a class="sidebar-item" th:href="@{/usuarios}" sec:authorize="hasRole('ADMIN')">
                 <i class="sidebar-icon fas fa-users"></i>
                 <span class="sidebar-text">Usuarios</span>
             </a>
             
-            <a class="sidebar-item" th:href="@{/tecnicos}">
+            <!-- Técnicos - Solo ADMIN y TECNICO -->
+            <a class="sidebar-item" th:href="@{/tecnicos}" sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                 <i class="sidebar-icon fas fa-user-tie"></i>
                 <span class="sidebar-text">Técnicos</span>
             </a>
             
-            <div class="sidebar-menu">
+            <!-- Reportes - Solo ADMIN y TECNICO -->
+            <div class="sidebar-menu" sec:authorize="hasAnyRole('ADMIN', 'TECNICO')">
                 <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#reportesMenuMobile">
                     <i class="sidebar-icon fa-solid fa-chart-line"></i>
                     <span class="sidebar-text">Reportes</span>
@@ -342,22 +363,26 @@
                 </div>
             </div>
             
-            <hr class="sidebar-divider">
-            
-            <div class="sidebar-menu">
-                <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#configMenuMobile">
-                    <i class="sidebar-icon fa-solid fa-gear"></i>
-                    <span class="sidebar-text">Configuración</span>
+            <!-- Administración - Solo ADMIN -->
+            <hr class="sidebar-divider" sec:authorize="hasRole('ADMIN')">
+            <div class="sidebar-menu" sec:authorize="hasRole('ADMIN')">
+                <button class="sidebar-item sidebar-dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#adminMenuMobile">
+                    <i class="sidebar-icon fa-solid fa-shield-halved"></i>
+                    <span class="sidebar-text">Administración</span>
                     <i class="sidebar-arrow fa-solid fa-chevron-down ms-auto"></i>
                 </button>
-                <div class="collapse sidebar-submenu" id="configMenuMobile">
-                    <a class="sidebar-subitem" href="#">
-                        <i class="sidebar-subicon fa-solid fa-user"></i>
-                        <span class="sidebar-text">Mi Perfil</span>
+                <div class="collapse sidebar-submenu" id="adminMenuMobile">
+                    <a class="sidebar-subitem" th:href="@{/usuarios}">
+                        <i class="sidebar-subicon fa-solid fa-users"></i>
+                        <span class="sidebar-text">Usuarios</span>
                     </a>
-                    <a class="sidebar-subitem" href="#">
-                        <i class="sidebar-subicon fa-solid fa-sliders"></i>
-                        <span class="sidebar-text">Preferencias</span>
+                    <a class="sidebar-subitem" th:href="@{/admin/roles}">
+                        <i class="sidebar-subicon fa-solid fa-key"></i>
+                        <span class="sidebar-text">Roles y Permisos</span>
+                    </a>
+                    <a class="sidebar-subitem" th:href="@{/admin/logs}">
+                        <i class="sidebar-subicon fa-solid fa-list-check"></i>
+                        <span class="sidebar-text">Logs del Sistema</span>
                     </a>
                 </div>
             </div>
@@ -368,7 +393,7 @@
 <!-- FOOTER -->
 <footer th:fragment="footer" class="footer bg-white border-top text-muted small py-3">
     <div class="container-fluid d-flex justify-content-between">
-        <span>© 2025 Soporti - v3.0</span>
+        <span>© 2025 Soporti - v4.0</span>
         <span class="d-none d-sm-inline">Hecho con Spring Boot | Creado por Grupo 7</span>
     </div>
 </footer>

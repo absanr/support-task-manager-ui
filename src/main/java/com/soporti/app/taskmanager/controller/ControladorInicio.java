@@ -41,4 +41,12 @@ public class ControladorInicio {
         
         return "inicio";
     }
+    
+    /**
+     * Muestra la página de ayuda del sistema.
+     */
+    @GetMapping("/ayuda")
+    public String mostrarAyuda() {
+        return "ayuda";
+    }
 }

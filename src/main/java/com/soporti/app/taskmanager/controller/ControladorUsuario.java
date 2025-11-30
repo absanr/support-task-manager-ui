@@ -4,6 +4,9 @@ import com.soporti.app.taskmanager.model.Usuario;
 import com.soporti.app.taskmanager.service.ServicioUsuario;
 import com.soporti.app.taskmanager.service.ServicioTecnico;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -27,6 +30,7 @@ public class ControladorUsuario {
      * Listar todos los usuarios
      */
     @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public String listar(Model model) {
         model.addAttribute("usuarios", servicioUsuario.listarTodos());
         model.addAttribute("totalActivos", servicioUsuario.contarActivos());
@@ -37,6 +41,7 @@ public class ControladorUsuario {
      * Formulario para crear nuevo usuario
      */
     @GetMapping("/crear")
+    @PreAuthorize("hasRole('ADMIN')")
     public String mostrarFormularioCrear(Model model) {
         model.addAttribute("usuario", new Usuario());
         return "usuarios/crear";
@@ -46,6 +51,7 @@ public class ControladorUsuario {
      * Procesar creación de usuario
      */
     @PostMapping("/crear")
+    @PreAuthorize("hasRole('ADMIN')")
     public String crear(@Valid @ModelAttribute Usuario usuario,
                        BindingResult result,
                        RedirectAttributes redirectAttributes) {
@@ -54,7 +60,7 @@ public class ControladorUsuario {
         }
         
         try {
-            // TODO: Encriptar contraseña con BCrypt antes de guardar
+            // La contraseña se encripta automáticamente en el servicio
             servicioUsuario.crear(usuario);
             redirectAttributes.addFlashAttribute("mensaje", "Usuario creado exitosamente");
             redirectAttributes.addFlashAttribute("tipo", "success");
@@ -70,6 +76,7 @@ public class ControladorUsuario {
      * Ver detalle de usuario
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public String detalle(@PathVariable Long id, Model model) {
         Usuario usuario = servicioUsuario.buscarPorId(id)
             .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
@@ -82,6 +89,7 @@ public class ControladorUsuario {
      * Formulario para editar usuario
      */
     @GetMapping("/{id}/editar")
+    @PreAuthorize("hasRole('ADMIN')")
     public String mostrarFormularioEditar(@PathVariable Long id, Model model) {
         Usuario usuario = servicioUsuario.buscarPorId(id)
             .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
@@ -94,6 +102,7 @@ public class ControladorUsuario {
      * Procesar edición de usuario
      */
     @PostMapping("/{id}/editar")
+    @PreAuthorize("hasRole('ADMIN')")
     public String editar(@PathVariable Long id,
                         @Valid @ModelAttribute Usuario usuario,
                         BindingResult result,
@@ -118,6 +127,7 @@ public class ControladorUsuario {
      * Cambiar estado (activar/desactivar)
      */
     @PostMapping("/cambiar-estado/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public String cambiarEstado(@PathVariable Long id,
                                @RequestParam boolean activo,
                                RedirectAttributes redirectAttributes) {
@@ -138,6 +148,7 @@ public class ControladorUsuario {
      * Eliminar usuario
      */
     @PostMapping("/eliminar/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public String eliminar(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         try {
             servicioUsuario.eliminar(id);
@@ -152,21 +163,22 @@ public class ControladorUsuario {
     }
     
     /**
-     * Ver perfil del usuario actual (simulado con ID 1 por ahora)
+     * Ver perfil del usuario actual
      */
     @GetMapping("/perfil")
     public String verPerfil(Model model) {
-        // TODO: Obtener usuario actual desde SecurityContext cuando se implemente autenticación
-        Long userId = 1L; // Usuario simulado por ahora
+        // Obtener usuario actual desde SecurityContext
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String username = auth.getName();
         
-        Usuario usuario = servicioUsuario.buscarPorId(userId)
+        Usuario usuario = servicioUsuario.buscarPorUsername(username)
             .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
         
         model.addAttribute("usuario", usuario);
         
         // Si es técnico, cargar información adicional
         if ("TECNICO".equals(usuario.getRol()) || "ADMIN".equals(usuario.getRol())) {
-            servicioTecnico.buscarPorUsuarioId(userId).ifPresent(tecnico -> {
+            servicioTecnico.buscarPorUsuarioId(usuario.getId()).ifPresent(tecnico -> {
                 model.addAttribute("tecnico", tecnico);
             });
         }
@@ -181,8 +193,12 @@ public class ControladorUsuario {
     public String actualizarPerfil(@Valid @ModelAttribute Usuario usuario,
                                    BindingResult result,
                                    RedirectAttributes redirectAttributes) {
-        // TODO: Obtener usuario actual desde SecurityContext
-        Long userId = 1L; // Usuario simulado por ahora
+        // Obtener usuario actual desde SecurityContext
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String username = auth.getName();
+        
+        Usuario usuarioActual = servicioUsuario.buscarPorUsername(username)
+            .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
         
         if (result.hasErrors()) {
             redirectAttributes.addFlashAttribute("mensaje", "Error en los datos proporcionados");
@@ -191,7 +207,7 @@ public class ControladorUsuario {
         }
         
         try {
-            servicioUsuario.actualizar(userId, usuario);
+            servicioUsuario.actualizar(usuarioActual.getId(), usuario);
             redirectAttributes.addFlashAttribute("mensaje", "Perfil actualizado exitosamente");
             redirectAttributes.addFlashAttribute("tipo", "success");
         } catch (Exception e) {
@@ -210,8 +226,12 @@ public class ControladorUsuario {
                                   @RequestParam String passwordNuevo,
                                   @RequestParam String passwordConfirm,
                                   RedirectAttributes redirectAttributes) {
-        // TODO: Obtener usuario actual desde SecurityContext
-        Long userId = 1L; // Usuario simulado por ahora
+        // Obtener usuario actual desde SecurityContext
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String username = auth.getName();
+        
+        Usuario usuarioActual = servicioUsuario.buscarPorUsername(username)
+            .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
         
         // Validar que las contraseñas coincidan
         if (!passwordNuevo.equals(passwordConfirm)) {
@@ -228,16 +248,16 @@ public class ControladorUsuario {
         }
         
         try {
-            // TODO: Validar passwordActual contra la base de datos cuando se implemente BCrypt
-            Usuario usuario = servicioUsuario.buscarPorId(userId)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+            // Verificar contraseña actual y cambiar a la nueva (se encripta automáticamente)
+            boolean cambiado = servicioUsuario.cambiarPasswordConVerificacion(usuarioActual.getId(), passwordActual, passwordNuevo);
             
-            // TODO: Encriptar la nueva contraseña con BCrypt
-            usuario.setPassword(passwordNuevo);
-            servicioUsuario.actualizar(userId, usuario);
-            
-            redirectAttributes.addFlashAttribute("mensaje", "Contraseña cambiada exitosamente");
-            redirectAttributes.addFlashAttribute("tipo", "success");
+            if (cambiado) {
+                redirectAttributes.addFlashAttribute("mensaje", "Contraseña cambiada exitosamente");
+                redirectAttributes.addFlashAttribute("tipo", "success");
+            } else {
+                redirectAttributes.addFlashAttribute("mensaje", "La contraseña actual es incorrecta");
+                redirectAttributes.addFlashAttribute("tipo", "danger");
+            }
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("mensaje", "Error al cambiar contraseña: " + e.getMessage());
             redirectAttributes.addFlashAttribute("tipo", "danger");

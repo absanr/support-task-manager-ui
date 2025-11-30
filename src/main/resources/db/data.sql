@@ -10,16 +10,20 @@ USE soporti_db;
 -- ============================================================================
 -- INSERTAR USUARIOS (5 usuarios con diferentes roles)
 -- Contraseñas: todas son "password123" encriptadas con BCrypt
--- Hash BCrypt: $2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy
+-- Hash BCrypt: $2a$10$ZykhfM.K99lo/7dGG.leMOTzkfESxAGixehypuLyCoOCayKQNOHS6
 -- ============================================================================
 
 INSERT INTO usuarios (username, password, email, rol, activo, cuentaBloqueada, intentosFallidos, nombreCompleto, avatar, fechaCreacion)
 VALUES
-    ('admin', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'admin@soporti.com', 'ADMIN', TRUE, FALSE, 0, 'Administrador del Sistema', NULL, '2025-01-01 08:00:00'),
-    ('luis.tech', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'luis.martinez@soporti.com', 'TECNICO', TRUE, FALSE, 0, 'Luis Martínez', NULL, '2025-01-05 09:00:00'),
-    ('maria.tech', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'maria.garcia@soporti.com', 'TECNICO', TRUE, FALSE, 0, 'María García', NULL, '2025-01-05 09:00:00'),
-    ('diego.tech', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'diego.lopez@soporti.com', 'TECNICO', TRUE, FALSE, 0, 'Diego López', NULL, '2025-01-05 09:00:00'),
-    ('claudia.tech', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'claudia.ruiz@soporti.com', 'TECNICO', TRUE, FALSE, 0, 'Claudia Ruiz', NULL, '2025-01-05 09:00:00');
+    ('admin', '$2a$10$ZykhfM.K99lo/7dGG.leMOTzkfESxAGixehypuLyCoOCayKQNOHS6', 'admin@soporti.com', 'ADMIN', TRUE, FALSE, 0, 'Administrador del Sistema', NULL, '2025-01-01 08:00:00'),
+    ('luis.tech', '$2a$10$ZykhfM.K99lo/7dGG.leMOTzkfESxAGixehypuLyCoOCayKQNOHS6', 'luis.martinez@soporti.com', 'TECNICO', TRUE, FALSE, 0, 'Luis Martínez', NULL, '2025-01-05 09:00:00'),
+    ('maria.tech', '$2a$10$ZykhfM.K99lo/7dGG.leMOTzkfESxAGixehypuLyCoOCayKQNOHS6', 'maria.garcia@soporti.com', 'TECNICO', TRUE, FALSE, 0, 'María García', NULL, '2025-01-05 09:00:00'),
+    ('diego.tech', '$2a$10$ZykhfM.K99lo/7dGG.leMOTzkfESxAGixehypuLyCoOCayKQNOHS6', 'diego.lopez@soporti.com', 'TECNICO', TRUE, FALSE, 0, 'Diego López', NULL, '2025-01-05 09:00:00'),
+    ('claudia.tech', '$2a$10$ZykhfM.K99lo/7dGG.leMOTzkfESxAGixehypuLyCoOCayKQNOHS6', 'claudia.ruiz@soporti.com', 'TECNICO', TRUE, FALSE, 0, 'Claudia Ruiz', NULL, '2025-01-05 09:00:00'),
+    -- Usuarios CLIENTES (rol USER) para testing
+    ('juan.cliente', '$2a$10$ZykhfM.K99lo/7dGG.leMOTzkfESxAGixehypuLyCoOCayKQNOHS6', 'juan.perez@email.com', 'USER', TRUE, FALSE, 0, 'Juan Pérez', NULL, '2025-01-10 10:00:00'),
+    ('ana.cliente', '$2a$10$ZykhfM.K99lo/7dGG.leMOTzkfESxAGixehypuLyCoOCayKQNOHS6', 'ana.torres@email.com', 'USER', TRUE, FALSE, 0, 'Ana Torres', NULL, '2025-01-10 10:00:00'),
+    ('ricardo.cliente', '$2a$10$ZykhfM.K99lo/7dGG.leMOTzkfESxAGixehypuLyCoOCayKQNOHS6', 'ricardo.lima@email.com', 'USER', TRUE, FALSE, 0, 'Ricardo Lima', NULL, '2025-01-10 10:00:00');
 
 -- ============================================================================
 -- INSERTAR TÉCNICOS (4 técnicos asociados a usuarios)
@@ -43,61 +47,74 @@ VALUES
 -- INSERTAR TICKETS (12 tickets iniciales)
 -- Nota: IDs con formato TK-00001, TK-00002, etc.
 -- Nota: Incluye tanto tecnico_id (FK) como tecnicoAsignado (campo legacy para compatibilidad)
+-- Nota: cliente_usuario_id vincula tickets con usuarios clientes para tracking
 -- ============================================================================
 
-INSERT INTO tickets (id, cliente, equipo, descripcion, estado, tecnico_id, tecnicoAsignado, prioridad, categoria, bloqueado, motivoBloqueo, slaHoras, fechaInicio, fechaLimite, fechaFin, duracionHoras, fechaCreacion, fechaActualizacion)
+INSERT INTO tickets (id, cliente, equipo, descripcion, estado, tecnico_id, tecnicoAsignado, cliente_usuario_id, prioridad, categoria, bloqueado, motivoBloqueo, slaHoras, fechaInicio, fechaLimite, fechaFin, duracionHoras, fechaCreacion, fechaActualizacion)
 VALUES
-    -- Tickets asignados a Luis (TEC-001)
+    -- Tickets asignados a Luis (TEC-001) - Juan Pérez es cliente registrado
     ('TK-00001', 'Juan Pérez', 'Laptop Dell', 'No enciende', 'Asignado', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-001'), 'Luis Martínez', 
+     (SELECT id FROM usuarios WHERE username = 'juan.cliente'),
      'Alta', 'Hardware', FALSE, NULL, 72, '2025-10-28', '2025-11-03', NULL, 0.0, '2025-10-28 09:00:00', '2025-10-28 09:00:00'),
     
     ('TK-00007', 'María Cieza', 'All-in-One HP', 'Pantalla parpadea', 'Asignado', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-001'), 'Luis Martínez', 
+     NULL,
      'Media', 'Hardware', FALSE, NULL, 72, '2025-10-29', '2025-11-04', NULL, 0.0, '2025-10-29 09:00:00', '2025-10-29 09:00:00'),
     
     ('TK-00012', 'Tienda ABC', 'POS Verifone', 'No procesa pagos', 'Listo para entrega', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-001'), 'Luis Martínez', 
+     NULL,
      'Alta', 'Software', FALSE, NULL, 48, '2025-10-28', '2025-11-02', NULL, 0.0, '2025-10-28 09:00:00', '2025-10-29 15:00:00'),
     
-    -- Tickets asignados a María (TEC-002)
+    -- Tickets asignados a María (TEC-002) - Ricardo Lima es cliente registrado
     ('TK-00003', 'Ricardo Lima', 'PC Lenovo', 'Lento al iniciar', 'Listo para entrega', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-002'), 'María García', 
+     (SELECT id FROM usuarios WHERE username = 'ricardo.cliente'),
      'Media', 'Software', FALSE, NULL, 72, '2025-10-28', '2025-11-03', NULL, 0.0, '2025-10-28 09:00:00', '2025-10-29 14:00:00'),
     
     ('TK-00010', 'Pedro Ramos', 'Impresora Epson', 'Tinta baja', 'Entregado', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-002'), 'María García', 
+     NULL,
      'Baja', 'Periféricos', FALSE, NULL, 24, '2025-10-27', '2025-11-01', '2025-10-28', 2.4, '2025-10-27 09:00:00', '2025-10-28 13:00:00'),
     
     -- Tickets asignados a Diego (TEC-003)
     ('TK-00004', 'Empresa ACME', 'Servidor', 'Actualización pendiente', 'Asignado', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-003'), 'Diego López', 
+     NULL,
      'Alta', 'Software', FALSE, NULL, 96, '2025-10-30', '2025-11-10', NULL, 0.0, '2025-10-30 09:00:00', '2025-10-30 09:00:00'),
     
     ('TK-00008', 'Servicios XYZ', 'Router Cisco', 'Intermitencia de red', 'Listo para entrega', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-003'), 'Diego López', 
+     NULL,
      'Crítica', 'Redes', FALSE, NULL, 24, '2025-10-29', '2025-11-02', NULL, 0.0, '2025-10-29 09:00:00', '2025-10-29 12:00:00'),
     
     -- Tickets asignados a Claudia (TEC-004)
     ('TK-00005', 'Laura Gómez', 'MacBook Pro', 'Batería no carga', 'Entregado', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-004'), 'Claudia Ruiz', 
+     NULL,
      'Alta', 'Hardware', FALSE, NULL, 72, '2025-10-26', '2025-11-01', '2025-10-29', 3.0, '2025-10-26 09:00:00', '2025-10-29 16:00:00'),
     
     ('TK-00011', 'SoftPlus', 'Servidor Linux', 'Disco casi lleno', 'Asignado', 
      (SELECT id FROM tecnicos WHERE codigo = 'TEC-004'), 'Claudia Ruiz', 
+     NULL,
      'Crítica', 'Software', TRUE, 'Esperando ventana de mantenimiento', 120, '2025-10-30', '2025-11-15', NULL, 0.0, '2025-10-30 09:00:00', '2025-10-30 09:00:00'),
     
-    -- Tickets sin asignar (en Backlog)
+    -- Tickets sin asignar (en Backlog) - Ana Torres es cliente registrada
     ('TK-00002', 'Ana Torres', 'Impresora HP', 'Atasco de papel', 'Backlog', 
      NULL, '', 
+     (SELECT id FROM usuarios WHERE username = 'ana.cliente'),
      'Media', 'Periféricos', FALSE, NULL, 48, '2025-10-30', '2025-11-05', NULL, 0.0, '2025-10-30 09:00:00', '2025-10-30 09:00:00'),
     
     ('TK-00006', 'Gonzalo Ruiz', 'PC ASUS', 'Ruido en ventilador', 'Backlog', 
      NULL, '', 
+     NULL,
      'Baja', 'Hardware', FALSE, NULL, 120, '2025-10-30', '2025-11-10', NULL, 0.0, '2025-10-30 09:00:00', '2025-10-30 09:00:00'),
     
     ('TK-00009', 'Carmen Vidal', 'Laptop Acer', 'Teclado no responde', 'Backlog', 
      NULL, '', 
+     NULL,
      'Media', 'Hardware', FALSE, NULL, 72, '2025-10-30', '2025-11-05', NULL, 0.0, '2025-10-30 09:00:00', '2025-10-30 09:00:00');
 
 

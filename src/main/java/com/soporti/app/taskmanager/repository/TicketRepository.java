@@ -1,6 +1,7 @@
 package com.soporti.app.taskmanager.repository;
 
 import com.soporti.app.taskmanager.model.Ticket;
+import com.soporti.app.taskmanager.model.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -49,6 +50,34 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
      * @return lista de tickets del cliente
      */
     List<Ticket> findByClienteContainingIgnoreCase(String cliente);
+    
+    /**
+     * Busca tickets creados por un usuario específico.
+     * @param usuario usuario que creó los tickets
+     * @return lista de tickets creados por el usuario
+     */
+    List<Ticket> findByCreadoPor(Usuario usuario);
+    
+    /**
+     * Busca tickets creados por un usuario específico (por ID).
+     * @param usuarioId ID del usuario
+     * @return lista de tickets creados por el usuario
+     */
+    List<Ticket> findByCreadoPorId(Long usuarioId);
+    
+    /**
+     * Busca tickets asociados a un cliente usuario (para tracking del USER).
+     * @param clienteUsuario usuario cliente
+     * @return lista de tickets del cliente
+     */
+    List<Ticket> findByClienteUsuario(Usuario clienteUsuario);
+    
+    /**
+     * Busca tickets asociados a un cliente usuario por ID.
+     * @param clienteUsuarioId ID del usuario cliente
+     * @return lista de tickets del cliente
+     */
+    List<Ticket> findByClienteUsuarioId(Long clienteUsuarioId);
     
     /**
      * Busca tickets por estado y técnico asignado.

@@ -134,6 +134,7 @@ CREATE TABLE IF NOT EXISTS tickets (
     estado VARCHAR(50) NOT NULL,
     tecnico_id BIGINT, -- Relación con tabla tecnicos (futuro)
     tecnicoAsignado VARCHAR(100), -- Campo de compatibilidad (actual)
+    cliente_usuario_id BIGINT, -- Relación con usuario cliente (para tracking)
     
     -- Clasificación
     prioridad VARCHAR(20) NOT NULL,
@@ -161,10 +162,14 @@ CREATE TABLE IF NOT EXISTS tickets (
     -- Foreign Key hacia técnicos (opcional por ahora)
     FOREIGN KEY (tecnico_id) REFERENCES tecnicos(id) ON DELETE SET NULL ON UPDATE CASCADE,
     
+    -- Foreign Key hacia usuario cliente (para tracking de clientes)
+    FOREIGN KEY (cliente_usuario_id) REFERENCES usuarios(id) ON DELETE SET NULL ON UPDATE CASCADE,
+    
     -- Índices para mejorar performance
     INDEX idx_estado (estado),
     INDEX idx_tecnico (tecnicoAsignado),
     INDEX idx_tecnico_id (tecnico_id),
+    INDEX idx_cliente_usuario_id (cliente_usuario_id),
     INDEX idx_prioridad (prioridad),
     INDEX idx_categoria (categoria),
     INDEX idx_fechaCreacion (fechaCreacion),

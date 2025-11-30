@@ -148,7 +148,7 @@
                                     <h5 class="mb-0">Actualizar Información Personal</h5>
                                 </div>
                                 <div class="card-body">
-                                    <form th:action="@{/perfil/actualizar}" th:object="${usuario}" method="post">
+                                    <form th:action="@{/usuarios/perfil/actualizar}" th:object="${usuario}" method="post">
                                         <div class="row g-3">
                                             <div class="col-md-6">
                                                 <label for="nombreCompleto" class="form-label">Nombre Completo *</label>
@@ -192,7 +192,7 @@
                                     <h5 class="mb-0">Cambiar Contraseña</h5>
                                 </div>
                                 <div class="card-body">
-                                    <form th:action="@{/perfil/cambiar-password}" method="post">
+                                    <form th:action="@{/usuarios/perfil/cambiar-password}" method="post">
                                         <div class="alert alert-info">
                                             <i class="fas fa-info-circle me-2"></i>
                                             Por seguridad, necesitas ingresar tu contraseña actual para cambiarla.

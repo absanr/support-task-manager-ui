@@ -1,6 +1,7 @@
 package com.soporti.app.taskmanager.service;
 
 import com.soporti.app.taskmanager.model.Ticket;
+import com.soporti.app.taskmanager.model.Usuario;
 import com.soporti.app.taskmanager.repository.TicketRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -28,6 +29,33 @@ public class ServicioTicket {
      */
     public List<Ticket> obtenerTodos() {
         return ticketRepository.findAll();
+    }
+    
+    /**
+     * Obtiene tickets creados por un usuario específico.
+     * @param usuarioId ID del usuario
+     * @return lista de tickets del usuario
+     */
+    public List<Ticket> obtenerPorUsuario(Long usuarioId) {
+        return ticketRepository.findByCreadoPorId(usuarioId);
+    }
+    
+    /**
+     * Obtiene tickets asociados a un cliente usuario (para tracking del USER).
+     * @param clienteUsuarioId ID del usuario cliente
+     * @return lista de tickets del cliente
+     */
+    public List<Ticket> obtenerPorClienteUsuario(Long clienteUsuarioId) {
+        return ticketRepository.findByClienteUsuarioId(clienteUsuarioId);
+    }
+    
+    /**
+     * Obtiene tickets asociados a un cliente usuario (para tracking del USER).
+     * @param clienteUsuario Usuario cliente
+     * @return lista de tickets del cliente
+     */
+    public List<Ticket> obtenerPorClienteUsuario(Usuario clienteUsuario) {
+        return ticketRepository.findByClienteUsuario(clienteUsuario);
     }
     
     /**

@@ -3,6 +3,7 @@ package com.soporti.app.taskmanager.service;
 import com.soporti.app.taskmanager.model.Usuario;
 import com.soporti.app.taskmanager.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,13 +14,14 @@ import java.util.UUID;
 
 /**
  * Servicio para gestionar usuarios del sistema.
- * Preparado para integración con Spring Security.
+ * Integrado con Spring Security para encriptación de contraseñas.
  */
 @Service
 @RequiredArgsConstructor
 public class ServicioUsuario {
     
     private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
     
     /**
      * Listar todos los usuarios
@@ -58,7 +60,7 @@ public class ServicioUsuario {
     
     /**
      * Crear nuevo usuario
-     * NOTA: La contraseña debe venir ya encriptada desde el controlador
+     * La contraseña se encripta automáticamente con BCrypt
      */
     @Transactional
     public Usuario crear(Usuario usuario) {
@@ -70,11 +72,17 @@ public class ServicioUsuario {
             throw new RuntimeException("El email ya está registrado: " + usuario.getEmail());
         }
         
+        // Encriptar la contraseña antes de guardar
+        if (usuario.getPassword() != null && !usuario.getPassword().isEmpty()) {
+            usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
+        }
+        
         return usuarioRepository.save(usuario);
     }
     
     /**
      * Actualizar usuario existente
+     * Si se envía nueva contraseña, se encripta automáticamente
      */
     @Transactional
     public Usuario actualizar(Long id, Usuario usuarioActualizado) {
@@ -87,6 +95,13 @@ public class ServicioUsuario {
                 // Si no se envía nueva contraseña, mantener la actual
                 if (usuarioActualizado.getPassword() == null || usuarioActualizado.getPassword().isEmpty()) {
                     usuarioActualizado.setPassword(usuarioExistente.getPassword());
+                } else {
+                    // Encriptar la nueva contraseña si no está ya encriptada
+                    String newPassword = usuarioActualizado.getPassword();
+                    if (!newPassword.startsWith("$2a$")) {
+                        usuarioActualizado.setPassword(passwordEncoder.encode(newPassword));
+                        usuarioActualizado.setUltimoCambioPassword(LocalDateTime.now());
+                    }
                 }
                 
                 return usuarioRepository.save(usuarioActualizado);
@@ -96,15 +111,35 @@ public class ServicioUsuario {
     
     /**
      * Cambiar contraseña de usuario
+     * La nueva contraseña se encripta automáticamente
      */
     @Transactional
-    public void cambiarPassword(Long id, String nuevaPasswordEncriptada) {
+    public void cambiarPassword(Long id, String nuevaPassword) {
         usuarioRepository.findById(id)
             .ifPresent(usuario -> {
-                usuario.setPassword(nuevaPasswordEncriptada);
+                usuario.setPassword(passwordEncoder.encode(nuevaPassword));
                 usuario.setUltimoCambioPassword(LocalDateTime.now());
                 usuarioRepository.save(usuario);
             });
+    }
+    
+    /**
+     * Cambiar contraseña verificando la contraseña actual
+     */
+    @Transactional
+    public boolean cambiarPasswordConVerificacion(Long id, String passwordActual, String nuevaPassword) {
+        return usuarioRepository.findById(id)
+            .map(usuario -> {
+                // Verificar que la contraseña actual sea correcta
+                if (!passwordEncoder.matches(passwordActual, usuario.getPassword())) {
+                    return false;
+                }
+                usuario.setPassword(passwordEncoder.encode(nuevaPassword));
+                usuario.setUltimoCambioPassword(LocalDateTime.now());
+                usuarioRepository.save(usuario);
+                return true;
+            })
+            .orElse(false);
     }
     
     /**
@@ -190,13 +225,14 @@ public class ServicioUsuario {
     
     /**
      * Recuperar contraseña con token
+     * La nueva contraseña se encripta automáticamente
      */
     @Transactional
-    public void recuperarPassword(String token, String nuevaPasswordEncriptada) {
+    public void recuperarPassword(String token, String nuevaPassword) {
         usuarioRepository.findByTokenRecuperacion(token)
             .ifPresentOrElse(usuario -> {
                 if (validarTokenRecuperacion(token)) {
-                    usuario.setPassword(nuevaPasswordEncriptada);
+                    usuario.setPassword(passwordEncoder.encode(nuevaPassword));
                     usuario.setUltimoCambioPassword(LocalDateTime.now());
                     usuario.setTokenRecuperacion(null);
                     usuario.setTokenExpiracion(null);

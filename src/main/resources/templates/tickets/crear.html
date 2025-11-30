@@ -9,6 +9,9 @@
 
     <!-- Sidebar -->
     <aside th:replace="~{layout :: sidebar}"></aside>
+    
+    <!-- Sidebar Móvil (Offcanvas) -->
+    <div th:replace="~{layout :: sidebar-movil}"></div>
 
     <!-- Contenido principal -->
     <main class="content-wrap">
@@ -141,7 +144,7 @@
                             </div>
 
                             <!-- Tecnico Asignado -->
-                            <div class="col-md-12 mb-3">
+                            <div class="col-md-6 mb-3">
                                 <label for="tecnicoAsignado" class="form-label">Técnico Asignado</label>
                                 <select class="form-select" id="tecnicoAsignado" th:field="*{tecnicoAsignado}">
                                     <option value="">-- Sin asignar --</option>
@@ -152,6 +155,26 @@
                                     </option>
                                 </select>
                                 <small class="text-muted">Selecciona el técnico responsable del ticket</small>
+                            </div>
+                            
+                            <!-- Cliente Usuario (para Tracking) -->
+                            <div class="col-md-6 mb-3">
+                                <label for="clienteUsuarioId" class="form-label">
+                                    <i class="fa-solid fa-share-nodes text-info me-1"></i>
+                                    Compartir con Cliente
+                                </label>
+                                <select class="form-select" id="clienteUsuarioId" name="clienteUsuarioId">
+                                    <option value="">-- No compartir (cliente sin cuenta) --</option>
+                                    <option th:each="cliente : ${clientesRegistrados}" 
+                                            th:value="${cliente.id}"
+                                            th:text="${cliente.nombreCompleto + ' (' + cliente.email + ')'}">
+                                        Juan Pérez (juan@email.com)
+                                    </option>
+                                </select>
+                                <small class="text-muted">
+                                    <i class="fa-solid fa-info-circle"></i>
+                                    Si el cliente tiene cuenta, podrá ver el seguimiento de su ticket
+                                </small>
                             </div>
                         </div>
 

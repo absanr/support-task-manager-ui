@@ -4,6 +4,7 @@ import com.soporti.app.taskmanager.model.Tecnico;
 import com.soporti.app.taskmanager.service.ServicioTecnico;
 import com.soporti.app.taskmanager.service.ServicioUsuario;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -18,6 +19,7 @@ import jakarta.validation.Valid;
 @Controller
 @RequestMapping("/tecnicos")
 @RequiredArgsConstructor
+@PreAuthorize("hasAnyRole('ADMIN', 'TECNICO')")
 public class ControladorTecnico {
     
     private final ServicioTecnico servicioTecnico;
@@ -38,6 +40,7 @@ public class ControladorTecnico {
      * Formulario para crear nuevo técnico
      */
     @GetMapping("/crear")
+    @PreAuthorize("hasRole('ADMIN')")
     public String mostrarFormularioCrear(Model model) {
         model.addAttribute("tecnico", new Tecnico());
         model.addAttribute("usuarios", servicioUsuario.listarActivosPorRol("TECNICO"));
@@ -48,6 +51,7 @@ public class ControladorTecnico {
      * Procesar creación de técnico
      */
     @PostMapping("/crear")
+    @PreAuthorize("hasRole('ADMIN')")
     public String crear(@Valid @ModelAttribute Tecnico tecnico,
                        BindingResult result,
                        Model model,
@@ -85,6 +89,7 @@ public class ControladorTecnico {
      * Formulario para editar técnico
      */
     @GetMapping("/{codigo}/editar")
+    @PreAuthorize("hasRole('ADMIN')")
     public String mostrarFormularioEditar(@PathVariable String codigo, Model model) {
         Tecnico tecnico = servicioTecnico.buscarPorCodigo(codigo)
             .orElseThrow(() -> new RuntimeException("Técnico no encontrado"));
@@ -98,6 +103,7 @@ public class ControladorTecnico {
      * Procesar edición de técnico
      */
     @PostMapping("/{codigo}/editar")
+    @PreAuthorize("hasRole('ADMIN')")
     public String editar(@PathVariable String codigo,
                         @Valid @ModelAttribute Tecnico tecnico,
                         BindingResult result,
@@ -124,6 +130,7 @@ public class ControladorTecnico {
      * Cambiar estado (activar/desactivar)
      */
     @PostMapping("/cambiar-estado/{codigo}")
+    @PreAuthorize("hasRole('ADMIN')")
     public String cambiarEstado(@PathVariable String codigo,
                                @RequestParam boolean activo,
                                RedirectAttributes redirectAttributes) {
@@ -144,6 +151,7 @@ public class ControladorTecnico {
      * Eliminar técnico
      */
     @PostMapping("/eliminar/{codigo}")
+    @PreAuthorize("hasRole('ADMIN')")
     public String eliminar(@PathVariable String codigo, RedirectAttributes redirectAttributes) {
         try {
             servicioTecnico.eliminar(codigo);

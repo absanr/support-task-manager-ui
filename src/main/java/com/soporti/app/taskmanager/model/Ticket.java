@@ -54,6 +54,16 @@ public class Ticket {
     @JoinColumn(name = "tecnico_id")
     private Tecnico tecnico;
     
+    // Usuario que creó/reportó el ticket (técnico que lo registra)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "creado_por_id")
+    private Usuario creadoPor;
+    
+    // Usuario cliente dueño del equipo (para tracking del USER)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "cliente_usuario_id")
+    private Usuario clienteUsuario;
+    
     // Campo de compatibilidad para uso actual (se mantendrá hasta migración completa)
     @Column(length = 100)
     private String tecnicoAsignado;

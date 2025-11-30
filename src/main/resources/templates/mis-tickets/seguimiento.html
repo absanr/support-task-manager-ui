@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head}">
+    <title>Seguimiento de Ticket | Soporti</title>
+</head>
+<body class="bg-light">
+    
+    <!-- Barra de navegación -->
+    <nav th:replace="~{layout :: navbar}"></nav>
+    
+    <!-- Sidebar -->
+    <aside th:replace="~{layout :: sidebar}"></aside>
+    <div th:replace="~{layout :: sidebar-movil}"></div>
+    
+    <!-- Contenido principal -->
+    <main class="content-wrap">
+        <div class="container-fluid py-4">
+            
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a th:href="@{/mis-tickets}" class="text-decoration-none">
+                            <i class="fa-solid fa-ticket me-1"></i>Mis Tickets
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item active" th:text="${ticket.id}">TK-0001</li>
+                </ol>
+            </nav>
+            
+            <!-- Cabecera del ticket -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <div class="rounded-circle p-3 bg-primary bg-opacity-10">
+                                    <i class="fa-solid fa-laptop fa-2x text-primary"></i>
+                                </div>
+                                <div>
+                                    <h2 class="mb-1" th:text="${ticket.equipo}">Laptop Dell</h2>
+                                    <p class="text-muted mb-0" th:text="${ticket.descripcion}">Descripción del problema</p>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="badge bg-light text-dark">
+                                    <i class="fa-solid fa-hashtag me-1"></i>
+                                    <span th:text="${ticket.id}">TK-0001</span>
+                                </span>
+                                <span class="badge bg-light text-dark" th:if="${ticket.categoria}">
+                                    <i class="fa-solid fa-tag me-1"></i>
+                                    <span th:text="${ticket.categoria}">Hardware</span>
+                                </span>
+                                <span class="badge"
+                                      th:classappend="${ticket.prioridad == 'Crítica'} ? 'bg-danger' : 
+                                                      (${ticket.prioridad == 'Alta'} ? 'bg-warning text-dark' : 
+                                                      (${ticket.prioridad == 'Media'} ? 'bg-info' : 'bg-secondary'))">
+                                    <i class="fa-solid fa-flag me-1"></i>
+                                    <span th:text="${ticket.prioridad}">Alta</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                            <div class="d-inline-block text-center p-3 rounded-3"
+                                 th:classappend="${ticket.estado == 'Entregado'} ? 'bg-success bg-opacity-10' : 
+                                                 (${ticket.estado == 'Listo para entrega'} ? 'bg-info bg-opacity-10' : 'bg-warning bg-opacity-10')">
+                                <div class="mb-2">
+                                    <i class="fa-solid fa-3x"
+                                       th:classappend="${ticket.estado == 'Entregado'} ? 'fa-circle-check text-success' : 
+                                                       (${ticket.estado == 'Listo para entrega'} ? 'fa-box text-info' : 'fa-clock text-warning')"></i>
+                                </div>
+                                <h4 class="mb-0"
+                                    th:classappend="${ticket.estado == 'Entregado'} ? 'text-success' : 
+                                                    (${ticket.estado == 'Listo para entrega'} ? 'text-info' : 'text-warning')"
+                                    th:text="${ticket.estado}">Estado</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Columna izquierda: Timeline de seguimiento -->
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0">
+                                <i class="fa-solid fa-timeline me-2 text-primary"></i>
+                                Seguimiento del Proceso
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <!-- Timeline visual -->
+                            <div class="timeline-tracking">
+                                <!-- Paso 1: Recibido -->
+                                <div class="timeline-step completed">
+                                    <div class="timeline-icon">
+                                        <i class="fa-solid fa-inbox"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h6>Recibido</h6>
+                                        <p class="text-muted mb-0">Tu equipo fue registrado en el sistema</p>
+                                        <small class="text-muted" th:text="${#temporals.format(ticket.fechaCreacion, 'dd/MM/yyyy HH:mm')}">01/01/2025</small>
+                                    </div>
+                                </div>
+                                
+                                <!-- Paso 2: Asignado -->
+                                <div class="timeline-step"
+                                     th:classappend="${ticket.estado != 'Backlog'} ? 'completed' : ''">
+                                    <div class="timeline-icon">
+                                        <i class="fa-solid fa-user-gear"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h6>Asignado a Técnico</h6>
+                                        <p class="text-muted mb-0" th:if="${ticket.tecnicoAsignado != null and !ticket.tecnicoAsignado.isEmpty()}">
+                                            Técnico: <strong th:text="${ticket.tecnicoAsignado}">Luis Martínez</strong>
+                                        </p>
+                                        <p class="text-muted mb-0" th:if="${ticket.tecnicoAsignado == null or ticket.tecnicoAsignado.isEmpty()}">
+                                            Pendiente de asignación
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Paso 3: En Diagnóstico/Reparación -->
+                                <div class="timeline-step"
+                                     th:classappend="${ticket.estado == 'En diagnóstico' or ticket.estado == 'En reparación' or ticket.estado == 'Listo para entrega' or ticket.estado == 'Entregado'} ? 'completed' : 
+                                                     (${ticket.estado == 'Asignado'} ? 'active' : '')">
+                                    <div class="timeline-icon">
+                                        <i class="fa-solid fa-wrench"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h6>En Proceso</h6>
+                                        <p class="text-muted mb-0">Diagnóstico y reparación del equipo</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Paso 4: Listo para entrega -->
+                                <div class="timeline-step"
+                                     th:classappend="${ticket.estado == 'Listo para entrega' or ticket.estado == 'Entregado'} ? 'completed' : 
+                                                     (${ticket.estado == 'En reparación'} ? 'active' : '')">
+                                    <div class="timeline-icon">
+                                        <i class="fa-solid fa-box"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h6>Listo para Recoger</h6>
+                                        <p class="text-muted mb-0" th:if="${ticket.estado == 'Listo para entrega' or ticket.estado == 'Entregado'}">
+                                            ¡Tu equipo está listo! Puedes pasar a recogerlo.
+                                        </p>
+                                        <p class="text-muted mb-0" th:unless="${ticket.estado == 'Listo para entrega' or ticket.estado == 'Entregado'}">
+                                            Pendiente
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Paso 5: Entregado -->
+                                <div class="timeline-step"
+                                     th:classappend="${ticket.estado == 'Entregado'} ? 'completed' : ''">
+                                    <div class="timeline-icon">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h6>Entregado</h6>
+                                        <p class="text-muted mb-0" th:if="${ticket.estado == 'Entregado'}">
+                                            Equipo entregado satisfactoriamente
+                                        </p>
+                                        <p class="text-muted mb-0" th:unless="${ticket.estado == 'Entregado'}">
+                                            Pendiente de entrega
+                                        </p>
+                                        <small class="text-muted" th:if="${ticket.fechaFin != null}" 
+                                               th:text="${#temporals.format(ticket.fechaFin, 'dd/MM/yyyy')}"></small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Historial de cambios -->
+                            <div th:if="${historial != null and not #lists.isEmpty(historial)}" class="mt-4 pt-4 border-top">
+                                <h6 class="mb-3">
+                                    <i class="fa-solid fa-clock-rotate-left me-2"></i>
+                                    Historial de Actividad
+                                </h6>
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item px-0" th:each="h : ${historial}">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <p class="mb-1">
+                                                    <span class="badge bg-secondary me-1" th:text="${h.estadoAnterior}">Anterior</span>
+                                                    <i class="fa-solid fa-arrow-right mx-1"></i>
+                                                    <span class="badge bg-primary" th:text="${h.estadoNuevo}">Nuevo</span>
+                                                </p>
+                                                <small class="text-muted" th:if="${h.nota}" th:text="${h.nota}">Nota del cambio</small>
+                                            </div>
+                                            <small class="text-muted" th:text="${#temporals.format(h.fechaHora, 'dd/MM/yyyy HH:mm')}">Fecha</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Columna derecha: Información del ticket -->
+                <div class="col-lg-4">
+                    <!-- Información de contacto -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header bg-white py-3">
+                            <h6 class="mb-0">
+                                <i class="fa-solid fa-info-circle me-2 text-info"></i>
+                                Información del Ticket
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-3">
+                                    <small class="text-muted d-block">Fecha de Ingreso</small>
+                                    <span th:text="${#temporals.format(ticket.fechaCreacion, 'dd/MM/yyyy HH:mm')}">01/01/2025</span>
+                                </li>
+                                <li class="mb-3" th:if="${ticket.fechaLimite}">
+                                    <small class="text-muted d-block">Fecha Estimada</small>
+                                    <span th:text="${ticket.fechaLimite}">05/01/2025</span>
+                                </li>
+                                <li class="mb-3" th:if="${ticket.tecnicoAsignado != null and !ticket.tecnicoAsignado.isEmpty()}">
+                                    <small class="text-muted d-block">Técnico Asignado</small>
+                                    <span th:text="${ticket.tecnicoAsignado}">Luis Martínez</span>
+                                </li>
+                                <li th:if="${ticket.slaHoras}">
+                                    <small class="text-muted d-block">Tiempo de Atención (SLA)</small>
+                                    <span th:text="${ticket.slaHoras + ' horas'}">72 horas</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Alerta si está listo -->
+                    <div th:if="${ticket.estado == 'Listo para entrega'}" class="card border-0 shadow-sm bg-info bg-opacity-10 mb-4">
+                        <div class="card-body text-center">
+                            <i class="fa-solid fa-bell fa-3x text-info mb-3"></i>
+                            <h5 class="text-info">¡Tu equipo está listo!</h5>
+                            <p class="mb-0">Puedes pasar a recogerlo en nuestras instalaciones.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Aviso de bloqueo -->
+                    <div th:if="${ticket.bloqueado}" class="card border-0 shadow-sm bg-warning bg-opacity-10 mb-4">
+                        <div class="card-body">
+                            <h6 class="text-warning">
+                                <i class="fa-solid fa-pause-circle me-2"></i>
+                                Reparación en Pausa
+                            </h6>
+                            <p class="mb-0 text-muted" th:text="${ticket.motivoBloqueo}">Motivo del bloqueo</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Botón volver -->
+                    <div class="d-grid">
+                        <a th:href="@{/mis-tickets}" class="btn btn-outline-primary btn-lg">
+                            <i class="fa-solid fa-arrow-left me-2"></i>
+                            Volver a Mis Tickets
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+    
+    <!-- Scripts -->
+    <div th:replace="~{layout :: scripts}"></div>
+    
+</body>
+</html>
